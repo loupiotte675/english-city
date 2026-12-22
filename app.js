@@ -505,7 +505,7 @@
     });
   }
   // Ce qu'il faut charger avant d'ouvrir un écran : rien si c'est déjà là.
-  let navigation = 0;
+  let navigation = 0, histoires = null;
   const ville = (id) => (id && !villePrete(id) ? () => chargerVille(id) : null);
   const fichier = (src, pret) => (pret() ? null : () => chargerScript(src));
   const correction = (id) => (id && id !== "A1" ? [fichier("contenu/ecrit.js", () => window.REGLES_ECRIT), fichier("contenu/dico.js", () => window.DICO)] : []); // pour les petits textes
@@ -515,6 +515,7 @@
     $$("#tabbar a").forEach((a) => a.classList.toggle("actif", a.dataset.tab === nom));
     const n = cartesDues().length, b = $("#badge-revision");
     b.textContent = n > 99 ? "99+" : n; b.hidden = !n;
+    $("#badge-histoires").hidden = !histoires || !histoires.nouveau();
   }
 
   let dernierConseil = 0;
@@ -1587,6 +1588,9 @@
   route(/^\/progres$/, ecranProgres);
   route(/^\/plus$/, ecranPlus);
   route(/^\/credits$/, ecranCredits);
+  // Les grandes parties à part (histoires.js…) : elles reçoivent les outils de l'appli et ajoutent leurs écrans.
+  const OUTILS = { D: () => D, $, $$, esc, G, VOIX, VILLES, ICONE, iso, ajout, ecart, sauver, pratique, statsSemaine, plein, ongletActif: (n) => ongletActif(n), route, fichier, bip, toast, muet, boutonSon, synth, enonce, dire, parle, melange, guideBulle, animerBulles, decorLieu, jouerSerie, ecranFin, villeCourante, testReussi, rejouer: (f) => { rejouer = f; } };
+  histoires = window.HISTOIRES(OUTILS);
   route(/.*/, () => ecranVille());
   window.addEventListener("hashchange", naviguer);
   window.__ecrans = routes.slice(0, -1).map(([re]) => re); // pour les tests automatiques

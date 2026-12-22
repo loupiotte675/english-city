@@ -55,6 +55,10 @@ window.VOIX = {
   comptoir: { nom: "Check-in", voix: { lang: "en-GB", pitch: 0.75 } },
   agent: { nom: "Officer", voix: { lang: "en-US", pitch: 0.95 } },
   bagages: { nom: "Airport desk", voix: { lang: "en-AU", pitch: 1.05 } },
+  // Le roman et la série : celui qui raconte, l'écran vert, la voix qui annonce les lieux.
+  theo: { nom: "Theo", voix: { lang: "en-GB", pitch: 0.9 } },
+  ecran: { nom: "Écran", voix: { lang: "en-US", pitch: 0.6 } },
+  narrateur: { nom: "Narrateur", voix: { lang: "en-GB", pitch: 0.65 } },
   // Harbourton (B1) et la suite
   owen: { nom: "Owen", voix: { lang: "en-GB", pitch: 0.72 } },
   leo: { nom: "Leo", voix: { lang: "en-US", pitch: 0.95 } },

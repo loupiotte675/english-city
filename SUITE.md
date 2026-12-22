@@ -28,10 +28,10 @@ Puis captures en 360 × 640 et 412 × 915, relecture de l'anglais, et envoi sur 
 - [x] Test de niveau B1 (texte + écoute)
 
 ### 3. Le roman
-- [ ] ROMAN.md : plan complet
-- [ ] Espace « Mon roman »
-- [ ] 10 chapitres A1
-- [ ] 10 chapitres A2
+- [x] ROMAN.md : plan complet
+- [x] Espace « Mon roman » (onglet Histoires, `histoires.js`)
+- [x] 10 chapitres A1
+- [x] 10 chapitres A2
 - [ ] 15 chapitres B1
 
 ### 4. Les épisodes
