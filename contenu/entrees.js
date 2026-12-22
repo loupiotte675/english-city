@@ -37,4 +37,5 @@ window.ENTREES = {
   cinema: { image: "emilie", entree: ["Popcorn? You can't watch a film without it!", "Du pop-corn ? On ne regarde pas un film sans ça !"], mission: ["Quick! The film starts in ten minutes!", "Vite ! Le film commence dans dix minutes !"] },
   series: { image: "meghane", entree: ["One more episode? You can't say no!", "Encore un épisode ? Tu ne peux pas dire non !"], mission: ["Hurry up! The finale starts at nine!", "Dépêche-toi ! Le dernier épisode commence à neuf heures !"] },
   debat: { image: "kira", entree: ["Coffee first, arguments later!", "D'abord le café, ensuite les arguments !"], mission: ["The room is full. It's your turn!", "La salle est pleine. C'est ton tour !"] },
+  actus: { image: "emilie", entree: ["Welcome to the newsroom! Can you spell?", "Bienvenue à la rédaction ! Tu sais écrire sans fautes ?"], mission: ["Eighteen minutes left, and no front page!", "Plus que dix-huit minutes, et pas de une !"] },
 };
