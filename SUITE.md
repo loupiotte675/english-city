@@ -35,8 +35,8 @@ Puis captures en 360 × 640 et 412 × 915, relecture de l'anglais, et envoi sur 
 - [x] 15 chapitres B1
 
 ### 4. Les épisodes
-- [ ] SERIE.md : plan + lecteur d'épisodes
-- [ ] 6 épisodes B1
+- [x] SERIE.md : plan + lecteur d'épisodes
+- [x] 6 épisodes B1
 
 ### 5. B2 Brightwell
 - [ ] Le Cinéma

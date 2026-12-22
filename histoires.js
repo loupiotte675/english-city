@@ -4,6 +4,7 @@
 window.HISTOIRES = (A) => {
   "use strict";
   const { $, $$, esc, G, VOIX, ICONE, iso, ecart, route, bip, muet } = A;
+  const francais = (t) => esc(t).replace(/ ([!?:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0"); // jamais un « ? » tout seul à la ligne
   const app = $("#app"), INFO = window.INFO_HISTOIRES || { roman: [], serie: [] };
   const NIVEAUX = ["A1", "A2", "B1", "B2", "C1"];
   const roman = () => (A.D().roman ||= { debut: "", lus: {}, taille: 19, nuit: false });
@@ -176,7 +177,7 @@ window.HISTOIRES = (A) => {
           ${blocs.map((b, i) => `<div class="pr-bloc ${b.ecran ? "ecran" : ""}" data-i="${i}" data-en="${esc(b.en.join(" "))}" data-fr="${esc(b.fr)}">
             ${b.ecran ? `<pre class="terminal">${b.en.map((x) => `&gt; ${habiller(x, [])}`).join("\n")}</pre>` : `<p class="pr-en">${habiller(b.en[0], neufs)}</p>`}
             <span class="pr-outils">${muet() ? "" : `<button data-son aria-label="Écouter ce paragraphe">${ICONE.son}</button>`}${b.fr ? `<button data-fr-voir>Traduction</button>` : ""}</span>
-            ${b.fr ? `<p class="pr-fr" hidden>${esc(b.fr)}</p>` : ""}
+            ${b.fr ? `<p class="pr-fr" hidden>${francais(b.fr)}</p>` : ""}
           </div>`).join("")}
           <footer><p>Fin du chapitre ${n}</p><button class="gros-bouton" id="pr-fin">3 questions, puis les mots</button></footer>
         </article>
@@ -243,10 +244,10 @@ window.HISTOIRES = (A) => {
       app.innerHTML = `
         <div class="page-serie" data-etape="${etape}">
           <div class="pr-haut"><a class="bouton-rond petit" href="#/serie" aria-label="Quitter">${ICONE.fermer}</a><div class="pr-barre"><i></i></div>${A.boutonSon()}</div>
-          <header><small>Épisode ${n} · ${etape === 1 ? (muet() ? "première lecture" : "première écoute, sans texte") : "deuxième fois, avec le texte"}</small><h1>${esc(e.titre)}</h1>${etape === 1 ? `<p>${esc(e.resume)}</p>` : `<p>${muet() ? "Relis tranquillement." : "Réécoute en suivant le texte."} Touche un mot pour le comprendre.</p>`}</header>
+          <header><small>Épisode ${n} · ${etape === 1 ? (muet() ? "première lecture" : "première écoute, sans texte") : "deuxième fois, avec le texte"}</small><h1>${esc(e.titre)}</h1>${etape === 1 ? `<p>${francais(e.resume)}</p>` : `<p>${muet() ? "Relis tranquillement." : "Réécoute en suivant le texte."} Touche un mot pour le comprendre.</p>`}</header>
           ${muet() ? "" : `<div class="poste"><div class="ondes" aria-hidden="true">${"<i></i>".repeat(24)}</div><p class="poste-lieu" aria-live="polite">Appuie sur lecture</p><p class="poste-qui">&nbsp;</p>
             <div class="poste-boutons"><button class="bouton-rond" id="ep-arriere" aria-label="Reculer d'une réplique">${IC.arriere}</button><button class="gros-son" id="ep-jouer" aria-label="Lecture ou pause">${ICONE.jouer}</button><button class="bouton-rond" id="ep-lent" aria-pressed="false" aria-label="Plus lentement">${ICONE.tortue}</button></div></div>`}
-          ${avecTexte ? `<div class="ep-texte">${etape === 3 || muet() ? `<button class="indice" id="ep-fr">Afficher la traduction</button>` : ""}${scenes.map((sc, k) => `<section><h2>${esc(sc.lieu.split("|")[0])}<small>${esc((sc.lieu.split("|")[1] || "").trim())}</small></h2>${sc.lignes.map((l, j) => `<div class="ep-ligne" data-l="${k}-${j}" data-en="${esc(l.en)}" data-fr="${esc(l.fr)}"><b>${esc(nomVoix(l.voix))}</b><p>${habiller(l.en, neufs)}</p><p class="ep-fr" hidden>${esc(l.fr)}</p></div>`).join("")}</section>`).join("")}</div>` : `<p class="ep-conseil">Tu ne comprendras pas tout, et c'est normal. Attrape l'histoire : qui parle, où, et ce qui se passe.</p>`}
+          ${avecTexte ? `<div class="ep-texte">${etape === 3 || muet() ? `<button class="indice" id="ep-fr">Afficher la traduction</button>` : ""}${scenes.map((sc, k) => `<section><h2>${esc(sc.lieu.split("|")[0])}<small>${esc((sc.lieu.split("|")[1] || "").trim())}</small></h2>${sc.lignes.map((l, j) => `<div class="ep-ligne" data-l="${k}-${j}" data-en="${esc(l.en)}" data-fr="${esc(l.fr)}"><b>${esc(nomVoix(l.voix))}</b><p>${habiller(l.en, neufs)}</p><p class="ep-fr" hidden>${francais(l.fr)}</p></div>`).join("")}</section>`).join("")}</div>` : `<p class="ep-conseil">Tu ne comprendras pas tout, et c'est normal. Attrape l'histoire : qui parle, où, et ce qui se passe.</p>`}
           <div class="lecteur-bas"><button class="gros-bouton" id="ep-suite">${etape === 1 ? "Aux questions !" : "J'ai fini l'épisode"}</button></div>
         </div>`;
       const P = $(".page-serie"), barre = $(".pr-barre i");
