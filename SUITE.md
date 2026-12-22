@@ -32,7 +32,7 @@ Puis captures en 360 × 640 et 412 × 915, relecture de l'anglais, et envoi sur 
 - [x] Espace « Mon roman » (onglet Histoires, `histoires.js`)
 - [x] 10 chapitres A1
 - [x] 10 chapitres A2
-- [ ] 15 chapitres B1
+- [x] 15 chapitres B1
 
 ### 4. Les épisodes
 - [ ] SERIE.md : plan + lecteur d'épisodes
