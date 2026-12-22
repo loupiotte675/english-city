@@ -119,6 +119,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .portrait.parle .portrait-in { animation: parle .5s ease-in-out infinite alternate; }
 @keyframes onde-voix { to { transform: scale(1.28); opacity: 0; } }
 @keyframes parle { from { transform: translateY(0) rotate(-1deg); } to { transform: translateY(-3px) rotate(1.5deg); } }
+.avatar-svg { stroke: none; }
 .avatar-svg .yeux { transform-origin: 50% 48%; animation: cligne 5s infinite; }
 @keyframes apparait { from { transform: scale(.4) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes respire { 0%, 100% { transform: translateY(0) rotate(0) scale(1); } 50% { transform: translateY(-4px) rotate(-1.5deg) scale(1.025); } }
@@ -739,3 +740,35 @@ select.champ { font-size: 17px; margin-bottom: 14px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- Petits textes à écrire, avec correction ---------- */
+.redaction .red-consigne { margin: 0; font-size: 18px; line-height: 1.4; }
+.red-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.red-points li { display: flex; align-items: flex-start; gap: 10px; font-size: 18px; font-weight: 700; line-height: 1.3; }
+.red-points i { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 9px; border: 3px solid var(--ligne); color: transparent; transition: background .25s, border-color .25s; }
+.red-points i svg { width: 18px; height: 18px; stroke-width: 4; }
+.red-points .oui i { border-color: var(--vert); background: var(--vert); color: #fff; animation: pop .35s; }
+.red-points .non i { border-color: var(--orange); border-style: dashed; }
+.red-points small { display: block; margin-top: 2px; font-size: 16px; font-weight: 600; font-style: italic; color: var(--encre-douce); }
+.redaction .indice { justify-self: start; }
+.champ-texte { width: 100%; min-height: 168px; padding: 14px 16px; border: 3px solid color-mix(in srgb, var(--c) 40%, #fff); border-radius: 20px; background: color-mix(in srgb, var(--c) 6%, #fff); color: var(--encre); font: 600 20px/1.45 var(--corps, Nunito, sans-serif); resize: vertical; field-sizing: content; }
+.champ-texte:focus { outline: none; border-color: color-mix(in srgb, var(--c) 80%, #1d1a3a); }
+.red-compte { margin: -4px 0 0; text-align: right; font-size: 16px; color: var(--encre-douce); }
+.red-compte.bon { color: var(--vert-fonce); font-weight: 800; }
+.red-retour:empty { display: none; }
+.corrige { animation: monte .35s cubic-bezier(.2, .8, .2, 1) both; }
+.corrige h3 { display: flex; align-items: flex-start; gap: 10px; margin: 0; font-size: 21px; font-weight: 600; line-height: 1.25; color: #0b5a42; }
+.corrige.ko h3 { color: #8f3d07; }
+.corrige h3 svg { flex: none; width: 28px; height: 28px; stroke-width: 3; }
+.red-relu { margin: 0; padding: 12px 14px; border-radius: 16px; background: #f4f1ff; font-size: 18px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.red-relu mark { padding: 1px 3px; border-radius: 6px; background: #ffd9b8; color: #7a3000; font-weight: 800; }
+.fautes { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.fautes li { padding-left: 14px; border-left: 5px solid var(--orange); }
+.fautes p { margin: 0; font-size: 19px; line-height: 1.35; }
+.fautes s { color: #8f3d07; text-decoration-thickness: 2px; }
+.fautes b { margin-left: 4px; color: #0b5a42; }
+.fautes small { display: block; margin-top: 3px; font-size: 16px; line-height: 1.4; color: var(--encre-douce); }
+.corrige .aide-texte { margin: 0; }
+.corrige .indice { justify-self: start; }
+.red-modele { display: grid; gap: 10px; }
+.lecteur-bas .discret { margin-bottom: 12px; }

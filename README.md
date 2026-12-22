@@ -2,14 +2,15 @@
 
 Apprendre l'anglais en explorant une ville, quartier par quartier, de A1 à C1. Boss final : un épisode de série sans sous-titres.
 
-- **Les villes** : 5 villes (A1 → C1) reliées par le train. Chaque quartier est une situation de la vie, avec sa guide, 5 à 8 leçons de 5 minutes et une mission (une vraie conversation). Test de niveau à la fin de chaque ville. Ville A1 (Rosebury) complète : 8 quartiers, 40 leçons, 614 mots.
+- **Les villes** : 5 villes (A1 → C1) reliées par le train. Chaque quartier est une situation de la vie, avec sa guide, 5 à 8 leçons de 5 minutes et une mission (une vraie conversation). Test de niveau à la fin de chaque ville. Villes A1 (Rosebury) et A2 (Maplewood) complètes : 15 quartiers, 82 leçons, 15 missions, 1 454 mots.
 - **Révision** : les mots appris reviennent juste avant d'être oubliés (répétition espacée), sous forme de jeu.
 - **Mode flemme** : 1 minute suffit pour garder sa chaîne. Pas de culpabilité si on rate un jour.
 - **Défi de la semaine** : un nouveau défi chaque semaine.
 - **Audio** : voix anglaise du téléphone, à écouter et réécouter (bouton lent).
+- **Écrire** : des petits textes dès A2, corrigés dans le téléphone avec l'explication de chaque faute repérée.
 - **Parler** : des phrases à dire au micro, corrigées mot par mot (Chrome, avec internet), ou à l'écrit quand on ne peut pas parler.
 
-Vague 1 : Café des Roses, Gare de Kings Road, Boutique Colours (A1).
+Prochaine ville : Harbourton (B1).
 
 PWA installable sur Android, fonctionne hors ligne. Zéro pub, aucun compte : tout reste dans le téléphone.
 

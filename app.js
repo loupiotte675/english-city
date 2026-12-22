@@ -8,7 +8,7 @@
   const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ───────────── Contenu : assemblage des quartiers et des leçons ─────────────
-  // Les leçons au format compact (contenu/a1-*.js) sont transformées ici en suite d'exercices.
+  // Les leçons au format compact (contenu/a1-*.js, a2-*.js) sont transformées ici en suite d'exercices.
   function lireMots(txt) {
     return txt.trim().split("\n").map((x) => { const [en, fr, ex, exfr] = x.split("|").map((s) => s.trim()); return { en, fr, ex, exfr }; });
   }
@@ -37,7 +37,9 @@
       if (k === 1 || (k === 0 && nb === 1)) notion(l.notions[1]);
     }
     const p = [0, 3, 6, 9, 12].map((i) => mots[i % mots.length]).filter((m, i, t) => t.findIndex((x) => x.fr === m.fr || x.en === m.en) === i);
-    if (p.length >= 4) E.push({ type: "paires", consigne: "Relie chaque mot à sa traduction", paires: p.map((m) => [m.en, m.fr.split(",")[0].replace(/\s*\(.*\)/, "")]) });
+    const court = (m) => m.fr.replace(/\s*\([^)]*\)/g, "").split(",")[0].trim() || m.fr; // sans les précisions entre parenthèses
+    const relier = p.filter((m, i) => p.findIndex((x) => court(x) === court(m)) === i);
+    if (relier.length >= 4) E.push({ type: "paires", consigne: "Relie chaque mot à sa traduction", paires: relier.map((m) => [m.en, court(m)]) });
     const phrases = mots.filter((m) => m.ex && m.ex.split(" ").length >= 4 && m.ex.split(" ").length <= 7);
     if (phrases.length) {
       const o = phrases[phrases.length - 1], intrus = mots.find((m) => !m.en.includes(" ") && !o.ex.toLowerCase().includes(m.en.toLowerCase()));
@@ -47,13 +49,14 @@
     }
     if (l.dialogue) { E.push({ type: "dialogue", ...l.dialogue }); l.dialogue.questions.forEach(([q, choix]) => E.push({ type: "qcm", consigne: q, choix, bonne: 0 })); }
     if (l.lecture) { E.push({ type: "lecture", ...l.lecture }); l.lecture.questions.forEach(([q, choix]) => E.push({ type: "qcm", consigne: q, choix, bonne: 0 })); }
+    if (l.redaction) E.push({ type: "redaction", ...l.redaction });
     return { id: l.id, titre: l.titre, sousTitre: l.sousTitre, etapes: E };
   }
   // Deux phrases à dire par leçon : une courte au milieu, une plus longue avant le dialogue.
   // Toujours une phrase déjà vue, et jamais une phrase demandée plus tard (elle donnerait la réponse).
   function ajouterOral(etapes) {
     const cle = (s) => s.toLowerCase().replace(/[^a-z' ]/g, "").trim();
-    const dicible = (s) => { const m = s.split(" "); return m.length >= 2 && m.length <= 7 && /^[A-Za-z' ,.!?-]+$/.test(s) && m.slice(1).every((x) => /^(I\b|[a-z])/.test(x)) && !/^(Manon|Kira)\b/.test(s); }; // les noms propres sont mal reconnus
+    const dicible = (s) => { const m = s.split(" "); return m.length >= 2 && m.length <= 7 && /^[A-Za-z' ,.!?-]+$/.test(s) && m.slice(1).every((x) => /^(I\b|[a-z])/.test(x)) && !/^(Manon|Kira|Nora|Amara|Priya|Liam|Zoe|Leo|Kim)\b/.test(s); }; // les noms propres sont mal reconnus
     const vues = [], demandees = new Map();
     etapes.forEach((e, i) => {
       const voir = (en, fr) => { if (en && fr && dicible(en)) vues.push({ en, fr, i, n: en.split(" ").length }); };
@@ -77,7 +80,7 @@
     if (a) suite.splice(milieu, 0, exo(a));
     return suite;
   }
-  const Q = [...window.QUARTIERS, ...(window.QUARTIERS_A1 || [])].map((q) => ({
+  const Q = [...window.QUARTIERS, ...(window.QUARTIERS_A1 || []), ...(window.QUARTIERS_A2 || [])].map((q) => ({
     ...q, lecons: [...q.lecons, ...((window.LECONS_PLUS || {})[q.id] || [])].map((l) => (l.etapes ? l : construireLecon(l))).map((l) => ({ ...l, etapes: ajouterOral(l.etapes) })),
   }));
   const villeDe = (q) => VILLES.find((v) => (v.quartiers || []).includes(q.id)) || VILLES[0];
@@ -87,7 +90,7 @@
 
   // ───────────── Données ─────────────
   const CLE = "anglais";
-  const DEFAUT = { lecons: {}, missions: {}, cartes: {}, jours: [], semaines: {}, tests: {}, reglages: { vitesse: 0.9, sons: true, voix: "", muet: false }, vu: {} };
+  const DEFAUT = { lecons: {}, missions: {}, cartes: {}, jours: [], semaines: {}, tests: {}, textes: {}, reglages: { vitesse: 0.9, sons: true, voix: "", muet: false }, vu: {} };
   let D = (() => { try { return Object.assign(structuredClone(DEFAUT), JSON.parse(localStorage.getItem(CLE)) || {}); } catch (e) { return structuredClone(DEFAUT); } })();
   D.reglages = Object.assign({}, DEFAUT.reglages, D.reglages);
   // Les guides ont changé de prénom : on met à jour les phrases déjà rangées dans le carnet.
@@ -288,7 +291,7 @@
   function portrait(cle, taille = "m") {
     const g = G[cle] || G.kira;
     return `<div class="portrait taille-${taille}" style="--c:${g.couleur}" data-guide="${cle}">
-      <div class="portrait-in">${avatarSVG(cle)}<div class="photo"><img src="${g.photo}" alt="" onload="photoGuide(this)" onerror="this.parentElement.remove()">${paupieres(g)}</div></div>
+      <div class="portrait-in">${avatarSVG(cle)}${g.photo ? `<div class="photo"><img src="${g.photo}" alt="" onload="photoGuide(this)" onerror="this.parentElement.remove()">${paupieres(g)}</div>` : ""}</div>
     </div>`;
   }
   // Avec une vraie photo, deux paupières couleur peau se ferment de temps en temps : la guide cligne des yeux.
@@ -350,7 +353,8 @@
   const lecon = (id) => { for (const q of Q) for (const l of q.lecons) if (l.id === id) return { q, l }; return null; };
   const quartier = (id) => Q.find((q) => q.id === id);
   const nbFaites = (q) => q.lecons.filter((l) => D.lecons[l.id]).length;
-  const quartierOuvert = (i) => i === 0 || !!D.missions[Q[i - 1].id];
+  // Un quartier s'ouvre après la mission du précédent ; le premier d'une nouvelle ville, après le test de la ville d'avant.
+  const quartierOuvert = (i) => i === 0 || (!!D.missions[Q[i - 1].id] && (Q[i].ville === Q[i - 1].ville || testReussi(villeDe(Q[i - 1]))));
   const leconOuverte = (q, i) => i === 0 || !!D.lecons[q.lecons[i - 1].id];
   const missionOuverte = (q) => nbFaites(q) === q.lecons.length;
   const quartierFini = (q) => !!D.missions[q.id];
@@ -382,7 +386,9 @@
   }
 
   // ───────────── Vérification des réponses tapées ─────────────
-  const CONTRACTIONS = { "i'm": "i am", "it's": "it is", "what's": "what is", "where's": "where is", "that's": "that is", "i'd": "i would", "you're": "you are", "don't": "do not", "he's": "he is", "she's": "she is", "we're": "we are", "they're": "they are", "there's": "there is", "i'll": "i will", "i've": "i have", "isn't": "is not", "doesn't": "does not", "can't": "can not", "cannot": "can not" };
+  const CONTRACTIONS = { "i'm": "i am", "it's": "it is", "what's": "what is", "where's": "where is", "that's": "that is", "i'd": "i would", "you're": "you are", "don't": "do not", "he's": "he is", "she's": "she is", "we're": "we are", "they're": "they are", "there's": "there is", "i'll": "i will", "i've": "i have", "isn't": "is not", "doesn't": "does not", "can't": "can not", "cannot": "can not",
+    "didn't": "did not", "wasn't": "was not", "weren't": "were not", "haven't": "have not", "hasn't": "has not", "hadn't": "had not", "won't": "will not", "aren't": "are not", "shouldn't": "should not", "couldn't": "could not", "wouldn't": "would not", "mustn't": "must not", "let's": "let us",
+    "you'll": "you will", "he'll": "he will", "she'll": "she will", "it'll": "it will", "we'll": "we will", "they'll": "they will", "you've": "you have", "we've": "we have", "they've": "they have", "you'd": "you would", "he'd": "he would", "she'd": "she would", "we'd": "we would", "they'd": "they would", "who's": "who is", "how's": "how is", "here's": "here is" };
   function norm(s) {
     let t = String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘`´]/g, "'")
       .replace(/[.,!?;:"«»()]/g, " ").replace(/\s+/g, " ").trim();
@@ -396,12 +402,76 @@
     return d[a.length][b.length];
   }
   // Renvoie "ok", "presque" (petite faute de frappe) ou "non".
+  const entier = (s) => norm(s).replace(/\bis (got|been|gone)\b/g, "has $1"); // he's got = he has got
   function comparer(saisie, reponses) {
-    const s = norm(saisie); if (!s) return "non";
-    if (reponses.some((r) => norm(r) === s)) return "ok";
-    if (reponses.some((r) => { const n = norm(r); return n.length > 4 && distance(n, s) <= (n.length > 12 ? 2 : 1); })) return "presque";
+    const s = entier(saisie); if (!s) return "non";
+    if (reponses.some((r) => entier(r) === s)) return "ok";
+    if (reponses.some((r) => { const n = entier(r); return n.length > 4 && distance(n, s) <= (n.length > 12 ? 2 : 1); })) return "presque";
     return "non";
   }
+
+  // ───────────── Correction des petits textes ─────────────
+  // Les règles (fautes typiques de francophones) sont dans contenu/ecrit.js, les mots courants dans contenu/dico.js.
+  const droit = (t) => t.replace(/[’‘`´]/g, "'").replace(/[“”]/g, '"');
+  const compterMots = (t) => (t.match(/[A-Za-zÀ-ÿ0-9][\wÀ-ÿ'’-]*/g) || []).length;
+  let dico = null, dicoLecons = null, dicoRare = null;
+  function chargerDico() {
+    if (dico) return;
+    dicoLecons = new Set(); // les mots vus dans l'appli passent en premier dans les suggestions
+    const voir = (t) => (String(t).toLowerCase().match(/[a-z]+/g) || []).forEach((m) => dicoLecons.add(m));
+    Q.forEach((q) => q.lecons.forEach((l) => l.etapes.forEach((e) => {
+      if (e.type === "decouverte") e.mots.forEach((m) => { voir(m.en); voir(m.ex || ""); });
+      if (e.type === "dialogue") e.lignes.forEach((x) => voir(x[1]));
+      if (e.type === "lecture") voir(e.en);
+      if (e.type === "redaction") voir(e.modele);
+    })));
+    dicoRare = new Set((window.DICO_RARE || "").split(" ")); // reconnus, mais jamais proposés
+    dico = new Set([...(window.DICO || "").split(" "), ...dicoLecons]);
+  }
+  const motConnu = (m) => dico.has(m) || dicoRare.has(m) || [[/iest$/, "y"], [/ier$/, "y"], [/ies$/, "y"], [/s$/, ""], [/es$/, ""], [/ied$/, "y"], [/ed$/, ""], [/d$/, ""], [/ing$/, ""], [/ing$/, "e"], [/ly$/, ""], [/er$/, ""], [/est$/, ""]].some(([re, x]) => m.length > 4 && re.test(m) && dico.has(m.replace(re, x)));
+  function motProche(m) {
+    const max = m.length <= 4 ? 1 : 2; let mieux = null, note = 99;
+    const inverse = (x) => x.length === m.length && [...m].filter((c, i) => c !== x[i]).length === 2 && [...m].sort().join() === [...x].sort().join(); // deux lettres échangées
+    dico.forEach((x) => {
+      if (x.length < 3 || Math.abs(x.length - m.length) > max) return;
+      const d = inverse(x) ? 1 : distance(m, x); if (d > max) return;
+      const n = d * 2 + (dicoLecons.has(x) ? 0 : 1.5) + (x[0] === m[0] ? 0 : 1); if (n < note) { note = n; mieux = x; }
+    });
+    return mieux;
+  }
+  // Renvoie les fautes repérées : { debut, fin, mieux, pourquoi }, dans l'ordre du texte.
+  function relire(brut) {
+    const t = droit(brut), fautes = [];
+    const libre = (a, b) => !fautes.some((f) => a < f.fin && b > f.debut);
+    const noter = (debut, fin, mieux, pourquoi) => { if (libre(debut, fin) && mieux !== t.slice(debut, fin)) fautes.push({ debut, fin, mieux, pourquoi }); };
+    (window.REGLES_ECRIT || []).forEach(({ re, mieux, pourquoi, sauf, garde }) => {
+      for (const m of t.matchAll(re)) {
+        const avant = t.slice(0, m.index).split(/[.!?\n]/).pop();
+        if ((sauf && sauf.test(avant)) || (garde && !garde(m))) continue;
+        let x = typeof mieux === "function" ? mieux(m) : mieux.replace(/\$(\d)/g, (_, k) => m[k] || "");
+        if (/^[A-Z]/.test(m[0]) || !avant.trim()) x = x[0].toUpperCase() + x.slice(1);
+        noter(m.index, m.index + m[0].length, x, pourquoi);
+      }
+    });
+    chargerDico();
+    for (const m of t.matchAll(/[A-Za-zÀ-ÿ]+(?:'[a-z]+)?/g)) {
+      const mot = m[0], bas = mot.toLowerCase(), piege = (window.MOTS_PIEGES || {})[bas.normalize("NFD").replace(/[\u0300-\u036f]/g, "")];
+      const debutPhrase = !t.slice(0, m.index).split(/[.!?\n]/).pop().trim();
+      if (piege && !/^(Ami|Mais)$/.test(mot)) { noter(m.index, m.index + mot.length, piege, "Orthographe à revoir : c'est l'écriture anglaise de ce mot."); continue; }
+      const nom = /^\p{Lu}/u.test(mot);
+      if (mot.includes("'") || mot.length < 3 || (nom && (!debutPhrase || mot.length < 5)) || /^(caf|fianc|clich)é/i.test(mot) || Object.values({ ...G, ...VOIX }).some((g) => g.nom === mot)) continue; // les noms propres passent
+      if (motConnu(bas)) continue;
+      const p = motProche(bas); if (nom && (!p || distance(bas, p) > 1)) continue;
+      noter(m.index, m.index + mot.length, p ? `${p} ?` : "?", p ? "Je ne connais pas ce mot. C'est peut-être une faute de frappe." : "Je ne connais pas ce mot anglais. Vérifie-le, ou dis-le avec un mot plus simple.");
+    }
+    for (const m of t.matchAll(/(^|[.!?]\s+|\n\s*)([a-z][\w']*)/g)) { const a = m.index + m[1].length; noter(a, a + m[2].length, m[2][0].toUpperCase() + m[2].slice(1), "Une phrase commence par une majuscule."); }
+    for (const m of t.matchAll(/(\w+) +([!?])/g)) noter(m.index, m.index + m[0].length, m[1] + m[2], "En anglais, pas d'espace avant ! et ?.");
+    for (const m of t.matchAll(/(?:^|[.!?\n]\s*)((?:do|does|did|can|could|would|are|is|will|have|has|should|shall) (?:you|he|she|we|they|it|I)\b[^.!?\n]*)\./gi)) { const b = m.index + m[0].length, der = m[1].split(" ").pop(); noter(b - der.length - 1, b, `${der}?`, "C'est une question : elle finit par un point d'interrogation."); }
+    const f = t.trimEnd(), derniere = f.split(/[.!?\n]/).pop().trim();
+    if (derniere && !/[.!?…)"]$/.test(f) && derniere.split(" ").length > 3) { const der = derniere.split(" ").pop(); noter(f.length - der.length, f.length, `${der}.`, "N'oublie pas le point à la fin de la phrase."); }
+    return fautes.sort((a, b) => a.debut - b.debut);
+  }
+  window.__relire = relire; window.__norm = norm; // pour les tests automatiques
 
   // ───────────── Vérification de l'oral ─────────────
   // Le téléphone écrit « 2 pears » pour « two pears » ou « to » pour « two » : à l'oreille c'est pareil, donc c'est juste.
@@ -460,7 +530,7 @@
   const villeOuverte = (v) => { const i = VILLES.indexOf(v); return i === 0 || (Q.some((q) => q.ville === v.id) && testReussi(VILLES[i - 1])); };
   function villeCourante() {
     const s = prochaineEtape(); if (s) return s.q.ville;
-    const v = VILLES.find((x) => Q.some((q) => q.ville === x.id) && !testReussi(x)); return (v || VILLES[0]).id;
+    const v = VILLES.filter((x) => Q.some((q) => q.ville === x.id)); return (v.find((x) => !testReussi(x)) || v[v.length - 1]).id; // tout est fini : la dernière ville jouable
   }
   function ecranVille(idVille) {
     plein(false); ongletActif("ville");
@@ -472,11 +542,11 @@
     const defi = defiSemaine(), sd = statsSemaine();
     const valeur = defi.stat === "jours" ? D.jours.filter((j) => { const d = new Date(j + "T12:00"), s = semaine(d), t = semaine(); return s.an === t.an && s.num === t.num; }).length : sd[defi.stat] || 0;
     const prog = Math.min(valeur, defi.cible);
-    const jouables = Q.map((q, i) => ({ ...q, ouvert: quartierOuvert(i), fini: quartierFini(q), avancement: (nbFaites(q) + (D.missions[q.id] ? 1 : 0)) / (q.lecons.length + 1) })).filter((q) => q.ville === V.id);
+    const jouables = Q.map((q, i) => ({ ...q, ouvert: quartierOuvert(i), verrou: villeOuverte(V) ? "1" : "ville", fini: quartierFini(q), avancement: (nbFaites(q) + (D.missions[q.id] ? 1 : 0)) / (q.lecons.length + 1) })).filter((q) => q.ville === V.id);
     const tous = jouables.length ? jouables : (V.prevus || []).map((q, i) => ({ ...q, id: `prevu-${i}`, niveau: V.id, avenir: true }));
     // Dernier arrêt de la ville : la gare centrale (test de niveau, puis train pour la ville suivante).
     const fin = V.prevus && !jouables.length ? null : { id: "train", nom: testReussi(V) ? (suivanteV ? `Train pour ${suivanteV.nom}` : "Toutes les villes !") : `Test de niveau ${V.id}`,
-      situation: testReussi(V) ? (suivanteV ? `Niveau ${suivanteV.id}` : "Bravo") : "Puis le train pour la ville suivante", niveau: V.id, dessin: "train", couleur: V.couleur, train: true,
+      situation: testReussi(V) ? (suivanteV ? `Niveau ${suivanteV.id}` : "Bravo") : "Puis le train pour la ville suivante", niveau: V.id, dessin: "train", couleur: V.couleur, train: true, verrou: villeOuverte(V) ? "train" : "ville",
       ouvert: villeFinie(V), fini: testReussi(V), avancement: (D.tests[V.id] || {}).score / 100 || 0 };
     if (fin) tous.push(fin);
 
@@ -491,13 +561,16 @@
     D.vu[cleSemaine()] = true; sauver();
 
     const ferme = !villeOuverte(V);
-    const texteGuide = ferme ? `${V.nom} (niveau ${V.id}) arrive avec la vague ${V.vague || ""}. Voici les quartiers prévus : pour l'instant, on explore ${VILLES[0].nom} !` : msg;
+    const texteGuide = ferme && jouables.length ? `Voici ${V.nom}, la ville du niveau ${V.id}. Le train part de ${VILLES[vIdx - 1].nom} : termine ses missions, réussis le test ${VILLES[vIdx - 1].id}, et tu arrives ici !` : ferme ? `${V.nom} (niveau ${V.id}) arrive avec la vague ${V.vague || ""}. Voici les quartiers prévus : pour l'instant, on explore ${VILLES[0].nom} !` : msg;
     let dock; // la prochaine étape, toujours sous le pouce
     if (suite) {
       const mission = suite.type === "mission", titre = mission ? suite.q.mission.titre.replace("Mission : ", "") : suite.l.titre;
       dock = { href: mission ? `#/mission/${suite.q.id}` : `#/lecon/${suite.l.id}`, c: suite.q.couleur, tag: mission ? "Mission du quartier" : "Prochaine leçon · 5 min", titre: titre[0].toUpperCase() + titre.slice(1), lieu: suite.q.nom };
-    } else if (villeFinie(VILLES[0]) && !testReussi(VILLES[0])) dock = { href: "#/test/A1", c: "#1fa37e", tag: "Fin de la ville · 10 min", titre: "Test de niveau A1", lieu: `Gare centrale de ${VILLES[0].nom}` };
-    else dock = { href: "#/revision", c: "#1fa37e", tag: "Ville A1 terminée", titre: "Bravo, tu es A1 !", lieu: "Maplewood (A2) arrive bientôt" };
+    } else {
+      const aTester = VILLES.find((v) => villeFinie(v) && !testReussi(v));
+      if (aTester) dock = { href: `#/test/${aTester.id}`, c: "#1fa37e", tag: "Fin de la ville · 10 min", titre: `Test de niveau ${aTester.id}`, lieu: `Gare centrale de ${aTester.nom}` };
+      else { const n = VILLES.findIndex((v) => v.id === niveauEstime()), apres = VILLES[n + 1]; dock = { href: "#/revision", c: "#1fa37e", tag: `Ville ${VILLES[n].id} terminée`, titre: `Bravo, tu es ${VILLES[n].id} !`, lieu: apres ? `${apres.nom} (${apres.id}) arrive bientôt` : "Révise quand tu veux" }; }
+    }
 
     app.innerHTML = `
       <section class="ville ciel-${m.cle}">
@@ -508,7 +581,7 @@
         <header class="haut-ville">
           <div>
             <p class="date">${date}</p>
-            <h1>${m.salut} !</h1>
+            <h1>${m.salut}!</h1>
           </div>
           ${boutonSon()}
           <div class="chaine ${faitAujourdhui() ? "faite" : ""}" title="Jours de pratique d'affilée (jours de repos inclus)">
@@ -545,7 +618,7 @@
     $$(".ville-puce.fermee").forEach((el) => el.addEventListener("click", () => bip("tap")));
     $$(".lieu[data-ferme]").forEach((el) => el.addEventListener("click", () => {
       bip("tap"); el.classList.remove("secoue"); void el.offsetWidth; el.classList.add("secoue");
-      toast(el.dataset.ferme === "1" ? "Termine la mission du quartier précédent pour ouvrir celui-ci." : el.dataset.ferme === "train" ? "Termine les missions de tous les quartiers de la ville pour passer le test." : `Niveau ${el.dataset.ferme} : ce quartier arrive dans une prochaine vague.`);
+      toast(el.dataset.ferme === "ville" ? `Pour venir ici, réussis le test de niveau ${VILLES[vIdx - 1].id} à la gare de ${VILLES[vIdx - 1].nom}.` : el.dataset.ferme === "1" ? "Termine la mission du quartier précédent pour ouvrir celui-ci." : el.dataset.ferme === "train" ? "Termine les missions de tous les quartiers de la ville pour passer le test." : `Niveau ${el.dataset.ferme} : ce quartier arrive dans une prochaine vague.`);
     }));
   }
   // La carte : une ville en 3D isométrique. Tout est placé sur une grille de 412 unités de large (1 u = largeur / 412).
@@ -586,7 +659,7 @@
         const [x, y] = centre(i), clos = q.avenir || !q.ouvert, actuel = i === ici;
         const href = q.train ? (q.fini && suivanteDe(q) ? `#/ville/${suivanteDe(q)}` : `#/test/${q.niveau}`) : `#/quartier/${q.id}`;
         return `<a class="lieu ${q.avenir ? "avenir" : clos ? "ferme" : q.fini ? "fini" : "ouvert"} ${q.boss ? "boss" : ""} ${q.train ? "gare-centrale" : ""} ${actuel ? "actuel" : ""}"
-            style="--x:${x};--y:${y};--c:${q.couleur};--d:${Math.min(i, 5) * 0.07}s;z-index:${i + 1}" ${clos ? `role="link" aria-disabled="true" data-ferme="${q.avenir ? q.niveau : q.train ? "train" : "1"}"` : `href="${href}"`}>
+            style="--x:${x};--y:${y};--c:${q.couleur};--d:${Math.min(i, 5) * 0.07}s;z-index:${i + 1}" ${clos ? `role="link" aria-disabled="true" data-ferme="${q.avenir ? q.niveau : q.verrou}"` : `href="${href}"`}>
           <div class="lieu-dessin">${batiment(q.dessin, nuit)}</div>
           ${clos ? `<span class="lieu-badge">${ICONE.cadenas}</span>` : q.fini ? `<span class="lieu-badge fait">${ICONE.ok}</span>` : ""}
           ${actuel ? `<span class="lieu-guide">${portrait(q.guide || "kira", "s")}</span>` : ""}
@@ -682,7 +755,9 @@
   }
 
   // Joue une suite d'étapes. Les exercices ratés reviennent une fois à la fin.
+  let sansRetour = false; // dans un test, une question ratée ne revient pas : on ne le promet pas
   function jouerSerie({ q, guide, etapes, titre, fin, sansRattrapage, decor, retour }) {
+    sansRetour = !!sansRattrapage;
     plein(true); oralEcrit = false;
     const file = etapes.map((e, i) => ({ e, i, rattrapage: false }));
     const total = file.length;
@@ -737,7 +812,7 @@
         ${presque ? `<p>Attention à l'orthographe : <b>${esc(bonne)}</b></p>` : ""}
         ${!ok && bonne ? `<p>Bonne réponse : ${muet ? `<b>${esc(bonne)}</b>` : `<button class="lien-son" data-dire="${esc(bonne)}" data-guide="${guide}">${ICONE.son}<b>${esc(bonne)}</b></button>`}</p>` : ""}
         ${explication ? `<p class="feuille-expli">${explication}</p>` : ""}
-        ${!ok ? `<p class="feuille-note">Pas grave : on la revoit à la fin.</p>` : ""}
+        ${!ok ? `<p class="feuille-note">${sansRetour ? "Pas grave : on continue." : "Pas grave : on la revoit à la fin."}</p>` : ""}
         <button class="gros-bouton ${ok ? "vert" : "orange"}" id="suite">Continuer</button>
       </div>`;
     $("#suite").onclick = () => { bip("tap"); suite(); };
@@ -763,7 +838,7 @@
           <div class="dlg-options"><button class="indice" id="dlg-texte" ${muet() ? "hidden" : ""}>Afficher le texte</button><button class="indice" id="dlg-fr" ${muet() ? "" : "hidden"}>Traduction</button></div>
         </div>`;
       const ol = $(".dlg-lignes", corps);
-      const jouer = (lent) => direSuite(lignes, { lent, auDebut: (i) => { $$(".dlg-ligne", ol).forEach((x, k) => x.classList.toggle("parle", k === i)); }, aLaFin: () => $$(".dlg-ligne", ol).forEach((x) => x.classList.remove("parle")) });
+      const jouer = (lent) => direSuite(lignes, { lent, vitesse: D.reglages.vitesse * (e.allure || 1), auDebut: (i) => { $$(".dlg-ligne", ol).forEach((x, k) => x.classList.toggle("parle", k === i)); }, aLaFin: () => $$(".dlg-ligne", ol).forEach((x) => x.classList.remove("parle")) });
       $("#dlg-jouer", corps).onclick = () => jouer(false);
       $("#dlg-lent", corps).onclick = () => jouer(true);
       $("#dlg-texte", corps).onclick = (ev) => { ol.classList.remove("cache"); ev.currentTarget.remove(); $("#dlg-fr", corps).hidden = false; };
@@ -783,6 +858,65 @@
       $("#lec-fr", corps).onclick = (ev) => { $(".lec-fr", corps).hidden = false; ev.currentTarget.remove(); };
       bas.innerHTML = `<button class="gros-bouton" id="ok">J'ai lu : aux questions !</button>`;
       $("#ok").onclick = () => { bip("tap"); termine(true); };
+    },
+    // Petit texte à écrire : une liste de choses à dire, puis une correction expliquée. Rien à écouter, rien à dire à voix haute.
+    redaction({ e, guide, corps, bas, termine }) {
+      const garde = D.textes[e.titre], depart = !e.noter && garde && !garde.fini ? garde.t : "";
+      const aide = `Écris ${e.mots} mots ou plus, avec des phrases simples. ${e.noter ? "Pense à tout ce qui est dans la liste." : "Je relis et je t'explique tes fautes."}`;
+      corps.innerHTML = `${ligneGuide(guide, aide)}
+        <div class="carte-question redaction">
+          <div class="dlg-tete"><span class="pastille douce">Petit texte</span><b>${esc(e.titre)}</b></div>
+          <p class="red-consigne">${esc(e.consigne)}</p>
+          <ul class="red-points">${e.points.map(([quoi, , exemple]) => `<li><i>${ICONE.ok}</i><span>${esc(quoi)}<small hidden>${esc(exemple)}</small></span></li>`).join("")}</ul>
+          ${e.noter ? "" : `<button class="indice" id="red-aide">${ICONE.ampoule} Des idées pour démarrer ?</button>`}
+          <textarea id="texte" class="champ-texte" rows="6" lang="en" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="Écris en anglais…" aria-label="Ton texte en anglais">${esc(depart)}</textarea>
+          <p class="red-compte" aria-live="polite"></p>
+        </div>
+        <div class="red-retour"></div>`;
+      const zone = $("#texte", corps), retour = $(".red-retour", corps), points = $$(".red-points li", corps), compte = $(".red-compte", corps);
+      let ecrit = false, attente;
+      const garder = (fini) => { D.textes[e.titre] = { t: zone.value, date: iso(), fini }; sauver(); };
+      const etat = () => {
+        const n = compterMots(zone.value);
+        compte.innerHTML = `<b>${n}</b> mot${n > 1 ? "s" : ""} sur ${e.mots}${n >= e.mots ? " : c'est la bonne longueur" : ""}`; compte.classList.toggle("bon", n >= e.mots);
+        const b = $("#corriger"); if (b) b.disabled = n < 5;
+      };
+      const boutonCorriger = () => { bas.innerHTML = `<button class="gros-bouton" id="corriger" disabled>${e.noter ? "Rendre mon texte" : "Corriger mon texte"}</button>`; $("#corriger").onclick = corriger; etat(); };
+      zone.oninput = () => { if (!$("#corriger")) boutonCorriger(); etat(); if (!e.noter) { clearTimeout(attente); attente = setTimeout(() => garder(false), 500); } };
+      $("#red-aide", corps)?.addEventListener("click", (ev) => { $$(".red-points small", corps).forEach((x) => { x.hidden = false; }); ev.currentTarget.remove(); });
+      function corriger() {
+        clearTimeout(attente); zone.blur();
+        const t = zone.value.trim(), n = norm(t), fautes = relire(t);
+        const trouves = e.points.map(([, re, , brut]) => new RegExp(re, "i").test(n) && (!brut || t.includes(brut)));
+        points.forEach((li, i) => { li.className = trouves[i] ? "oui" : "non"; $("small", li).hidden = trouves[i]; });
+        const manque = trouves.filter((x) => !x).length, court = compterMots(t) < e.mots, ok = !manque && !court;
+        bip(ok ? "ok" : "ko"); reagir(ok, $(".portrait", corps));
+        if (ok && !ecrit) { ecrit = true; statsSemaine().ecrits++; }
+        if (!e.noter) garder(ok);
+        const vus = fautes.slice(0, 8); let relu = "", k = 0;
+        fautes.forEach((f) => { relu += esc(t.slice(k, f.debut)) + `<mark>${esc(t.slice(f.debut, f.fin))}</mark>`; k = f.fin; });
+        relu += esc(t.slice(k));
+        const bilan = ok ? (fautes.length ? "Tout y est ! Regarde juste les petites fautes." : "Tout y est, et je ne vois aucune faute. Bravo !")
+          : [manque ? `Il manque ${manque === 1 ? "une chose" : `${manque} choses`} de la liste.` : "", court ? `Ton texte est un peu court : vise ${e.mots} mots.` : ""].filter(Boolean).join(" ");
+        retour.innerHTML = `<section class="carte-question corrige ${ok ? "ok" : "ko"}">
+          <h3>${ok ? ICONE.ok : ICONE.ampoule}<span>${bilan}</span></h3>
+          ${fautes.length ? `<p class="red-relu">${relu}</p>
+            <ol class="fautes">${vus.map((f) => `<li><p><s>${esc(t.slice(f.debut, f.fin))}</s> <b>${esc(f.mieux)}</b></p><small>${esc(f.pourquoi)}</small></li>`).join("")}</ol>
+            ${fautes.length > vus.length ? `<p class="aide-texte">Et ${fautes.length - vus.length} autre${fautes.length - vus.length > 1 ? "s" : ""} : corrige déjà celles-ci.</p>` : ""}` : ""}
+          <p class="aide-texte">Je repère les fautes les plus courantes, pas toutes. Compare avec l'exemple.</p>
+          <button class="indice" id="red-modele">Voir un texte d'exemple</button>
+        </section>`;
+        $("#red-modele", retour).onclick = (ev) => {
+          ev.currentTarget.outerHTML = `<div class="red-modele"><p class="lec-en">${e.modele.match(/[^.!?]+[.!?]+|[^.!?]+$/g).map((p) => `<button class="lec-phrase" data-dire="${esc(p.trim())}" data-guide="${guide}">${esc(p.trim())}</button>`).join(" ")}</p><p class="lec-fr">${esc(e.modeleFr)}</p></div>`;
+        };
+        bas.innerHTML = `${!e.noter && (!ok || fautes.length) ? `<button class="gros-bouton discret" id="ameliorer">Améliorer mon texte</button>` : ""}<button class="gros-bouton" id="ok">Continuer</button>`;
+        $("#ameliorer")?.addEventListener("click", () => { bip("tap"); boutonCorriger(); zone.focus({ preventScroll: true }); zone.scrollIntoView({ block: "center", behavior: reduit ? "auto" : "smooth" }); });
+        // Dans une leçon, un texte réussi compte dans le score ; un texte incomplet n'enlève rien.
+        $("#ok").onclick = () => { bip("tap"); if (!e.noter) garder(true); termine(ok, !!e.noter || ok); };
+        if (e.noter) zone.readOnly = true;
+        requestAnimationFrame(() => window.scrollTo({ top: retour.getBoundingClientRect().top + window.scrollY - 76, behavior: reduit ? "auto" : "smooth" }));
+      }
+      boutonCorriger();
     },
     explication({ e, guide, corps, bas, termine }) {
       corps.innerHTML = `${guideBulle(guide, e.texte, { taille: "xl", classe: "grande-bulle" })}
@@ -977,14 +1111,14 @@
   }
 
   // ───────────── Fin de leçon / mission ─────────────
-  function ecranFin({ q, guide, titre, lignes, retour }) {
-    plein(true); bip("fini"); confettis();
-    const g = G[guide], cri = hasard(g.bravo);
+  function ecranFin({ q, guide, titre, lignes, retour, encore }) { // encore : pas encore réussi, on encourage sans crier victoire
+    plein(true); bip("fini"); if (!encore) confettis();
+    const g = G[guide], cri = encore ? "Keep going!" : hasard(g.bravo);
     app.innerHTML = `
       <div class="fin" style="--c:${q ? q.couleur : g.couleur}">
         <div class="fin-guide">${portrait(guide, "xl")}</div>
         <h1>${esc(titre)}</h1>
-        <p class="fin-en"><button class="lien-son" data-dire="${esc(cri)}" data-guide="${guide}">${ICONE.son}<b>${esc(cri)}</b></button> ${esc(g.nom)} est fière de toi.</p>
+        <p class="fin-en"><button class="lien-son" data-dire="${esc(cri)}" data-guide="${guide}">${ICONE.son}<b>${esc(cri)}</b></button> ${esc(g.nom)} ${encore ? "croit en toi" : "est fière de toi"}.</p>
         <div class="fin-stats">${lignes.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div>
         <a class="gros-bouton blanc" href="${retour}">Continuer</a>
       </div>`;
@@ -1029,12 +1163,12 @@
       if (i >= q.mission.lignes.length) {
         const premiere = !D.missions[q.id];
         D.missions[q.id] = { date: iso(), erreurs }; statsSemaine().lecons++; pratique();
-        const idx = Q.indexOf(q), prochain = Q[idx + 1];
+        const idx = Q.indexOf(q), prochain = Q[idx + 1] && Q[idx + 1].ville === q.ville ? Q[idx + 1] : null, test = !prochain && villeFinie(villeDe(q)) && !testReussi(villeDe(q));
         setTimeout(() => ecranFin({ q, guide: q.guide, titre: "Mission réussie !", lignes: [
           [String(q.mission.lignes.filter((l) => l.qui === "moi").length), "répliques en anglais"],
           [erreurs ? String(erreurs) : "0", erreurs ? "petites gaffes (ça arrive à tout le monde)" : "gaffe : parfait"],
-          ...(premiere && prochain ? [["Nouveau", `quartier ouvert : ${prochain.nom}`]] : []),
-        ], retour: premiere && prochain ? "#/" : `#/quartier/${q.id}` }), 600);
+          ...(premiere && prochain ? [["Nouveau", `quartier ouvert : ${prochain.nom}`]] : premiere && test ? [["Test", `de niveau ${q.ville} ouvert à la gare`]] : []),
+        ], retour: premiere && (prochain || test) ? "#/" : `#/quartier/${q.id}` }), 600);
         return;
       }
       const l = q.mission.lignes[i++];
@@ -1048,7 +1182,7 @@
           bas.onclick = null; bulleMoi(c.en); dire(c.en, "kira"); bas.innerHTML = "";
           bip(c.ok ? "ok" : "ko"); reagir(c.ok);
           await new Promise((r) => setTimeout(r, 600));
-          await bulleGuide(c.reaction);
+          await bulleGuide(c.reaction, c.fr);
           if (c.explication) conseil(c.explication);
           if (!c.ok) { erreurs++; i--; setTimeout(suite, 400); return; }
           suite();
@@ -1064,7 +1198,7 @@
           const val = input.value.trim(), ok = new RegExp(l.libre.modele, "i").test(norm(val));
           bas.innerHTML = ""; bulleMoi(val); bip(ok ? "ok" : "ko"); reagir(ok);
           await new Promise((r) => setTimeout(r, 500));
-          if (ok) { statsSemaine().ecrits++; await bulleGuide(l.libre.reaction); suite(); }
+          if (ok) { statsSemaine().ecrits++; await bulleGuide(l.libre.reaction, l.libre.fr); suite(); }
           else { erreurs++; await bulleGuide("Sorry?"); conseil(`Essaie par exemple : ${l.libre.exemple}`); i--; setTimeout(suite, 300); }
         };
       }
@@ -1145,7 +1279,7 @@
       barre.style.width = `${(Math.min(pos, cartes.length) / cartes.length) * 100}%`;
       if (pos >= file.length) return finJeu();
       const { c } = file[pos];
-      const leurres = melange(tous.filter((x) => x.en !== c.en)).slice(0, 2);
+      const leurres = melange(tous.filter((x) => x.en !== c.en && x.fr !== c.fr)).slice(0, 2);
       // Plus le mot est connu, plus l'exercice demande de le produire soi-même.
       const type = c.boite <= 0 ? "ecoute-fr" : c.boite === 1 ? hasard(["ecoute-fr", "fr-en"]) : c.boite === 2 ? hasard(["fr-en", "ecrire"]) : hasard(muet() ? ["ecrire"] : ["ecrire", "dictee", "ecrire"]);
       corps.innerHTML = ""; bas.innerHTML = "";
@@ -1235,24 +1369,26 @@
     if (!villeFinie(V)) { toast("Le test s'ouvre quand toutes les missions de la ville sont faites."); return (location.hash = "#/"); }
     const mots = melange(qs.flatMap((q) => q.lecons.flatMap((l) => l.etapes.filter((e) => e.type === "decouverte").flatMap((e) => e.mots))));
     const avecEx = mots.filter((m) => m.ex);
-    const etapes = [{ type: "explication", texte: `Le test de niveau ${V.id} : 20 questions sur tout ce que tu as vu à ${V.nom}. Pas de stress : pas de deuxième chance pendant le test, mais tu peux le repasser quand tu veux. À 70 % de bonnes réponses, tu es ${V.id} et le train t'attend !` }];
+    const banque = window.TESTS[V.id] || [], ecrit = melange(banque.filter((e) => e.type === "redaction"))[0];
+    const etapes = [{ type: "explication", texte: `Le test de niveau ${V.id} : 20 questions${ecrit ? " et un petit texte à écrire," : ""} sur tout ce que tu as vu à ${V.nom}. Pas de stress : pas de deuxième chance pendant le test, mais tu peux le repasser quand tu veux. À 70 % de bonnes réponses, tu es ${V.id} et le train t'attend !` }];
     mots.slice(0, 6).forEach((m, i) => { const autres = [...new Set(mots.slice(6).map((x) => x.fr))].filter((f) => f !== m.fr); etapes.push({ type: "ecoute", en: m.en, consigne: "Écoute. Ça veut dire quoi ?", choix: [m.fr, autres[i * 2], autres[i * 2 + 1]], bonne: 0 }); });
     avecEx.map((m) => ({ m, t: trouDans(m) })).filter((x) => x.t).slice(6, 11).forEach(({ m, t }) => etapes.push({ type: "trou", consigne: "Complète la phrase", phrase: t.phrase, fr: m.exfr, reponses: [t.reponse, m.en] }));
-    melange(window.TESTS[V.id] || []).slice(0, 5).forEach((e) => etapes.push(e));
+    melange(banque.filter((e) => e.type !== "redaction")).slice(0, 5).forEach((e) => etapes.push(e));
     const courtes = avecEx.filter((m) => m.ex.split(" ").length <= 6);
     courtes.slice(0, 2).forEach((m) => etapes.push({ type: "dictee", en: m.ex, consigne: "Écoute et écris la phrase" }));
     courtes.slice(2, 4).forEach((m) => etapes.push({ type: "ordre", consigne: "Remets les mots dans l'ordre", fr: m.exfr, mots: m.ex.split(" ") }));
-    const q0 = { ...qs[qs.length - 1], couleur: V.couleur };
+    if (ecrit) etapes.push({ ...ecrit, noter: true });
+    const q0 = { ...qs[qs.length - 1], couleur: V.couleur }, suivante = VILLES[VILLES.indexOf(V) + 1], prete = suivante && Q.some((q) => q.ville === suivante.id);
     jouerSerie({ q: q0, guide: "kira", etapes, titre: `Test ${V.id}`, sansRattrapage: true, decor: "train", fin: (res) => {
       const avant = D.tests[V.id];
       if (!avant || res.precision >= avant.score) D.tests[V.id] = { score: res.precision, date: iso() };
       pratique();
       const ok = res.precision >= 70, presque = res.precision >= 55;
-      ecranFin({ q: q0, guide: "kira", titre: ok ? `Tu es ${V.id} !` : presque ? `Presque ${V.id} !` : `En route vers ${V.id}`, lignes: [
+      ecranFin({ q: { ...q0, couleur: V.fonce || V.couleur }, guide: "kira", encore: !ok, titre: ok ? `Tu es ${V.id} !` : presque ? `Presque ${V.id} !` : `En route vers ${V.id}`, lignes: [
         [`${res.precision} %`, "de bonnes réponses"],
         [ok ? "Validé" : "70 %", ok ? `niveau ${V.id} estimé` : "pour valider le niveau"],
-        [ok ? (VILLES[VILLES.indexOf(V) + 1] ? "Train" : "Bravo") : "Révise", ok ? (VILLES[VILLES.indexOf(V) + 1] ? `${VILLES[VILLES.indexOf(V) + 1].nom} arrive à la prochaine vague` : "tout est fini") : "puis retente le test quand tu veux"],
-      ], retour: "#/" });
+        [ok ? (suivante ? "Train" : "Bravo") : "Révise", ok ? (prete ? `prêt à partir pour ${suivante.nom}` : suivante ? `${suivante.nom} arrive à la prochaine vague` : "tout est fini") : "puis retente le test quand tu veux"],
+      ], retour: ok && prete ? `#/ville/${suivante.id}` : "#/" });
     } });
   }
   function niveauEstime() {
@@ -1269,7 +1405,7 @@
     const cartes = Object.values(D.cartes), maitrises = cartes.filter((c) => c.boite >= 4).length;
     const cumul = Object.values(D.semaines).reduce((a, s) => { for (const k in s) a[k] = (a[k] || 0) + s[k]; return a; }, {});
     const comp = [
-      ["Lire", Math.min(100, Math.round((faites / toutesLecons.length) * 100))],
+      ["Lire", Math.min(100, Math.round((faites / Q.filter((q) => VILLES.findIndex((v) => v.id === q.ville) <= VILLES.indexOf(vc)).flatMap((q) => q.lecons).length) * 100))],
       ["Écrire", Math.min(100, Math.round(((cumul.ecrits || 0) / 120) * 100))],
       ["Écouter", Math.min(100, Math.round(((cumul.ecoutes || 0) / 200) * 100))],
       ["Parler", Math.min(100, Math.round(((cumul.oraux || 0) / 100) * 100))],
@@ -1410,7 +1546,7 @@
     const c = window.CREDITS || {};
     app.innerHTML = `<header class="entete"><a class="bouton-rond" href="#/plus" aria-label="Retour">${ICONE.retour}</a><div><h1>Crédits</h1></div></header>
       <section class="carte-blanche">
-        <p>Polices : Fredoka et Nunito (SIL Open Font License). Bâtiments et portraits de secours dessinés pour l'appli.</p>
+        <p>Polices : Fredoka et Nunito (SIL Open Font License). Bâtiments et portraits dessinés pour l'appli. Liste de mots courants : SCOWL, de Kevin Atkinson (<a class="lien" href="contenu/dico-licence.txt">mention légale</a>).</p>
         ${Object.keys(c).length ? Object.entries(c).map(([k, v]) => `<p><b>${esc(G[k] ? G[k].nom : k)}</b> : ${v.auteur ? `photo de ${esc(v.auteur)}, ` : ""}${esc(v.licence)}.${v.page ? ` <a class="lien" href="${esc(v.page)}" target="_blank" rel="noopener">Source</a>` : ""}</p>`).join("") : "<p>Photos des guides : à ajouter dans img/guides/ (voir README).</p>"}
       </section>`;
   }

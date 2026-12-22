@@ -24,7 +24,8 @@
 - Du vrai contenu, pas une coquille vide. On avance par vagues ; on finit une vague avant d'en lancer une autre.
 - Vague 1 (faite) : 3 quartiers A1 (Café, Gare, Boutique), dans `contenu/quartiers.js`.
 - Vague 2 (faite) : toute la ville A1 : 8 quartiers, 40 leçons, 8 missions, 614 mots, test de niveau A1. Contenu compact dans `contenu/a1-*.js`.
-- Vagues suivantes : vague 3 = A2, vague 4 = B1, etc. Grosses vagues : une ville entière à chaque fois.
+- Vague 3 (faite) : toute la ville A2 : 7 quartiers, 42 leçons, 7 missions, 840 mots (1 454 en tout), 21 petits textes à écrire, test de niveau A2. Contenu dans `contenu/a2-*.js` (guides et voix dans `a2-base.js`).
+- Vagues suivantes : vague 4 = B1 (Harbourton), vague 5 = B2, etc. Grosses vagues : une ville entière à chaque fois.
 - **Vocabulaire : objectif 8 000 mots** (familles de mots). Repères : A1 ≈ 600, A2 ≈ 1 500, B1 ≈ 2 500, B2 ≈ 4 000, C1 ≈ 8 000. Ordre de fréquence : les 2 000 mots les plus courants d'abord.
 - **15 à 20 nouveaux mots par leçon, toujours dans une phrase** (jamais un mot isolé) : chaque mot a sa phrase d'exemple et sa traduction. Pas de doublon d'un mot entre deux leçons (le carnet est indexé par le mot anglais).
 - Grammaire expliquée simplement en français, avec une progression qui suit le CECRL, pas seulement « devine ».
@@ -50,6 +51,10 @@ Elles me parlent dans des bulles qui s'écrivent, apparaissent en rebondissant, 
 
 Photos : `img/guides/emilie.jpg`, `manon.jpg`, `meghane.jpg`, `kira.jpg` (photos libres de droits, carrées, visage centré, 600 px). Tant qu'une photo manque, un portrait illustré animé s'affiche à sa place. Avec une photo, la guide respire, rebondit, réagit et cligne des yeux (paupières posées sur ses yeux ; position réglable par guide avec `yeux: { g: [x%, y%], d: [x%, y%], l: largeur %, a: inclinaison }` dans `GUIDES`). Crédits obligatoires dans `credits.js`.
 
+### Les guides de Maplewood (A2)
+Portraits illustrés animés (`PERSOS` dans `dessins.js`), pas de photo.
+- **Nora** : la voisine (appartement, puis la fête). **Dr Kim** : la médecin. **Amara** : la banque et la poste. **Jade** : la coach (salle de sport, puis l'aéroport).
+
 ## La motivation
 - Mode flemme : 1 minute (4 cartes, ou 3 mots si le carnet est vide), et la journée compte.
 - Pas de culpabilité : la chaîne pardonne jusqu'à 2 jours de repos d'affilée ; au retour après une pause, message gentil (« Content de te revoir »). Jamais de reproche.
@@ -69,6 +74,7 @@ Photos : `img/guides/emilie.jpg`, `manon.jpg`, `meghane.jpg`, `kira.jpg` (photos
 
 ## Format du contenu
 - Leçon compacte (`contenu/a1-*.js`) : `mots` (une ligne par mot : `anglais | français | phrase | traduction`), `notions` (1 ou 2, avec leurs exercices), `dialogue` (voix, répliques, questions avec la bonne réponse en premier), `lecture` optionnelle. `construireLecon` (app.js) en fait les exercices : mots par groupes de 6 → écoute + trou/écrire, puis la notion, paires, ordre, dictée, dialogue, lecture.
+- Petit texte à écrire (`redaction` d'une leçon, ou étape `redaction` d'un test) : consigne, nombre de mots minimum, points à traiter (`[ce qu'il faut dire, expression régulière, exemple]`), texte modèle et traduction. La correction se fait dans le téléphone : règles de fautes typiques dans `contenu/ecrit.js` (chaque règle explique pourquoi), orthographe avec `contenu/dico.js` (liste SCOWL, licence dans `dico-licence.txt`). Principe : rater une faute plutôt que d'en inventer une. Aucun modèle ni aucune phrase de l'appli ne doit déclencher de fausse alerte.
 - Les leçons écrites à la main (`etapes`) restent possibles (vague 1).
 - Vérifier après chaque vague : pas de doublon de mots, toutes les leçons jouables jusqu'au bout (tests Playwright).
 

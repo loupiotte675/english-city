@@ -1,6 +1,6 @@
 // Hors ligne : tout le code, les polices et les images sont mis en cache à l'installation.
 // Change VERSION à chaque mise à jour de l'appli pour que le téléphone la récupère.
-const VERSION = "anglais-v9";
+const VERSION = "anglais-v10";
 const ETAT = "anglais-etat"; // dernier jour pratiqué, écrit par l'appli pour le rappel du soir
 const FICHIERS = [
   "./",
@@ -13,6 +13,17 @@ const FICHIERS = [
   "contenu/a1-base.js",
   "contenu/a1-quartiers-1.js",
   "contenu/a1-quartiers-2.js",
+  "contenu/a2-base.js",
+  "contenu/a2-appart.js",
+  "contenu/a2-medecin.js",
+  "contenu/a2-banque.js",
+  "contenu/a2-poste.js",
+  "contenu/a2-sport.js",
+  "contenu/a2-aeroport.js",
+  "contenu/a2-fete.js",
+  "contenu/ecrit.js",
+  "contenu/dico.js",
+  "contenu/dico-licence.txt",
   "contenu/villes.js",
   "manifest.webmanifest",
   "polices/fredoka.woff2",
