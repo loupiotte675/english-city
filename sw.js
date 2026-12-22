@@ -1,6 +1,6 @@
 // Hors ligne : tout le code, les polices et les images sont mis en cache à l'installation.
 // Change VERSION à chaque mise à jour de l'appli pour que le téléphone la récupère.
-const VERSION = "anglais-v9";
+const VERSION = "anglais-v10";
 const ETAT = "anglais-etat"; // dernier jour pratiqué, écrit par l'appli pour le rappel du soir
 const FICHIERS = [
   "./",
@@ -32,9 +32,11 @@ self.addEventListener("install", (e) => {
   }).then(() => self.skipWaiting()));
 });
 
+// Les caches sont partagés avec les autres applis de loupiotte675.github.io :
+// ne supprimer que les anciens caches de cette appli, ceux en « anglais- ».
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys()
-    .then((cles) => Promise.all(cles.filter((k) => k !== VERSION && k !== ETAT).map((k) => caches.delete(k))))
+    .then((cles) => Promise.all(cles.filter((k) => k.startsWith("anglais-") && k !== VERSION && k !== ETAT).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 

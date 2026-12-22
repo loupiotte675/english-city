@@ -75,6 +75,7 @@ Photos : `img/guides/emilie.jpg`, `manon.jpg`, `meghane.jpg`, `kira.jpg` (photos
 ## La technique
 - PWA en JavaScript sans framework, même base que les autres applis (Cuisine) : `index.html`, `style.css`, `app.js`, données en fichiers `.js`, routage par `#/…`, `sw.js`, `manifest.webmanifest`, `icones/`.
 - Hors ligne et en ligne : `sw.js` met tout en cache. **Changer `VERSION` dans `sw.js` à chaque mise à jour.**
+- **Caches partagés** : toutes mes applis sont sur la même adresse (`loupiotte675.github.io`) et partagent leurs caches. `sw.js` ne supprime que les anciens caches de cette appli, ceux dont le nom commence par `anglais-`. Ne jamais toucher aux autres, sinon les autres applis ne marchent plus hors ligne.
 - Tout reste dans le téléphone (localStorage, clé `anglais`). Changement d'appareil : Réglages › Sauvegarde (fichier JSON).
 - Rappel du soir (20 h à 22 h, seulement si rien n'a été fait) : Réglages › Rappel du soir donne un code à mettre dans le secret GitHub `RAPPEL` ; `.github/workflows/rappel.yml` réveille le téléphone, `sw.js` décide d'afficher ou non.
 - Hébergé sur GitHub Pages (`.nojekyll` à la racine).
