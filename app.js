@@ -901,7 +901,7 @@
       function juger({ textes, erreur }) {
         repos();
         if (!textes.length) {
-          if (["not-allowed", "service-not-allowed"].includes(erreur)) { dis("Le micro est bloqué.<small>Dans Chrome : Paramètres › Paramètres des sites › Micro, puis autorise ${location.hostname}.</small>"); boutonBas("Faire à l'écrit", passerEcrit); }
+          if (["not-allowed", "service-not-allowed"].includes(erreur)) { dis("Le micro est bloqué.<small>Dans Chrome : Paramètres › Paramètres des sites › Micro, puis autorise " + location.hostname + ".</small>"); boutonBas("Faire à l'écrit", passerEcrit); }
           else if (["network", "language-not-supported", "audio-capture", "start"].includes(erreur)) { dis(erreur === "network" ? "Il faut internet pour cet exercice.<small>Réessaie, ou fais-le à l'écrit.</small>" : "Le micro ne répond pas.<small>Réessaie, ou fais-le à l'écrit.</small>"); boutonBas("Faire à l'écrit", passerEcrit); }
           else dis("Je n'ai rien entendu. Réessaie, un peu plus fort.");
           return;
