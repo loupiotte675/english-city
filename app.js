@@ -766,6 +766,7 @@
     sansRetour = !!sansRattrapage;
     plein(true); oralEcrit = false;
     const file = etapes.map((e, i) => ({ e, i, rattrapage: false }));
+    window.__serie = etapes; // pour les tests automatiques
     const total = file.length;
     let pos = 0, premiers = 0, verifs = 0, faits = 0;
     const debut = Date.now();
@@ -1390,14 +1391,15 @@
     if (!villeFinie(V)) { toast("Le test s'ouvre quand toutes les missions de la ville sont faites."); return (location.hash = "#/"); }
     const mots = melange(qs.flatMap(motsDe));
     const avecEx = mots.filter((m) => m.ex);
-    const banque = window.TESTS[V.id] || [], ecrit = melange(banque.filter((e) => e.type === "redaction"))[0];
-    const etapes = [{ type: "explication", texte: `Le test de niveau ${V.id} : 20 questions${ecrit ? " et un petit texte à écrire," : ""} sur tout ce que tu as vu à ${V.nom}. Pas de stress : pas de deuxième chance pendant le test, mais tu peux le repasser quand tu veux. À 70 % de bonnes réponses, tu es ${V.id} et le train t'attend !` }];
+    const banque = window.TESTS[V.id] || [], tirer = (type) => melange(banque.filter((e) => e.type === type))[0], ecrit = tirer("redaction"), ecoute = tirer("dialogue");
+    const etapes = [{ type: "explication", texte: `Le test de niveau ${V.id} : ${ecoute ? "une vingtaine de questions, une conversation à écouter et un texte à écrire," : `20 questions${ecrit ? " et un petit texte à écrire," : ""}`} sur tout ce que tu as vu à ${V.nom}. Pas de stress : pas de deuxième chance pendant le test, mais tu peux le repasser quand tu veux. À 70 % de bonnes réponses, tu es ${V.id} et le train t'attend !` }];
     mots.slice(0, 6).forEach((m, i) => { const autres = [...new Set(mots.slice(6).map((x) => x.fr))].filter((f) => f !== m.fr); etapes.push({ type: "ecoute", en: m.en, consigne: "Écoute. Ça veut dire quoi ?", choix: [m.fr, autres[i * 2], autres[i * 2 + 1]], bonne: 0 }); });
     avecEx.map((m) => ({ m, t: trouDans(m) })).filter((x) => x.t).slice(6, 11).forEach(({ m, t }) => etapes.push({ type: "trou", consigne: "Complète la phrase", phrase: t.phrase, fr: m.exfr, reponses: [t.reponse, m.en] }));
-    melange(banque.filter((e) => e.type !== "redaction")).slice(0, 5).forEach((e) => etapes.push(e));
+    melange(banque.filter((e) => !["redaction", "dialogue"].includes(e.type))).slice(0, V.id > "A2" ? 8 : 5).forEach((e) => etapes.push(e));
     const courtes = avecEx.filter((m) => m.ex.split(" ").length <= 6);
     courtes.slice(0, 2).forEach((m) => etapes.push({ type: "dictee", en: m.ex, consigne: "Écoute et écris la phrase" }));
     courtes.slice(2, 4).forEach((m) => etapes.push({ type: "ordre", consigne: "Remets les mots dans l'ordre", fr: m.exfr, mots: m.ex.split(" ") }));
+    if (ecoute) { etapes.push(ecoute); ecoute.questions.forEach(([x, choix]) => etapes.push({ type: "qcm", consigne: x, choix, bonne: 0 })); }
     if (ecrit) etapes.push({ ...ecrit, noter: true });
     const q0 = { ...qs[qs.length - 1], couleur: V.couleur }, suivante = VILLES[VILLES.indexOf(V) + 1], prete = suivante && Q.some((q) => q.ville === suivante.id);
     jouerSerie({ q: q0, guide: "kira", etapes, titre: `Test ${V.id}`, sansRattrapage: true, decor: "train", fin: (res) => {

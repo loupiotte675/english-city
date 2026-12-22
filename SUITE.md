@@ -24,8 +24,8 @@ Puis captures en 360 × 640 et 412 × 915, relecture de l'anglais, et envoi sur 
 - [x] Le Dépanneur
 - [x] Raconter ses vacances
 - [x] La Location de voitures
-- [ ] Les Infos (Laurine si son image arrive, sinon Méghane)
-- [ ] Test de niveau B1 (texte + écoute)
+- [x] Les Infos (Laurine si son image arrive, sinon Méghane)
+- [x] Test de niveau B1 (texte + écoute)
 
 ### 3. Le roman
 - [ ] ROMAN.md : plan complet

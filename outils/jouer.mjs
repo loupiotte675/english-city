@@ -73,10 +73,21 @@ await page.evaluate(() => {
     await attendre(".fin, .scene-fin", "fin de mission"); return large.slice();
   };
 });
-const tous = await page.evaluate(() => window.__contenu.map((q) => ({ id: q.id, ville: q.ville, lecons: q.lecons.map((l) => l.id) }))); liste ||= tous;
+await page.evaluate(() => {
+  window.__test = async (niveau) => {
+    await window.__chargerVille(niveau); document.querySelector("#app").innerHTML = ""; window.__serie = null; location.hash = `#/test/${niveau}`;
+    while (!window.__serie || !document.querySelector(".lecteur-corps")) await new Promise((r) => setTimeout(r, 100));
+    for (const e of window.__serie) await window.__etape(e, `test ${niveau}`);
+    while (!document.querySelector(".fin")) await new Promise((r) => setTimeout(r, 100));
+    const score = document.querySelector(".fin-stats b").textContent; if (score !== "100 %") throw new Error(`score ${score}`);
+    return [];
+  };
+});
+const tous = await page.evaluate(() => window.__contenu.map((q) => ({ id: q.id, ville: q.ville, lecons: q.lecons.map((l) => l.id) }))); const essais = await page.evaluate(() => window.VILLES.filter((v) => (v.quartiers || []).length && !(v.prevus || []).length).map((v) => v.id)); liste ||= [...tous, ...essais.map((v) => ({ id: `test-${v}`, ville: v, test: v }))];
 const essai = async (nom, f) => { ou = nom; try { const large = await f(); if (large.length) soucis.push(`${nom} : dépasse de l'écran (${large.slice(0, 3).join(", ")})`); n++; } catch (e) { soucis.push(`${nom} : ${e.message.split("\n")[0]}`); } };
 for (let q; (q = liste.shift());) {
   if (filtre.length && !filtre.includes(q.id) && !filtre.includes(q.ville)) continue;
+  if (q.test) { await essai(`test ${q.test}`, () => page.evaluate((v) => window.__test(v), q.test)); continue; }
   for (const l of q.lecons) await essai(l, () => page.evaluate((id) => window.__lecon(id), l));
   await essai(`mission ${q.id}`, () => page.evaluate((id) => window.__mission(id), q.id));
 }
@@ -84,6 +95,6 @@ await contexte.close();
 }
 await Promise.all(Array.from({ length: 4 }, onglet));
 await nav.close(); fermer();
-console.log(`${n} leçons et missions jouées jusqu'au bout.`);
+console.log(`${n} leçons, missions et tests joués jusqu'au bout.`);
 if (soucis.length) { console.error(`${soucis.length} souci(s) :`); [...new Set(soucis)].slice(0, 40).forEach((s) => console.error("  ✗", s)); process.exit(1); }
 console.log("Aucun souci.");

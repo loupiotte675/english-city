@@ -8,11 +8,8 @@ window.VILLES = [
   { id: "A2", nom: "Maplewood", sousTitre: "La vie de tous les jours", couleur: "#f2a93b", fonce: "#b8650a", mots: 1500,
     quartiers: ["appart", "medecin", "banque", "poste", "sport", "aeroport", "fete"],
     fichiers: ["contenu/a2-base.js", "contenu/a2-appart.js", "contenu/a2-medecin.js", "contenu/a2-banque.js", "contenu/a2-poste.js", "contenu/a2-sport.js", "contenu/a2-aeroport.js", "contenu/a2-fete.js"] },
-  { id: "B1", nom: "Harbourton", sousTitre: "Le port, le travail, les histoires", couleur: "#5b6ee1", mots: 2500, vague: 4,
-    quartiers: ["bureau", "appels", "garage", "vacances", "location"], fichiers: ["contenu/outils-contenu.js", "contenu/b1-bureau.js", "contenu/b1-appels.js", "contenu/b1-garage.js", "contenu/b1-plage.js", "contenu/b1-location.js"],
-    prevus: [
-      { nom: "Les Infos", situation: "Comprendre un journal radio", dessin: "infos", couleur: "#2b2350" },
-    ] },
+  { id: "B1", nom: "Harbourton", sousTitre: "Le port, le travail, les histoires", couleur: "#5b6ee1", mots: 2500,
+    quartiers: ["bureau", "appels", "garage", "vacances", "location", "infos"], fichiers: ["contenu/outils-contenu.js", "contenu/b1-bureau.js", "contenu/b1-appels.js", "contenu/b1-garage.js", "contenu/b1-plage.js", "contenu/b1-location.js", "contenu/b1-infos.js", "contenu/b1-test.js"] },
   { id: "B2", nom: "Brightwell", sousTitre: "La ville des écrans et des débats", couleur: "#e2557a", mots: 4000, vague: 5,
     prevus: [
       { nom: "Le Cinéma", situation: "Raconter un film, donner son avis", dessin: "cinema", couleur: "#e2557a" },
@@ -22,14 +19,14 @@ window.VILLES = [
       { nom: "L'Entretien d'embauche", situation: "Se vendre, parler de son parcours", dessin: "entretien", couleur: "#27ae8f" },
       { nom: "Le Labo tech", situation: "Technologie, expliquer un problème", dessin: "labo", couleur: "#2d9cdb" },
     ] },
-  { id: "C1", nom: "Studio City", sousTitre: "Comprendre comme un natif", couleur: "#2b2350", mots: 8000, vague: 6,
+  { id: "C1", nom: "Studio City", sousTitre: "Comprendre comme un natif", couleur: "#4a3aa8", mots: 8000, vague: 6,
     prevus: [
       { nom: "Le Club de l'humour", situation: "Blagues, ironie, sous-entendus", dessin: "humour", couleur: "#f2994a" },
       { nom: "Le Tour des accents", situation: "UK, US, Australie, Écosse, Irlande…", dessin: "accents", couleur: "#0097b2" },
       { nom: "La Rue de l'argot", situation: "Argot et langage familier", dessin: "argot", couleur: "#e2557a" },
       { nom: "Le Bar des expressions", situation: "Expressions idiomatiques", dessin: "bar", couleur: "#d35400" },
       { nom: "La Radio", situation: "Podcasts et débats rapides", dessin: "podcast", couleur: "#5b6ee1" },
-      { nom: "Le Studio TV", situation: "Boss final : un épisode sans sous-titres", dessin: "studio", couleur: "#2b2350", boss: true },
+      { nom: "Le Studio TV", situation: "Boss final : un épisode sans sous-titres", dessin: "studio", couleur: "#4a3aa8", boss: true },
     ] },
 ];
 
