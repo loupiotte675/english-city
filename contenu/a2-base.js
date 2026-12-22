@@ -4,22 +4,7 @@
 //   dialogue.allure : vitesse des voix par rapport au réglage (1.1 = un peu plus rapide qu'en A1)
 //   quartier.bonjour : ce que dit la guide à la première visite ; quartier.guides : quand elles sont plusieurs (la fête)
 // Les guides sont les mêmes que dans les autres villes : Émilie, Manon, Méghane et Kira (quartiers.js).
-// Ce fichier : les nouvelles voix, et de petites fonctions pour écrire le contenu plus court.
-
-// Nouveaux figurants des dialogues (accents variés).
-Object.assign(window.VOIX, {
-  liam: { nom: "Liam", voix: { lang: "en-IE", pitch: 0.9 } },
-  zoe: { nom: "Zoe", voix: { lang: "en-AU", pitch: 1.2 } },
-  mark: { nom: "Mark", voix: { lang: "en-GB", pitch: 0.7 } },
-  ruby: { nom: "Ruby", voix: { lang: "en-US", pitch: 1.2 } },
-  // Gens de passage, croisés une seule fois.
-  hill: { nom: "Mr Hill", voix: { lang: "en-GB", pitch: 0.6 } },
-  pharmacien: { nom: "Pharmacist", voix: { lang: "en-GB", pitch: 0.85 } },
-  comptoir: { nom: "Check-in", voix: { lang: "en-GB", pitch: 0.75 } },
-  agent: { nom: "Officer", voix: { lang: "en-US", pitch: 0.95 } },
-  bagages: { nom: "Airport desk", voix: { lang: "en-AU", pitch: 1.05 } },
-  tourisme: { nom: "Tourist office", voix: { lang: "en-IE", pitch: 1.0 } },
-});
+// Ce fichier : de petites fonctions pour écrire le contenu plus court.
 
 // Raccourcis d'écriture : ils fabriquent les mêmes exercices que ceux écrits en entier dans a1-*.js.
 window.A2 = {

@@ -7,15 +7,6 @@
 // Ce fichier : voix des figurants + leçons ajoutées au Café, à la Gare et à la Boutique.
 
 // Voix des personnages secondaires des dialogues (accents variés).
-window.VOIX = {
-  tom: { nom: "Tom", voix: { lang: "en-GB", pitch: 0.8 } },
-  lucy: { nom: "Lucy", voix: { lang: "en-GB", pitch: 1.2 } },
-  sam: { nom: "Sam", voix: { lang: "en-US", pitch: 0.9 } },
-  jack: { nom: "Jack", voix: { lang: "en-AU", pitch: 0.85 } },
-  priya: { nom: "Priya", voix: { lang: "en-GB", pitch: 1.05 } },
-  ben: { nom: "Ben", voix: { lang: "en-US", pitch: 0.75 } },
-};
-
 window.LECONS_PLUS = {
   // ───────────── Café : 2 leçons de plus ─────────────
   cafe: [

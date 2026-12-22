@@ -7,86 +7,32 @@
   const G = window.GUIDES, VOIX = window.VOIX || {}, VILLES = window.VILLES;
   const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ───────────── Contenu : assemblage des quartiers et des leçons ─────────────
-  // Les leçons au format compact (contenu/a1-*.js, a2-*.js) sont transformées ici en suite d'exercices.
-  function lireMots(txt) {
-    return txt.trim().split("\n").map((x) => { const [en, fr, ex, exfr] = x.split("|").map((s) => s.trim()); return { en, fr, ex, exfr }; });
-  }
-  const echapRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  function trouDans(m) { // la phrase d'exemple avec le mot remplacé par ___
-    if (!m.ex) return null;
-    const re = new RegExp(`(^|[^A-Za-z'])(${echapRe(m.en.replace(/[?…]/g, "").trim())})(?=[^A-Za-z']|$)`, "i");
-    const t = m.ex.match(re); if (!t) return null;
-    const i = t.index + t[1].length;
-    return { phrase: m.ex.slice(0, i) + "___" + m.ex.slice(i + t[2].length), reponse: t[2] };
-  }
-  function construireLecon(l) {
-    const mots = lireMots(l.mots), E = [];
-    const notion = (n) => { if (!n) return; E.push({ type: "explication", texte: n.texte, exemple: n.exemple }); E.push(...(n.exos || [])); };
-    const nb = Math.ceil(mots.length / 6), taille = Math.ceil(mots.length / nb);
-    for (let k = 0; k < nb; k++) {
-      const g = mots.slice(k * taille, (k + 1) * taille);
-      E.push({ type: "decouverte", titre: nb > 1 ? `${l.titre} (${k + 1}/${nb})` : l.titre, mots: g });
-      const frs = [...new Set(g.map((m) => m.fr))];
-      const cible = g[k % g.length];
-      E.push({ type: "ecoute", en: cible.en, consigne: "Écoute. Ça veut dire quoi ?", choix: [cible.fr, ...frs.filter((f) => f !== cible.fr).slice(0, 2)], bonne: 0 });
-      const avecTrou = g.map(trouDans).map((t, i) => t && i !== k % g.length ? { t, m: g[i] } : null).filter(Boolean);
-      if (k % 2 === 0 && avecTrou.length) { const { t, m } = avecTrou[avecTrou.length - 1]; E.push({ type: "trou", consigne: "Complète la phrase", phrase: t.phrase, fr: m.exfr, reponses: [t.reponse, m.en] }); }
-      else { const m = g[g.length - 1]; E.push({ type: "ecrire", consigne: "Écris en anglais", fr: m.fr, reponses: [m.en.replace(/[?…]/g, "").trim()], indice: `Ça commence par « ${m.en.slice(0, 2)}… »` }); }
-      if (k === 0) notion(l.notions[0]);
-      if (k === 1 || (k === 0 && nb === 1)) notion(l.notions[1]);
-    }
-    const p = [0, 3, 6, 9, 12].map((i) => mots[i % mots.length]).filter((m, i, t) => t.findIndex((x) => x.fr === m.fr || x.en === m.en) === i);
-    const court = (m) => m.fr.replace(/\s*\([^)]*\)/g, "").split(",")[0].trim() || m.fr; // sans les précisions entre parenthèses
-    const relier = p.filter((m, i) => p.findIndex((x) => court(x) === court(m)) === i);
-    if (relier.length >= 4) E.push({ type: "paires", consigne: "Relie chaque mot à sa traduction", paires: relier.map((m) => [m.en, court(m)]) });
-    const phrases = mots.filter((m) => m.ex && m.ex.split(" ").length >= 4 && m.ex.split(" ").length <= 7);
-    if (phrases.length) {
-      const o = phrases[phrases.length - 1], intrus = mots.find((m) => !m.en.includes(" ") && !o.ex.toLowerCase().includes(m.en.toLowerCase()));
-      E.push({ type: "ordre", consigne: "Remets les mots dans l'ordre", fr: o.exfr, mots: o.ex.split(" "), intrus: intrus ? [intrus.en] : [] });
-      const d = phrases.find((m) => m !== o && m.ex.split(" ").length <= 5) || phrases[0];
-      if (d !== o) E.push({ type: "dictee", en: d.ex, consigne: "Écoute et écris la phrase" });
-    }
-    if (l.dialogue) { E.push({ type: "dialogue", ...l.dialogue }); l.dialogue.questions.forEach(([q, choix]) => E.push({ type: "qcm", consigne: q, choix, bonne: 0 })); }
-    if (l.lecture) { E.push({ type: "lecture", ...l.lecture }); l.lecture.questions.forEach(([q, choix]) => E.push({ type: "qcm", consigne: q, choix, bonne: 0 })); }
-    if (l.redaction) E.push({ type: "redaction", ...l.redaction });
-    return { id: l.id, titre: l.titre, sousTitre: l.sousTitre, etapes: E };
-  }
-  // Deux phrases à dire par leçon : une courte au milieu, une plus longue avant le dialogue.
-  // Toujours une phrase déjà vue, et jamais une phrase demandée plus tard (elle donnerait la réponse).
-  function ajouterOral(etapes) {
-    const cle = (s) => s.toLowerCase().replace(/[^a-z' ]/g, "").trim();
-    const dicible = (s) => { const m = s.split(" "); return m.length >= 2 && m.length <= 7 && /^[A-Za-z' ,.!?-]+$/.test(s) && m.slice(1).every((x) => /^(I\b|[a-z])/.test(x)) && !/^(Manon|Kira|Priya|Liam|Zoe|Leo)\b/.test(s); }; // les noms propres sont mal reconnus
-    const vues = [], demandees = new Map();
-    etapes.forEach((e, i) => {
-      const voir = (en, fr) => { if (en && fr && dicible(en)) vues.push({ en, fr, i, n: en.split(" ").length }); };
-      if (e.type === "decouverte") e.mots.forEach((m) => voir(m.ex, m.exfr));
-      if (e.type === "explication" && e.exemple) voir(e.exemple.en, e.exemple.fr);
-      if (e.type === "ecoute") voir(e.en, e.choix[e.bonne]);
-      if (e.type === "ordre") { voir(e.mots.join(" "), e.fr); demandees.set(cle(e.mots.join(" ")), i); }
-      if (e.type === "dictee") demandees.set(cle(e.en), i);
-      if (e.type === "ecrire") e.reponses.forEach((r) => demandees.set(cle(r), i));
-      if (e.type === "trou") e.reponses.forEach((r) => demandees.set(cle(e.phrase.replace("___", r)), i));
-    });
-    const lecture = etapes.findIndex((e) => e.type === "dialogue" || e.type === "lecture"), fin = lecture < 0 ? etapes.length : lecture;
-    let milieu = Math.round(fin * 0.45);
-    while (milieu < fin && ["explication", "decouverte"].includes(etapes[milieu - 1].type)) milieu++;
-    const choisir = (place, ideal, sauf) => vues
-      .filter((c) => c.i < place && !(demandees.get(cle(c.en)) >= place) && cle(c.en) !== sauf)
-      .sort((a, b) => Math.abs(a.n - ideal) - Math.abs(b.n - ideal) || b.i - a.i)[0];
-    const a = choisir(milieu, 3), b = choisir(fin, 5, a && cle(a.en));
-    const suite = [...etapes], exo = (c) => ({ type: "parler", en: c.en, fr: c.fr });
-    if (b) suite.splice(fin, 0, exo(b));
-    if (a) suite.splice(milieu, 0, exo(a));
-    return suite;
-  }
-  const Q = [...window.QUARTIERS, ...(window.QUARTIERS_A1 || []), ...(window.QUARTIERS_A2 || [])].map((q) => ({
-    ...q, lecons: [...q.lecons, ...((window.LECONS_PLUS || {})[q.id] || [])].map((l) => (l.etapes ? l : construireLecon(l))).map((l) => ({ ...l, etapes: ajouterOral(l.etapes) })),
-  }));
-  const villeDe = (q) => VILLES.find((v) => (v.quartiers || []).includes(q.id)) || VILLES[0];
-  Q.forEach((q) => { q.ville = villeDe(q).id; });
+  // ───────────── Contenu : chargé ville par ville ─────────────
+  // Au démarrage, seulement le sommaire (noms des quartiers et des leçons, contenu/sommaire.js, fabriqué par outils/construire.mjs).
+  // Les leçons d'une ville arrivent quand on en a besoin ; hors ligne, elles sortent du cache du téléphone.
+  const { trouDans } = window.LECONS;
+  const Q = window.SOMMAIRE.map((q) => ({ ...q, lecons: q.lecons.map((l) => ({ ...l })) }));
+  const villeDe = (q) => VILLES.find((v) => v.id === q.ville);
   window.__contenu = Q; // pour les tests automatiques
-  Q.sort((a, b) => { const va = VILLES.findIndex((v) => v.id === a.ville), vb = VILLES.findIndex((v) => v.id === b.ville); return va - vb || VILLES[va].quartiers.indexOf(a.id) - VILLES[vb].quartiers.indexOf(b.id); });
+  const scripts = {};
+  const chargerScript = (src) => (scripts[src] ||= new Promise((oui, non) => {
+    const s = document.createElement("script"); s.src = src; s.async = false;
+    s.onload = oui; s.onerror = () => { delete scripts[src]; s.remove(); non(new Error(src)); };
+    document.head.appendChild(s);
+  }));
+  const villesPretes = {};
+  const villePrete = (id) => villesPretes[id] === true;
+  function chargerVille(id) {
+    if (villesPretes[id]) return Promise.resolve(villesPretes[id]);
+    return (villesPretes[id] = Promise.all(VILLES.find((v) => v.id === id).fichiers.map(chargerScript)).then(() => {
+      [...(id === "A1" ? window.QUARTIERS : []), ...(window[`QUARTIERS_${id}`] || [])].forEach((brut) => {
+        const q = Q.find((x) => x.id === brut.id); if (q) Object.assign(q, brut, { ville: id, lecons: window.LECONS.preparer(brut) });
+      });
+      suivreCartes(id); villesPretes[id] = true;
+    }).catch((e) => { delete villesPretes[id]; throw e; }));
+  }
+  window.__chargerVille = chargerVille;
+  const motsDe = (q) => q.lecons.flatMap((l) => (l.etapes || []).filter((e) => e.type === "decouverte").flatMap((e) => e.mots));
 
   // ───────────── Données ─────────────
   const CLE = "anglais";
@@ -94,8 +40,10 @@
   let D = (() => { try { return Object.assign(structuredClone(DEFAUT), JSON.parse(localStorage.getItem(CLE)) || {}); } catch (e) { return structuredClone(DEFAUT); } })();
   D.reglages = Object.assign({}, DEFAUT.reglages, D.reglages);
   // Un prénom ou une phrase a changé dans les leçons : les cartes déjà rangées dans le carnet suivent, sans perdre leur progression.
-  const PHRASES = new Map(Q.flatMap((q) => q.lecons.flatMap((l) => l.etapes.filter((e) => e.type === "decouverte").flatMap((e) => e.mots))).filter((m) => m.ex).map((m) => [m.en, m]));
-  Object.values(D.cartes).forEach((c) => { const m = PHRASES.get(c.en); if (m && c.ex) { c.ex = m.ex; c.exfr = m.exfr; } });
+  function suivreCartes(ville) {
+    const phrases = new Map(Q.filter((q) => q.ville === ville).flatMap(motsDe).filter((m) => m.ex).map((m) => [m.en, m]));
+    Object.values(D.cartes).forEach((c) => { const m = phrases.get(c.en); if (m && c.ex) { c.ex = m.ex; c.exfr = m.exfr; } });
+  }
   const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) { /* stockage bloqué : la partie continue sans être gardée */ } };
 
   // ───────────── Dates (vraie date du téléphone) ─────────────
@@ -459,7 +407,7 @@
     if (dico) return;
     dicoLecons = new Set(); // les mots vus dans l'appli passent en premier dans les suggestions
     const voir = (t) => (String(t).toLowerCase().match(/[a-z]+/g) || []).forEach((m) => dicoLecons.add(m));
-    Q.forEach((q) => q.lecons.forEach((l) => l.etapes.forEach((e) => {
+    Q.forEach((q) => q.lecons.forEach((l) => (l.etapes || []).forEach((e) => {
       if (e.type === "decouverte") e.mots.forEach((m) => { voir(m.en); voir(m.ex || ""); });
       if (e.type === "dialogue") e.lignes.forEach((x) => voir(x[1]));
       if (e.type === "lecture") voir(e.en);
@@ -537,16 +485,31 @@
 
   // ───────────── Navigation ─────────────
   const routes = [];
-  const route = (re, f) => routes.push([re, f]);
+  const route = (re, f, besoins) => routes.push([re, f, besoins]);
   function naviguer() {
     if (synth) synth.cancel();
     couperMicro();
     rejouer = null;
     $$(".confettis, .toast").forEach((x) => x.remove());
     const h = location.hash.slice(1) || "/";
-    for (const [re, f] of routes) { const m = h.match(re); if (m) { f(...m.slice(1)); break; } }
-    window.scrollTo(0, 0);
+    const [re, f, besoins] = routes.find(([x]) => x.test(h)), args = h.match(re).slice(1);
+    const ouvrir = () => { f(...args); window.scrollTo(0, 0); };
+    const manque = (besoins ? besoins(...args) : []).filter(Boolean), tour = ++navigation;
+    if (!manque.length) return ouvrir();
+    // Le contenu se charge : presque instantané depuis le cache, sinon un petit écran d'attente.
+    const attente = setTimeout(() => { if (tour === navigation) app.innerHTML = `<div class="attente" role="status"><i></i><i></i><i></i><span class="sr">Chargement</span></div>`; }, 200);
+    Promise.all(manque.map((x) => x())).then(() => { clearTimeout(attente); if (tour === navigation) ouvrir(); }, () => {
+      clearTimeout(attente); if (tour !== navigation) return;
+      plein(false); app.innerHTML = `<div class="page-vide">${guideBulle("kira", "Cette partie n'est pas encore dans ton téléphone. Connecte-toi à internet une fois, et elle marchera ensuite partout.", { taille: "xl" })}<button class="gros-bouton" id="reessayer">Réessayer</button><a class="gros-bouton secondaire" href="#/">Retour à la ville</a></div>`;
+      animerBulles(); $("#reessayer").onclick = naviguer;
+    });
   }
+  // Ce qu'il faut charger avant d'ouvrir un écran : rien si c'est déjà là.
+  let navigation = 0;
+  const ville = (id) => (id && !villePrete(id) ? () => chargerVille(id) : null);
+  const fichier = (src, pret) => (pret() ? null : () => chargerScript(src));
+  const correction = (id) => (id && id !== "A1" ? [fichier("contenu/ecrit.js", () => window.REGLES_ECRIT), fichier("contenu/dico.js", () => window.DICO)] : []); // pour les petits textes
+  const villeQ = (id) => (quartier(id) || {}).ville, villeL = (id) => (lecon(id) || { q: {} }).q.ville;
   function plein(on) { document.body.classList.toggle("plein-ecran", on); }
   function ongletActif(nom) {
     $$("#tabbar a").forEach((a) => a.classList.toggle("actif", a.dataset.tab === nom));
@@ -725,7 +688,7 @@
   const joursRestants = () => 8 - (new Date().getDay() || 7);
   function motDuJour() {
     const mots = Object.values(D.cartes);
-    const source = mots.length ? mots : Q[0].lecons[0].etapes.find((e) => e.type === "decouverte").mots;
+    const source = mots.length ? mots : [{ en: "hello", fr: "bonjour" }, { en: "please", fr: "s'il vous plaît" }, { en: "thank you", fr: "merci" }];
     const n = Math.floor(new Date(iso() + "T12:00").getTime() / 864e5);
     const m = source[n % source.length];
     return `<div class="carte-mot"><span class="pastille douce">Mot du jour</span>
@@ -742,7 +705,7 @@
     const cleVu = (q.bonjour ? "bonjour-" : "q-") + q.id, premiere = !D.vu[cleVu];
     D.vu[cleVu] = true; sauver();
     const accueil = q.bonjour || (chezElle ? g.bonjour : ["Hello again!", `On se retrouve ici ! Au programme : ${q.situation[0].toLowerCase()}${q.situation.slice(1)}.`]);
-    const mots = q.lecons.flatMap((l) => l.etapes.filter((e) => e.type === "decouverte").flatMap((e) => e.mots));
+    const mots = motsDe(q);
     app.innerHTML = `
       <div class="page-quartier" style="--c:${q.couleur}">
       <section class="quartier-tete ciel-${m.cle}">
@@ -1425,7 +1388,7 @@
     const V = VILLES.find((v) => v.id === niveau); if (!V) return (location.hash = "#/");
     const qs = Q.filter((q) => q.ville === V.id);
     if (!villeFinie(V)) { toast("Le test s'ouvre quand toutes les missions de la ville sont faites."); return (location.hash = "#/"); }
-    const mots = melange(qs.flatMap((q) => q.lecons.flatMap((l) => l.etapes.filter((e) => e.type === "decouverte").flatMap((e) => e.mots))));
+    const mots = melange(qs.flatMap(motsDe));
     const avecEx = mots.filter((m) => m.ex);
     const banque = window.TESTS[V.id] || [], ecrit = melange(banque.filter((e) => e.type === "redaction"))[0];
     const etapes = [{ type: "explication", texte: `Le test de niveau ${V.id} : 20 questions${ecrit ? " et un petit texte à écrire," : ""} sur tout ce que tu as vu à ${V.nom}. Pas de stress : pas de deuxième chance pendant le test, mais tu peux le repasser quand tu veux. À 70 % de bonnes réponses, tu es ${V.id} et le train t'attend !` }];
@@ -1611,20 +1574,23 @@
 
   route(/^\/$/, () => ecranVille());
   route(/^\/ville\/(\w+)$/, ecranVille);
-  route(/^\/test\/(\w+)$/, ecranTest);
-  route(/^\/quartier\/([\w-]+)$/, ecranQuartier);
-  route(/^\/lecon\/([\w-]+)$/, ecranLecon);
-  route(/^\/mission\/([\w-]+)$/, ecranMission);
+  route(/^\/test\/(\w+)$/, ecranTest, (id) => [ville(VILLES.some((v) => v.id === id) && id), ...correction(id)]);
+  route(/^\/quartier\/([\w-]+)$/, ecranQuartier, (id) => [ville(villeQ(id))]);
+  route(/^\/lecon\/([\w-]+)$/, ecranLecon, (id) => [ville(villeL(id)), ...correction(villeL(id))]);
+  route(/^\/mission\/([\w-]+)$/, ecranMission, (id) => [ville(villeQ(id))]);
   route(/^\/revision$/, ecranRevision);
   route(/^\/parler$/, ecranParler);
   route(/^\/jeu\/(dues|libre)$/, jeuCartes);
-  route(/^\/flemme$/, () => jeuCartes("flemme"));
+  route(/^\/flemme$/, () => jeuCartes("flemme"), () => [Object.keys(D.cartes).length < 4 && ville((prochaineEtape() || { q: Q[0] }).q.ville)]);
   route(/^\/progres$/, ecranProgres);
   route(/^\/plus$/, ecranPlus);
   route(/^\/credits$/, ecranCredits);
   route(/.*/, () => ecranVille());
   window.addEventListener("hashchange", naviguer);
+  window.__ecrans = routes.slice(0, -1).map(([re]) => re); // pour les tests automatiques
   naviguer();
+  // La ville en cours se prépare en coulisses : la première leçon s'ouvre sans attendre.
+  setTimeout(() => chargerVille(villeCourante()).catch(() => {}), 1200);
 
   // Mise à jour quand on revient sur l'appli un autre jour (vraie date du téléphone).
   let jourAffiche = iso();

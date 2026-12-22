@@ -1,31 +1,34 @@
 // Hors ligne : tout le code, les polices et les images sont mis en cache à l'installation.
 // Change VERSION à chaque mise à jour de l'appli pour que le téléphone la récupère.
-const VERSION = "anglais-v12";
+const VERSION = "anglais-v13";
 const ETAT = "anglais-etat"; // dernier jour pratiqué, écrit par l'appli pour le rappel du soir
-const FICHIERS = [
+const FICHIERS = [ // liste écrite par outils/construire.mjs
   "./",
   "index.html",
   "style.css",
   "app.js",
-  "dessins.js",
   "credits.js",
-  "contenu/quartiers.js",
+  "dessins.js",
+  "lecons.js",
   "contenu/a1-base.js",
   "contenu/a1-quartiers-1.js",
   "contenu/a1-quartiers-2.js",
-  "contenu/a2-base.js",
+  "contenu/a2-aeroport.js",
   "contenu/a2-appart.js",
-  "contenu/a2-medecin.js",
   "contenu/a2-banque.js",
+  "contenu/a2-base.js",
+  "contenu/a2-fete.js",
+  "contenu/a2-medecin.js",
   "contenu/a2-poste.js",
   "contenu/a2-sport.js",
-  "contenu/a2-aeroport.js",
-  "contenu/a2-fete.js",
-  "contenu/ecrit.js",
-  "contenu/dico.js",
   "contenu/dico-licence.txt",
-  "contenu/villes.js",
+  "contenu/dico.js",
+  "contenu/ecrit.js",
   "contenu/entrees.js",
+  "contenu/guides.js",
+  "contenu/quartiers.js",
+  "contenu/sommaire.js",
+  "contenu/villes.js",
   "manifest.webmanifest",
   "polices/fredoka.woff2",
   "polices/nunito.woff2",
@@ -33,15 +36,15 @@ const FICHIERS = [
   "icones/icone-192.png",
   "icones/icone-512.png",
   "icones/icone-maskable-512.png",
-  "img/guides/entier/manon.webp",
-  "img/guides/entier/manon-medecin.webp",
   "img/guides/entier/emilie-banque.webp",
+  "img/guides/entier/manon-medecin.webp",
+  "img/guides/entier/manon.webp",
 ];
 const PHOTOS = ["img/guides/emilie.jpg", "img/guides/manon.jpg", "img/guides/meghane.jpg", "img/guides/kira.jpg"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then(async (c) => {
-    await c.addAll(FICHIERS);
+    await c.addAll(FICHIERS.map((f) => new Request(f, { cache: "reload" }))); // toujours la dernière version, jamais un vieux reste du navigateur
     // Les photos des guides sont facultatives : on ne bloque pas l'installation si l'une manque.
     await Promise.all(PHOTOS.map((p) => c.add(p).catch(() => {})));
   }).then(() => self.skipWaiting()));

@@ -2,41 +2,6 @@
 // Types d'étapes : explication, decouverte, qcm, ecoute, ecrire, dictee, ordre, paires, trou.
 // Le texte des explications accepte <b> et <i>. Tout ce qui est anglais peut être lu à voix haute.
 
-window.GUIDES = {
-  emilie: {
-    nom: "Émilie", role: "barista au Café des Roses", roles: "barista et serveuse à Rosebury ; à la banque et à la poste à Maplewood", photo: "img/guides/emilie.jpg",
-    yeux: { g: [48.2, 35.5], d: [65.5, 40.3], l: 11.5, a: 14 },
-    couleur: "#ff7a59", voix: { lang: "en-GB", pitch: 1.15 },
-    bonjour: ["Hi! I'm Émilie.", "Bienvenue au café ! Ici, on apprend à dire bonjour et à commander comme un vrai Londonien."],
-    bravo: ["Lovely!", "Brilliant!", "Yes! Well done!", "Perfect!"],
-    oups: ["Almost!", "Not quite…", "Nice try!"],
-  },
-  manon: {
-    nom: "Manon", role: "agente à la gare de Kings Road", roles: "à la gare et à l'hôtel à Rosebury ; ta voisine et ta médecin à Maplewood", photo: "img/guides/manon.jpg",
-    yeux: { g: [48, 34], d: [65.2, 35.5], l: 11, a: 5 },
-    couleur: "#2d9cdb", voix: { lang: "en-GB", pitch: 0.95 },
-    bonjour: ["Good morning! I'm Manon.", "À la gare, on apprend les nombres, l'heure et comment acheter un billet sans stresser."],
-    bravo: ["Excellent!", "Spot on!", "Great job!", "Exactly!"],
-    oups: ["Close!", "Not this time.", "Let's check that."],
-  },
-  meghane: {
-    nom: "Méghane", role: "vendeuse à la boutique Colours", roles: "à la boutique et au supermarché à Rosebury ; hôtesse de l'air à Maplewood", photo: "img/guides/meghane.jpg",
-    yeux: { g: [43.7, 36.6], d: [60.8, 38.2], l: 12, a: 6 },
-    couleur: "#9b51e0", voix: { lang: "en-US", pitch: 1.1 },
-    bonjour: ["Hey there! I'm Méghane.", "Dans ma boutique, on parle couleurs, prix et tailles. Tu vas voir, c'est plus facile qu'un essayage !"],
-    bravo: ["Amazing!", "You got it!", "Super!", "Nailed it!"],
-    oups: ["Oops!", "Hmm, not quite.", "Almost there!"],
-  },
-  kira: {
-    nom: "Kira", role: "ta coach, elle connaît toute la ville", roles: "ta coach partout, et à la salle de sport à Maplewood", photo: "img/guides/kira.jpg",
-    yeux: { g: [41.7, 40.1], d: [59.5, 40.2], l: 12, a: 0 },
-    couleur: "#1fa37e", voix: { lang: "en-GB", pitch: 1.0 },
-    bonjour: ["Hello again!", "Je t'accompagne partout : révisions, défis de la semaine et jours de flemme."],
-    bravo: ["Fantastic!", "Great!", "Well done!", "Keep going!"],
-    oups: ["No worries.", "That's how we learn.", "Try again!"],
-  },
-};
-
 window.QUARTIERS = [
   // ───────────────────────────── 1. LE CAFÉ ─────────────────────────────
   {
@@ -291,10 +256,3 @@ window.QUARTIERS = [
 ];
 
 // Un défi par semaine, choisi selon le numéro de la semaine (vraie date du téléphone).
-window.DEFIS = [
-  { id: "ecoute", titre: "Oreilles d'or", texte: "Écoute 25 phrases en anglais", cible: 25, stat: "ecoutes" },
-  { id: "cartes", titre: "Mémoire d'éléphant", texte: "Révise 40 cartes", cible: 40, stat: "cartes" },
-  { id: "jours", titre: "Petit à petit", texte: "Pratique 4 jours cette semaine", cible: 4, stat: "jours" },
-  { id: "ecrit", titre: "Plume anglaise", texte: "Écris 20 bonnes réponses au clavier", cible: 20, stat: "ecrits" },
-  { id: "lecons", titre: "Explorateur", texte: "Termine 3 leçons ou missions", cible: 3, stat: "lecons" },
-];

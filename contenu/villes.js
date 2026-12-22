@@ -1,10 +1,13 @@
 // Les 5 villes : une par niveau, reliées par le train. Passer de niveau = prendre le train.
+// fichiers : le contenu de la ville, chargé seulement quand on y entre.
 // Une ville sans quartiers jouables (pas encore de vague) s'affiche avec ses quartiers prévus, verrouillés.
 window.VILLES = [
   { id: "A1", nom: "Rosebury", sousTitre: "La petite ville où tout commence", couleur: "#ff7a59", mots: 600,
-    quartiers: ["cafe", "gare", "boutique", "supermarche", "rue", "hotel", "restaurant", "meteo"] },
+    quartiers: ["cafe", "gare", "boutique", "supermarche", "rue", "hotel", "restaurant", "meteo"],
+    fichiers: ["contenu/quartiers.js", "contenu/a1-base.js", "contenu/a1-quartiers-1.js", "contenu/a1-quartiers-2.js"] },
   { id: "A2", nom: "Maplewood", sousTitre: "La vie de tous les jours", couleur: "#f2a93b", fonce: "#b8650a", mots: 1500,
-    quartiers: ["appart", "medecin", "banque", "poste", "sport", "aeroport", "fete"] },
+    quartiers: ["appart", "medecin", "banque", "poste", "sport", "aeroport", "fete"],
+    fichiers: ["contenu/a2-base.js", "contenu/a2-appart.js", "contenu/a2-medecin.js", "contenu/a2-banque.js", "contenu/a2-poste.js", "contenu/a2-sport.js", "contenu/a2-aeroport.js", "contenu/a2-fete.js"] },
   { id: "B1", nom: "Harbourton", sousTitre: "Le port, le travail, les histoires", couleur: "#5b6ee1", mots: 2500, vague: 4,
     prevus: [
       { nom: "Le Bureau", situation: "Le travail, les réunions", dessin: "bureau", couleur: "#5b6ee1" },
