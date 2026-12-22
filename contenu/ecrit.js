@@ -146,3 +146,6 @@
     wich: "which", tommorow: "tomorrow", tomorow: "tomorrow", yesturday: "yesterday", freind: "friend", recieve: "receive", alot: "a lot", realy: "really", untill: "until", gonna: "going to", wanna: "want to", thier: "their",
   };
 })();
+
+// Mots modernes absents de la liste SCOWL embarquée.
+window.DICO_PLUS = "website websites webcam webcams wifi email emails emailed emailing app apps blog blogs blogger selfie selfies smartphone smartphones hashtag podcast podcasts podcaster online offline login logins username usernames password passwords laptop laptops tablet tablets chatbot chatbots cyberattack malware ransomware phishing firewall firewalls router routers server servers backup backups reboot reboots rebooted rebooting streaming streamed livestream spoiler spoilers binge emoji emojis barista baristas vegan vegans latte lattes cappuccino smoothie smoothies burnout onboarding teleworking coworking startup startups screenshot screenshots screenshotted google googled youtube netflix unfollow unfriend dm dms gif gifs meme memes drone drones scooter scooters upcycling sudoku karaoke ramen sushi burrito burritos hoodie hoodies";

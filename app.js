@@ -414,7 +414,7 @@
       if (e.type === "redaction") voir(e.modele);
     })));
     dicoRare = new Set((window.DICO_RARE || "").split(" ")); // reconnus, mais jamais proposés
-    dico = new Set([...(window.DICO || "").split(" "), ...dicoLecons]);
+    dico = new Set([...`${window.DICO || ""} ${window.DICO_PLUS || ""}`.split(" "), ...dicoLecons]);
   }
   const motConnu = (m) => dico.has(m) || dicoRare.has(m) || [[/iest$/, "y"], [/ier$/, "y"], [/ies$/, "y"], [/s$/, ""], [/es$/, ""], [/ied$/, "y"], [/ed$/, ""], [/d$/, ""], [/ing$/, ""], [/ing$/, "e"], [/ly$/, ""], [/er$/, ""], [/est$/, ""]].some(([re, x]) => m.length > 4 && re.test(m) && dico.has(m.replace(re, x)));
   function motProche(m) {

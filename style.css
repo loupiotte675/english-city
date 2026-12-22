@@ -406,9 +406,9 @@ select.champ { font-size: 17px; margin-bottom: 14px; }
 @keyframes pose { from { transform: scale(.7); } }
 .verrou .tuile { pointer-events: none; }
 
-.paires { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.paires { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
 .paires .col { display: grid; gap: 12px; }
-.paire { min-height: 60px; padding: 10px 12px; border: 2px solid var(--ligne); border-radius: 16px; background: #fff; font-size: 18px; font-weight: 800; box-shadow: 0 4px 0 var(--ligne); transition: transform .1s, background .15s, border-color .15s, opacity .3s; }
+.paire { min-height: 60px; padding: 10px 12px; border: 2px solid var(--ligne); border-radius: 16px; background: #fff; font-size: 18px; font-weight: 800; overflow-wrap: anywhere; hyphens: auto; box-shadow: 0 4px 0 var(--ligne); transition: transform .1s, background .15s, border-color .15s, opacity .3s; }
 .paire.sel { border-color: var(--c, var(--violet)); background: color-mix(in srgb, var(--c, var(--violet)) 12%, #fff); transform: translateY(-2px); }
 .paire.trouvee { border-color: var(--vert); background: var(--vert-clair); box-shadow: none; opacity: .55; animation: pop .3s; pointer-events: none; }
 

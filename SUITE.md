@@ -44,8 +44,8 @@ Puis captures en 360 × 640 et 412 × 915, relecture de l'anglais, et envoi sur 
 - [x] Le Café-débat
 - [x] Les Actualités
 - [x] L'Entretien d'embauche
-- [ ] Le Labo tech
-- [ ] Test de niveau B2
+- [x] Le Labo tech
+- [x] Test de niveau B2
 - [ ] 15 chapitres B2 du roman
 - [ ] 8 épisodes B2
 

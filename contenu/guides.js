@@ -3,7 +3,7 @@
 
 window.GUIDES = {
   emilie: {
-    nom: "Émilie", role: "barista au Café des Roses", roles: "barista et serveuse à Rosebury ; à la banque et à la poste à Maplewood ; au standard à Harbourton", photo: "img/guides/emilie.jpg",
+    nom: "Émilie", role: "barista au Café des Roses", roles: "barista et serveuse à Rosebury ; à la banque et à la poste à Maplewood ; au standard à Harbourton ; au cinéma et à la rédaction du journal à Brightwell", photo: "img/guides/emilie.jpg",
     yeux: { g: [48.2, 35.5], d: [65.5, 40.3], l: 11.5, a: 14 },
     couleur: "#ff7a59", voix: { lang: "en-GB", pitch: 1.15 },
     bonjour: ["Hi! I'm Émilie.", "Bienvenue au café ! Ici, on apprend à dire bonjour et à commander comme un vrai Londonien."],
@@ -11,7 +11,7 @@ window.GUIDES = {
     oups: ["Almost!", "Not quite…", "Nice try!"],
   },
   manon: {
-    nom: "Manon", role: "agente à la gare de Kings Road", roles: "à la gare et à l'hôtel à Rosebury ; ta voisine et ta médecin à Maplewood ; à la location de voitures à Harbourton", photo: "img/guides/manon.jpg",
+    nom: "Manon", role: "agente à la gare de Kings Road", roles: "à la gare et à l'hôtel à Rosebury ; ta voisine et ta médecin à Maplewood ; à la location de voitures à Harbourton ; recruteuse à Brightwell", photo: "img/guides/manon.jpg",
     yeux: { g: [48, 34], d: [65.2, 35.5], l: 11, a: 5 },
     couleur: "#2d9cdb", voix: { lang: "en-GB", pitch: 0.95 },
     bonjour: ["Good morning! I'm Manon.", "À la gare, on apprend les nombres, l'heure et comment acheter un billet sans stresser."],
@@ -19,7 +19,7 @@ window.GUIDES = {
     oups: ["Close!", "Not this time.", "Let's check that."],
   },
   meghane: {
-    nom: "Méghane", role: "vendeuse à la boutique Colours", roles: "à la boutique et au supermarché à Rosebury ; hôtesse de l'air à Maplewood ; au bureau, en vacances et aux infos à Harbourton", photo: "img/guides/meghane.jpg",
+    nom: "Méghane", role: "vendeuse à la boutique Colours", roles: "à la boutique et au supermarché à Rosebury ; hôtesse de l'air à Maplewood ; au bureau, en vacances et aux infos à Harbourton ; sur le canapé des séries à Brightwell", photo: "img/guides/meghane.jpg",
     yeux: { g: [43.7, 36.6], d: [60.8, 38.2], l: 12, a: 6 },
     couleur: "#9b51e0", voix: { lang: "en-US", pitch: 1.1 },
     bonjour: ["Hey there! I'm Méghane.", "Dans ma boutique, on parle couleurs, prix et tailles. Tu vas voir, c'est plus facile qu'un essayage !"],
@@ -27,7 +27,7 @@ window.GUIDES = {
     oups: ["Oops!", "Hmm, not quite.", "Almost there!"],
   },
   kira: {
-    nom: "Kira", role: "ta coach, elle connaît toute la ville", roles: "ta coach partout, et à la salle de sport à Maplewood ; à l'atelier de dépannage à Harbourton", photo: "img/guides/kira.jpg",
+    nom: "Kira", role: "ta coach, elle connaît toute la ville", roles: "ta coach partout, et à la salle de sport à Maplewood ; à l'atelier de dépannage à Harbourton ; au café-débat et au labo à Brightwell", photo: "img/guides/kira.jpg",
     yeux: { g: [41.7, 40.1], d: [59.5, 40.2], l: 12, a: 0 },
     couleur: "#1fa37e", voix: { lang: "en-GB", pitch: 1.0 },
     bonjour: ["Hello again!", "Je t'accompagne partout : révisions, défis de la semaine et jours de flemme."],

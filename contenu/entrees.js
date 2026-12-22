@@ -39,4 +39,5 @@ window.ENTREES = {
   debat: { image: "kira", entree: ["Coffee first, arguments later!", "D'abord le café, ensuite les arguments !"], mission: ["The room is full. It's your turn!", "La salle est pleine. C'est ton tour !"] },
   actus: { image: "emilie", entree: ["Welcome to the newsroom! Can you spell?", "Bienvenue à la rédaction ! Tu sais écrire sans fautes ?"], mission: ["Eighteen minutes left, and no front page!", "Plus que dix-huit minutes, et pas de une !"] },
   entretien: { image: "manon", entree: ["Take a seat. I don't bite, I promise.", "Assieds-toi. Je ne mords pas, promis."], mission: ["Straighten your collar. It's your turn.", "Redresse ton col. C'est ton tour."] },
+  labo: { image: "kira", entree: ["Welcome to my lab! Don't touch anything!", "Bienvenue dans mon labo ! Ne touche à rien !"], mission: ["Quick! The robot is singing again!", "Vite ! Le robot s'est remis à chanter !"] },
 };
