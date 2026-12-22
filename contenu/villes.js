@@ -84,8 +84,8 @@ window.TESTS = {
         ["Dis comment c'était", "\\b(it|weather|film|food|we|i|they) (was|were) ", "It was great!"],
         ["Dis ce que tu vas faire le week-end prochain", "\\b(am going to|are going to|will|next (weekend|week|saturday|sunday)|might)\\b", "Next weekend, I'm going to visit my sister."],
       ],
-      modele: "Hi Nora! On Saturday, I went to the market and I bought some fruit. Then I met a friend and we had lunch together. It was sunny and the food was delicious. Next weekend, I'm going to visit my sister.",
-      modeleFr: "Salut Nora ! Samedi, je suis allé au marché et j'ai acheté des fruits. Puis j'ai retrouvé un ami et on a déjeuné ensemble. Il faisait beau et le repas était délicieux. Le week-end prochain, je vais rendre visite à ma sœur." },
+      modele: "Hi Manon! On Saturday, I went to the market and I bought some fruit. Then I met a friend and we had lunch together. It was sunny and the food was delicious. Next weekend, I'm going to visit my sister.",
+      modeleFr: "Salut Manon ! Samedi, je suis allé au marché et j'ai acheté des fruits. Puis j'ai retrouvé un ami et on a déjeuné ensemble. Il faisait beau et le repas était délicieux. Le week-end prochain, je vais rendre visite à ma sœur." },
     { type: "redaction", titre: "Test : une invitation", mots: 30,
       consigne: "Invite un ami chez toi samedi. Propose l'invitation, dis où tu habites, dis ce que vous allez faire, et demande-lui d'apporter quelque chose.",
       points: [

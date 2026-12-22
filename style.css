@@ -109,7 +109,9 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .portrait-in img { object-fit: cover; }
 .photo { opacity: 0; transition: opacity .3s; }
 .avec-photo .photo { opacity: 1; animation: vivant 7s ease-in-out infinite; }
-.avec-photo .avatar-svg { display: none; }
+.avec-photo .prenom { display: none; }
+/* Si une photo ne charge pas : le prénom sur un rond de couleur. */
+.prenom { position: absolute; inset: 0; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 82%, #1d1a3a); color: #fff; font-family: var(--titre); font-size: calc(var(--t) * .21); font-weight: 600; }
 /* La paupière descend sur l'œil : couleur de peau prise sur la joue, trait de cils en bas. */
 .paupiere { position: absolute; width: var(--l); height: calc(var(--l) * .62); margin: calc(var(--l) * -.36) 0 0 calc(var(--l) * -.5); border-radius: 50% 50% 48% 48% / 55% 55% 50% 50%; background: linear-gradient(rgba(90, 40, 20, .16), rgba(90, 40, 20, .02)) var(--peau, #e9b998); border-bottom: calc(var(--t) * .013) solid rgba(50, 26, 18, .8); transform: rotate(var(--a)) scaleY(0); transform-origin: 50% 0; opacity: 0; pointer-events: none; }
 .avec-photo .paupiere { animation: paupiere 4.6s infinite; }
@@ -119,11 +121,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .portrait.parle .portrait-in { animation: parle .5s ease-in-out infinite alternate; }
 @keyframes onde-voix { to { transform: scale(1.28); opacity: 0; } }
 @keyframes parle { from { transform: translateY(0) rotate(-1deg); } to { transform: translateY(-3px) rotate(1.5deg); } }
-.avatar-svg { stroke: none; }
-.avatar-svg .yeux { transform-origin: 50% 48%; animation: cligne 5s infinite; }
 @keyframes apparait { from { transform: scale(.4) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes respire { 0%, 100% { transform: translateY(0) rotate(0) scale(1); } 50% { transform: translateY(-4px) rotate(-1.5deg) scale(1.025); } }
-@keyframes cligne { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
 .portrait.saute .portrait-in { animation: saute .6s cubic-bezier(.34, 1.56, .64, 1); }
 .portrait.secoue .portrait-in { animation: hoche .5s ease-in-out; }
 @keyframes saute { 0% { transform: none; } 35% { transform: translateY(-14px) scale(1.08) rotate(4deg); } 70% { transform: translateY(2px) scale(.97); } 100% { transform: none; } }
@@ -583,7 +582,6 @@ select.champ { font-size: 17px; margin-bottom: 14px; }
 .dlg-lignes.avec-fr .dlg-fr { display: block; }
 .dlg-lignes.cache .dlg-en { color: transparent; text-shadow: 0 0 9px rgba(29, 26, 58, .55); pointer-events: none; user-select: none; }
 .dlg-options { display: flex; gap: 10px; flex-wrap: wrap; }
-.avatar-lettre { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 50%; background: var(--c); color: #fff; font-family: var(--titre); font-size: 19px; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--c); animation: respire 4.2s ease-in-out infinite; }
 .dlg-ligne .portrait { --t: 42px; }
 
 .lecture > .pastille, .lecture > .indice { justify-self: start; }
@@ -772,3 +770,52 @@ select.champ { font-size: 17px; margin-bottom: 14px; }
 .corrige .indice { justify-self: start; }
 .red-modele { display: grid; gap: 10px; }
 .lecteur-bas .discret { margin-bottom: 12px; }
+
+/* ---------- La guide en entier : entrée d'un quartier, début et fin d'une mission ---------- */
+.scene { position: relative; height: 100vh; height: 100dvh; display: flex; flex-direction: column; gap: 12px; padding: calc(12px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom)); overflow: hidden; }
+.scene > :not(.decor-lieu) { position: relative; z-index: 1; flex: none; }
+.scene-haut { display: flex; justify-content: space-between; align-items: center; }
+.scene-haut .bouton-rond.petit { width: 48px; height: 48px; background: #fff; color: var(--encre); box-shadow: 0 4px 0 rgba(29, 26, 58, .18); }
+.scene-bulle { display: grid; gap: 3px; width: 100%; padding: 14px 18px 16px; border: 0; border-radius: 24px; background: #fff; color: var(--encre); text-align: left; box-shadow: 0 5px 0 rgba(29, 26, 58, .16), 0 12px 22px rgba(29, 26, 58, .16); transform-origin: 50% 100%; animation: bulle .45s cubic-bezier(.34, 1.56, .64, 1) .2s both; }
+.scene-bulle small { font-family: var(--titre); font-size: 15px; font-weight: 600; color: color-mix(in srgb, var(--c) 62%, #17123a); }
+.scene-bulle b { font-family: var(--titre); font-size: 22px; font-weight: 600; line-height: 1.25; }
+.scene-bulle b, .scene-bulle span { text-wrap: pretty; }
+.scene-bulle span { font-size: 18px; line-height: 1.35; color: var(--encre-douce); }
+.scene > .gros-bouton { margin-top: 12px; background: color-mix(in srgb, var(--c) 34%, #17123a); box-shadow: 0 0 0 3px #fff, 0 6px 0 3px color-mix(in srgb, var(--c) 18%, #0b0824); }
+.scene > .debouts, .scene > .scene-bilan { flex: 1 1 0; }
+.debouts { min-height: 0; padding-top: 8px; display: flex; align-items: flex-end; justify-content: center; }
+.debout { position: relative; height: 100%; max-height: 560px; min-width: 0; opacity: 0; }
+.debout img { display: block; height: 100%; max-width: 100%; object-fit: contain; object-position: 50% 100%; position: relative; transform-origin: 50% 100%; animation: souffle 4.4s ease-in-out infinite; }
+.debout.la { animation: arrive .6s cubic-bezier(.3, 1.4, .5, 1) calc(var(--i) * .12s) both; }
+.ombre-sol { position: absolute; left: 50%; bottom: -10px; width: 118%; height: 26px; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(20, 16, 50, .5), rgba(20, 16, 50, .22) 55%, transparent); }
+@keyframes arrive { 0% { transform: translateY(36px); opacity: 0; } 60% { transform: translateY(-6px); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes souffle { 0%, 100% { transform: none; } 50% { transform: scale(1.004, 1.009); } }
+/* Dans la rue, les maisons sont posées sur le trottoir. */
+.degage.lieu-rue .dl-haut { top: auto; bottom: calc(clamp(412px, 100vw, 560px) * .364); }
+/* Quatre guides côte à côte */
+.debouts.n4 .debout { flex: 0 1 25%; display: flex; justify-content: center; align-items: flex-end; }
+/* Image pas encore arrivée : le rond avec le visage */
+.debouts.en-rond { align-items: center; }
+.portrait.taille-geant { --t: min(50vw, 34vh, 250px); }
+.debouts.n4.en-rond { flex-wrap: wrap; align-content: center; gap: 22px 26px; }
+.debouts.n4 .taille-geant { --t: min(36vw, 19vh, 170px); }
+/* Fin de mission : la guide à gauche (le sol y est vide), le bilan à droite */
+.scene-fin .objet-g { display: none; }
+.scene-fin .scene-bulle span { font-family: var(--titre); font-size: 24px; font-weight: 600; color: color-mix(in srgb, var(--c) 62%, #17123a); }
+.scene-bilan { min-height: 0; display: flex; gap: 14px; }
+.scene-bilan .debouts { flex: 0 0 40%; }
+.bilan { flex: 1; align-self: center; display: grid; gap: 10px; min-width: 0; }
+.bilan div { display: grid; gap: 1px; padding: 11px 15px; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 rgba(29, 26, 58, .16); animation: monte .5s .25s both; }
+.bilan b { font-family: var(--titre); font-size: 25px; font-weight: 600; line-height: 1.15; color: color-mix(in srgb, var(--c) 62%, #17123a); }
+.bilan span { font-size: 16px; line-height: 1.3; color: var(--encre-douce); }
+.scene-bilan.n4 { flex-direction: column-reverse; }
+.scene-bilan.n4 .debouts { flex: 1 1 0; }
+.scene-bilan.n4 .bilan { flex: none; align-self: stretch; grid-auto-flow: column; grid-auto-columns: 1fr; }
+@media (max-height: 700px) { .scene { gap: 8px; } .scene-bulle { padding: 10px 16px 12px; } .scene-bulle b { font-size: 20px; } .bilan div { padding: 8px 12px; } .bilan b { font-size: 21px; } }
+
+/* La fête : les quatre guides dans la même mission */
+.mission-groupe { display: flex; flex-wrap: wrap; gap: 14px; width: 158px; }
+.msg-qui { display: flex; align-items: center; gap: 10px; margin: 2px 0 8px; font-family: var(--titre); font-size: 15px; font-weight: 600; color: var(--encre-douce); }
+.msg-qui .portrait { --t: 34px; margin-left: 4px; }
+.fin-guide.groupe { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.fin-guide.groupe .portrait { --t: min(30vw, 14vh); }

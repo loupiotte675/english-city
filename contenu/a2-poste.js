@@ -1,9 +1,10 @@
-// Vague 3, Maplewood (A2), quartier 4 : la poste. Amara y aide le samedi. Format : voir a2-base.js.
+// Vague 3, Maplewood (A2), quartier 4 : la poste. Émilie y tient le guichet l'après-midi. Format : voir a2-base.js.
 (function () {
   const { trou, qcm, ordre, ecrire, lignes, dit, choix, libre } = window.A2;
   window.QUARTIERS_A2.push({
     id: "poste", nom: "La Poste", situation: "Envoyer un colis, remplir un formulaire", niveau: "A2",
-    guide: "amara", dessin: "poste", couleur: "#cf3f2c",
+    guide: "emilie", dessin: "poste", couleur: "#cf3f2c",
+    bonjour: ["Next, please!", "Colis, lettres, formulaires : c'est comme une commande au café, il suffit de bien demander. Et je suis toujours là pour t'aider."],
     lecons: [
       {
         id: "poste-1", titre: "Envoyer un colis", sousTitre: "send it to her, give me",
@@ -40,9 +41,9 @@ cardboard | carton (matière) | A cardboard box is perfect. | Une boîte en cart
 contain | contenir | The parcel contains books. | Le colis contient des livres.
 bring | apporter | Bring your ID with you. | Apportez votre pièce d'identité.`,
         dialogue: {
-          titre: "Une théière pour Sydney", allure: 1.12, voix: { A: "amara", B: "jack" },
+          titre: "Une théière pour Sydney", allure: 1.12, voix: { A: "emilie", B: "jack" },
           lignes: lignes(`B | Hi! I'd like to send this parcel to my mum in Australia. | Bonjour ! Je voudrais envoyer ce colis à ma mère en Australie.
-A | Let's weigh it. Two kilos. What does it contain? | Pesons-le. Deux kilos. Que contient-il ?
+A | Let's weigh it. Two kilos. That's a lot of coffee! What does it contain? | Pesons-le. Deux kilos. Ça en fait, du café ! Que contient-il ?
 B | A teapot. It's very old. | Une théière. Elle est très vieille.
 A | So it's fragile! Did you wrap it? | Donc c'est fragile ! Vous l'avez emballée ?
 B | Yes, in three of my jumpers. She can wash them, too! | Oui, dans trois de mes pulls. Elle pourra aussi les laver !
@@ -101,17 +102,17 @@ language | langue (parlée) | How many languages do you speak? | Combien de lang
 understand | comprendre | I don't understand this line. | Je ne comprends pas cette ligne.
 necessary | nécessaire | Is the signature necessary? | La signature est nécessaire ?`,
         dialogue: {
-          titre: "Quelle case ?", allure: 1.12, voix: { A: "amara", B: "liam" },
+          titre: "Quelle case ?", allure: 1.12, voix: { A: "emilie", B: "liam" },
           lignes: lignes(`B | Excuse me, I don't understand this form. What does "recipient" mean? | Excusez-moi, je ne comprends pas ce formulaire. Que veut dire « recipient » ?
 A | It's the person who gets the parcel. | C'est la personne qui reçoit le colis.
 B | Ah, so that's my grandmother. And I'm the sender? | Ah, donc c'est ma grand-mère. Et moi, je suis l'expéditeur ?
 A | That's right. Write your surname in block capitals, please. | C'est ça. Écrivez votre nom de famille en majuscules, s'il vous plaît.
 B | And which box do I tick? "Present" or "documents"? | Et quelle case je coche ? « Cadeau » ou « documents » ?
-A | What's in the parcel? | Qu'y a-t-il dans le colis ?
+A | Good question! What's in the parcel? | Bonne question ! Qu'y a-t-il dans le colis ?
 B | Socks. A hundred pairs. My grandmother is always cold. | Des chaussettes. Cent paires. Ma grand-mère a toujours froid.
 A | Then it's definitely a present! | Alors c'est vraiment un cadeau !`),
           questions: [
-            ["Qui est le destinataire ?", ["La grand-mère de Liam", "Liam", "Amara"]],
+            ["Qui est le destinataire ?", ["La grand-mère de Liam", "Liam", "Émilie"]],
             ["Quelle case Liam doit-il cocher ?", ["« Cadeau »", "« Documents »", "Les deux"]],
           ],
         },
@@ -164,7 +165,7 @@ schedule | planning, programme | The driver has a busy schedule. | Le chauffeur 
 on time | à l'heure | The post is always on time. | Le courrier est toujours à l'heure.
 hurry | se dépêcher | Hurry, the post office closes soon! | Dépêche-toi, la poste ferme bientôt !`,
         dialogue: {
-          titre: "Suivre un colis", allure: 1.12, voix: { A: "amara", B: "ruby" },
+          titre: "Suivre un colis", allure: 1.12, voix: { A: "emilie", B: "ruby" },
           lignes: lignes(`B | Hi. I'm expecting a parcel, but it isn't here. | Bonjour. J'attends un colis, mais il n'est pas arrivé.
 A | Do you have the tracking number? | Vous avez le numéro de suivi ?
 B | Yes, it's in this message. | Oui, il est dans ce message.
@@ -172,7 +173,7 @@ A | Let me see… It's in the van. The courier is going to deliver it this after
 B | This afternoon? But I'm not going to be at home! | Cet après-midi ? Mais je ne vais pas être chez moi !
 A | No problem. You can collect it here tomorrow. | Pas de problème. Vous pouvez venir le chercher ici demain.
 B | Great. I hope it's my wedding dress. I'm getting married on Saturday! | Super. J'espère que c'est ma robe de mariée. Je me marie samedi !
-A | Don't worry, it's going to arrive on time! | Ne vous inquiétez pas, elle va arriver à l'heure !`),
+A | Don't worry, it's going to arrive on time! And I want to see the photos! | Ne vous inquiétez pas, elle va arriver à l'heure ! Et je veux voir les photos !`),
           questions: [
             ["Où est le colis en ce moment ?", ["Dans la camionnette", "À la poste", "Chez Ruby"]],
             ["Pourquoi est-ce urgent ?", ["C'est une robe de mariée", "Ruby part en voyage", "C'est un médicament"]],
@@ -223,9 +224,9 @@ of course | bien sûr | Of course I can help you. | Bien sûr que je peux vous a
 as soon as possible | dès que possible | Call me as soon as possible. | Appelle-moi dès que possible.
 fault | faute | It's not your fault. | Ce n'est pas ta faute.`,
         dialogue: {
-          titre: "Le vase en six morceaux", allure: 1.14, voix: { A: "amara", B: "mark" },
+          titre: "Le vase en six morceaux", allure: 1.14, voix: { A: "emilie", B: "mark" },
           lignes: lignes(`B | Good morning. I'd like to make a complaint. | Bonjour. Je voudrais faire une réclamation.
-A | I'm sorry to hear that. What happened? | J'en suis désolée. Que s'est-il passé ?
+A | Oh, I'm so sorry. What happened? | Oh, je suis vraiment désolée. Que s'est-il passé ?
 B | My parcel arrived five days late, and the vase inside is broken. | Mon colis est arrivé avec cinq jours de retard, et le vase à l'intérieur est cassé.
 A | Oh no. I do apologise. Did you take any photos? | Oh non. Toutes mes excuses. Vous avez pris des photos ?
 B | Yes, here. It was one vase. Now it's six pieces. | Oui, les voici. C'était un vase. Maintenant, c'est six morceaux.
@@ -235,7 +236,7 @@ A | And between us… was it a nice vase? | Et entre nous… c'était un beau va
 B | No, it was awful. It was from my aunt! | Non, il était affreux. Il venait de ma tante !`),
           questions: [
             ["Quels sont les deux problèmes ?", ["Le retard et le vase cassé", "Le prix et le retard", "L'adresse et le poids"]],
-            ["Que va faire Amara demain ?", ["Rappeler Mark", "Envoyer un nouveau vase", "Appeler sa tante"]],
+            ["Que va faire Émilie demain ?", ["Rappeler Mark", "Envoyer un nouveau vase", "Appeler sa tante"]],
           ],
         },
         redaction: {
@@ -287,8 +288,8 @@ however | cependant, pourtant | It's small. However, it's cheap. | C'est petit. 
 penfriend | correspondant, correspondante | My penfriend lives in Dublin. | Ma correspondante habite à Dublin.
 own | propre, à soi | I've got my own room now. | J'ai ma propre chambre maintenant.`,
         dialogue: {
-          titre: "Une lettre, une vraie", allure: 1.14, voix: { A: "nora", B: "lucy" },
-          lignes: lignes(`A | You look happy! Good news? | Tu as l'air contente ! De bonnes nouvelles ?
+          titre: "Une lettre, une vraie", allure: 1.14, voix: { A: "emilie", B: "lucy" },
+          lignes: lignes(`A | You look happy, Lucy! Good news? | Tu as l'air contente, Lucy ! De bonnes nouvelles ?
 B | Yes! I finally got a letter from my penfriend in Japan. | Oui ! J'ai enfin reçu une lettre de ma correspondante au Japon.
 A | A real letter? On paper? | Une vraie lettre ? Sur papier ?
 B | Yes! Although we can send emails, we prefer paper. | Oui ! Même si on peut s'envoyer des mails, on préfère le papier.
@@ -346,7 +347,7 @@ shed | cabane de jardin | The bikes are in the shed. | Les vélos sont dans la c
 fence | clôture | There's a hole in the fence. | Il y a un trou dans la clôture.
 ground | sol, terre (dehors) | The ground is very wet. | Le sol est très mouillé.`,
         dialogue: {
-          titre: "Le mystère du colis", allure: 1.14, voix: { A: "nora", B: "mark" },
+          titre: "Le mystère du colis", allure: 1.14, voix: { A: "manon", B: "mark" },
           lignes: lignes(`A | Mark, did anybody ring my doorbell today? | Mark, est-ce que quelqu'un a sonné chez moi aujourd'hui ?
 B | I didn't hear anything. Why? | Je n'ai rien entendu. Pourquoi ?
 A | The app says my parcel is here, but there's nothing in the hall. | L'appli dit que mon colis est là, mais il n'y a rien dans l'entrée.
@@ -379,25 +380,25 @@ A | Yes. And my cat is asleep on it. | Oui. Et mon chat dort dessus.`),
     mission: {
       titre: "Mission : le colis de la grand-mère", lieu: "La Poste de Maplewood", role: "au guichet quatre",
       lignes: [
-        dit("Next, please! Oh, hello again! What can I do for you today?", "Au suivant ! Oh, rebonjour ! Que puis-je faire pour vous aujourd'hui ?"),
-        choix(["Hello, Amara! I'd like to send this parcel to my grandmother.", "How nice! Where does she live?", "Comme c'est gentil ! Où habite-t-elle ?"],
+        dit("Next, please! Oh, it's you! Yes, me again: the bank in the morning, the post office in the afternoon. What can I do for you?", "Au suivant ! Oh, c'est toi ! Oui, encore moi : la banque le matin, la poste l'après-midi. Qu'est-ce que je peux faire pour toi ?"),
+        choix(["Hello, Émilie! I'd like to send this parcel to my grandmother.", "How nice! Where does she live?", "Comme c'est gentil ! Où habite-t-elle ?"],
           ["!I'd like to send this parcel at my grandmother.", "Close!", "La destination, c'est to : send a parcel to my grandmother."],
           ["!Send my grandmother.", "In a box? Poor grandmother!", "Tu envoies un colis à ta grand-mère : I'd like to send a parcel to my grandmother."]),
-        libre("Dis où elle habite", "\\b(she|in|lives|my grandmother)\\b", "She lives in France.", "Lovely. Put it here, please… It weighs three kilos. What does it contain?", "Très bien. Posez-le ici… Il pèse trois kilos. Que contient-il ?"),
+        libre("Dis où elle habite", "\\b(she|in|lives|my grandmother)\\b", "She lives in France.", "Lovely. Put it here, please… Three kilos! That's heavier than ten coffees. What does it contain?", "Super. Pose-le ici… Trois kilos ! C'est plus lourd que dix cafés. Que contient-il ?"),
         choix(["Some tea, some biscuits and an old photo.", "She's going to love it! Is anything fragile?", "Elle va adorer ! Il y a quelque chose de fragile ?"],
           ["It contains a teapot and two cups.", "She's going to love it! Is it fragile?", "Elle va adorer ! C'est fragile ?"],
           ["!It contains nothing something.", "A magic parcel?", "Choisis : nothing (rien) ou something (quelque chose), pas les deux."]),
-        choix(["Yes, but I wrapped everything carefully.", "Good job. First class or second class?", "Bien joué. Tarif rapide ou tarif normal ?"],
+        choix(["Yes, but I wrapped everything carefully.", "Good job. It's like Manon's trains: first class or second class?", "Bien joué. C'est comme les trains de Manon : première ou deuxième classe ? Ici, ça veut dire tarif rapide ou normal."],
           ["No, there isn't anything fragile.", "Good. First class or second class?", "Bien. Tarif rapide ou tarif normal ?"],
           ["!No, there isn't nothing fragile.", "Two negatives? Now I'm lost!", "Une seule négation : there isn't anything, ou there's nothing."]),
         libre("Demande combien de temps ça prend", "how long|when (will|does|is)|how many days", "How long does it take?", "First class takes three working days. Second class takes ten.", "Le tarif rapide prend trois jours ouvrés. Le normal, dix."),
-        choix(["First class, please. Her birthday is on Friday.", "Then we have to hurry! Please fill in this form.", "Alors il faut se dépêcher ! Remplissez ce formulaire, s'il vous plaît."],
+        choix(["First class, please. Her birthday is on Friday.", "Then we have to hurry! Please fill in this form.", "Alors il faut se dépêcher ! Remplis ce formulaire, s'il te plaît."],
           ["!First class, please. She has ninety years.", "Ninety years… of what?", "Pour l'âge : She's ninety. Et ici, dis quand est son anniversaire."]),
-        choix(["Sorry, what does \"sender\" mean?", "The sender is you! And your grandmother is the recipient.", "L'expéditeur, c'est vous ! Et votre grand-mère est la destinataire."],
-          ["Which box do I tick?", "Tick \"present\". And you're the sender, so sign here.", "Cochez « cadeau ». Et vous êtes l'expéditeur, alors signez ici."],
+        choix(["Sorry, what does \"sender\" mean?", "The sender is you! And your grandmother is the recipient.", "L'expéditeur, c'est toi ! Et ta grand-mère est la destinataire."],
+          ["Which box do I tick?", "Tick \"present\". And you're the sender, so sign here.", "Coche « cadeau ». Et tu es l'expéditeur, alors signe ici."],
           ["!What means sender?", "I understand, but…", "La question complète : What does sender mean?"]),
-        dit("Here's your receipt with the tracking number. I'll send it this afternoon.", "Voici votre reçu avec le numéro de suivi. Je l'envoie cet après-midi."),
-        choix(["Thank you, Amara. I'm going to call her tonight!", "Say hello from me! Have a lovely day.", "Dites-lui bonjour de ma part ! Bonne journée."],
+        dit("Here's your receipt with the tracking number. I'll send it this afternoon.", "Voici ton reçu avec le numéro de suivi. Je l'envoie cet après-midi."),
+        choix(["Thank you, Émilie. I'm going to call her tonight!", "Say hello from me! Next time, the coffee is on me.", "Dis-lui bonjour de ma part ! La prochaine fois, c'est moi qui t'offre le café."],
           ["!Thank you. I going call her tonight.", "Nearly!", "Il manque am et to : I'm going to call her."]),
       ],
     },

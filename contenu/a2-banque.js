@@ -1,9 +1,10 @@
-// Vague 3, Maplewood (A2), quartier 3 : la banque d'Amara. Format : voir a2-base.js.
+// Vague 3, Maplewood (A2), quartier 3 : la banque, où Émilie est conseillère. Format : voir a2-base.js.
 (function () {
   const { trou, qcm, ordre, ecrire, lignes, dit, choix, libre } = window.A2;
   window.QUARTIERS_A2.push({
     id: "banque", nom: "La Banque de Maplewood", situation: "Ouvrir un compte, retirer de l'argent", niveau: "A2",
-    guide: "amara", dessin: "banque", couleur: "#3568cf",
+    guide: "emilie", dessin: "banque", couleur: "#3568cf",
+    bonjour: ["From coffee to money!", "À Rosebury, je te rendais la monnaie. Ici, je t'aide à ouvrir un compte : tout ce qui a l'air compliqué, on le fait ensemble, un mot après l'autre."],
     lecons: [
       {
         id: "banque-1", titre: "Ouvrir un compte", sousTitre: "I want to, I need to",
@@ -40,14 +41,14 @@ choose | choisir | You can choose your PIN. | Vous pouvez choisir votre code.
 document | document | I need two documents. | J'ai besoin de deux documents.
 information | informations | I need some information. | J'ai besoin d'informations.`,
         dialogue: {
-          titre: "Le premier compte de Zoe", allure: 1.1, voix: { A: "amara", B: "zoe" },
-          lignes: lignes(`A | Good morning. How can I help you? | Bonjour. Que puis-je faire pour vous ?
+          titre: "Le premier compte de Zoe", allure: 1.1, voix: { A: "emilie", B: "zoe" },
+          lignes: lignes(`A | Good morning! No coffee here, only money. How can I help you? | Bonjour ! Ici, pas de café, seulement de l'argent. Que puis-je faire pour vous ?
 B | Hello. I'm new in Maplewood, and I'd like to open an account. | Bonjour. Je viens d'arriver à Maplewood, et je voudrais ouvrir un compte.
 A | Of course. A current account or a savings account? | Bien sûr. Un compte courant ou un compte épargne ?
 B | A current account, for my salary. | Un compte courant, pour mon salaire.
-A | Fine. I need to see your ID and proof of your address. | Très bien. J'ai besoin de voir votre pièce d'identité et un justificatif de domicile.
+A | Lovely. I need to see your ID and proof of your address. | Très bien. J'ai besoin de voir votre pièce d'identité et un justificatif de domicile.
 B | Here's my passport. Is this contract OK for my address? | Voici mon passeport. Ce contrat, ça va pour mon adresse ?
-A | Perfect. Now you need to fill in this form. | Parfait. Maintenant, vous devez remplir ce formulaire.
+A | Perfect. Now you need to fill in this form. It's longer than my old menu! | Parfait. Maintenant, vous devez remplir ce formulaire. Il est plus long que mon ancienne carte de café !
 B | Six pages? I need a coffee first! | Six pages ? Il me faut d'abord un café !`),
           questions: [
             ["Quel compte Zoe veut-elle ouvrir ?", ["Un compte courant", "Un compte épargne", "Les deux"]],
@@ -99,15 +100,15 @@ exchange rate | taux de change | The exchange rate is good today. | Le taux de c
 fee | frais, commission | There's a small fee. | Il y a de petits frais.
 secure | sécurisé | Is this website secure? | Ce site est sécurisé ?`,
         dialogue: {
-          titre: "La machine a mangé ma carte", allure: 1.12, voix: { A: "amara", B: "ben" },
+          titre: "La machine a mangé ma carte", allure: 1.12, voix: { A: "emilie", B: "ben" },
           lignes: lignes(`B | Excuse me, there's a problem with your cash machine. | Excusez-moi, il y a un problème avec votre distributeur.
-A | Oh no. What happened? | Oh non. Que s'est-il passé ?
+A | Oh no, not again! What happened? | Oh non, encore ! Que s'est-il passé ?
 B | I wanted to withdraw forty pounds, but I didn't receive any money. | Je voulais retirer quarante livres, mais je n'ai pas reçu d'argent.
 A | Did the machine keep your card? | La machine a gardé votre carte ?
 B | Yes! And I didn't press the wrong button, I promise. | Oui ! Et je n'ai pas appuyé sur le mauvais bouton, promis.
 A | Don't worry. Can you see your balance on the app? | Ne vous inquiétez pas. Vous pouvez voir votre solde sur l'appli ?
 B | Yes. The money is still in my account. | Oui. L'argent est toujours sur mon compte.
-A | Good. Wait here, and I'll open the machine. | Bien. Attendez ici, je vais ouvrir la machine.`),
+A | Good. Wait here, and I'll open the machine. It's easier than a coffee machine! | Bien. Attendez ici, je vais ouvrir la machine. C'est plus facile qu'une machine à café !`),
           questions: [
             ["Combien Ben voulait-il retirer ?", ["Quarante livres", "Quatorze livres", "Quatre cents livres"]],
             ["Où est l'argent ?", ["Toujours sur son compte", "Dans sa poche", "Perdu"]],
@@ -161,12 +162,12 @@ afford | avoir les moyens de | I can't afford a new car. | Je n'ai pas les moyen
 rich | riche | I'm not rich, but I'm happy. | Je ne suis pas riche, mais je suis heureux.
 poor | pauvre | He was very poor as a child. | Il était très pauvre quand il était enfant.`,
         dialogue: {
-          titre: "Le budget de Liam", allure: 1.12, voix: { A: "amara", B: "liam" },
+          titre: "Le budget de Liam", allure: 1.12, voix: { A: "emilie", B: "liam" },
           lignes: lignes(`A | Let's look at your budget, Liam. How much do you earn a month? | Regardons votre budget, Liam. Vous gagnez combien par mois ?
 B | One thousand six hundred pounds. | Mille six cents livres.
 A | And how much do you spend on rent? | Et combien dépensez-vous pour le loyer ?
 B | Only five hundred. I share a flat. | Seulement cinq cents. Je suis en colocation.
-A | So where does all the money go? | Alors, où part tout l'argent ?
+A | So where does all the money go? Not on coffee, I hope! | Alors, où part tout l'argent ? Pas dans le café, j'espère !
 B | Well, I buy a few coffees, a few pizzas… and I bought too many trainers. | Eh bien, j'achète quelques cafés, quelques pizzas… et j'ai acheté trop de baskets.
 A | How many is too many? | Trop, c'est combien ?
 B | Eleven pairs. But I've only got two feet, I know! | Onze paires. Mais je n'ai que deux pieds, je sais !`),
@@ -188,7 +189,7 @@ B | Eleven pairs. But I've only got two feet, I know! | Onze paires. Mais je n'a
       {
         id: "banque-4", titre: "On m'a volé mon sac !", sousTitre: "went, had, saw, took",
         notions: [
-          { texte: "Beaucoup de verbes très courants n'aiment pas -ed : ils changent de forme au passé. On les appelle les <b>verbes irréguliers</b> : go → <b>went</b>, have → <b>had</b>, see → <b>saw</b>, take → <b>took</b>, come → <b>came</b>. Pas de règle : on les apprend comme les paroles d'une chanson. Bonne nouvelle : la forme est la même pour tout le monde.", exemple: { en: "I went to the bank and I saw Amara.", fr: "Je suis allé à la banque et j'ai vu Amara." },
+          { texte: "Beaucoup de verbes très courants n'aiment pas -ed : ils changent de forme au passé. On les appelle les <b>verbes irréguliers</b> : go → <b>went</b>, have → <b>had</b>, see → <b>saw</b>, take → <b>took</b>, come → <b>came</b>. Pas de règle : on les apprend comme les paroles d'une chanson. Bonne nouvelle : la forme est la même pour tout le monde.", exemple: { en: "I went to the bank and I saw Émilie.", fr: "Je suis allé à la banque et j'ai vu Émilie." },
             exos: [
               trou("Yesterday I ___ to the police station. (go)", "Hier, je suis allé au commissariat.", "went"),
               qcm("Quel est le passé de « take » ?", ["took", "taked", "taken"]),
@@ -220,18 +221,18 @@ stranger | inconnu, inconnue | Don't give your PIN to a stranger. | Ne donne pas
 unfortunately | malheureusement | Unfortunately, it's closed. | Malheureusement, c'est fermé.
 luckily | heureusement | Luckily, I had some cash. | Heureusement, j'avais du liquide.`,
         dialogue: {
-          titre: "Bloquez ma carte !", allure: 1.12, voix: { A: "amara", B: "lucy" },
+          titre: "Bloquez ma carte !", allure: 1.12, voix: { A: "emilie", B: "lucy" },
           lignes: lignes(`B | Hello? I need to block my card, please. Somebody took my handbag! | Allô ? Je dois bloquer ma carte, s'il vous plaît. Quelqu'un a pris mon sac à main !
-A | I'm sorry to hear that. When did it happen? | Je suis désolée. C'est arrivé quand ?
+A | Lucy? It's me, Émilie! Oh no, I'm so sorry. When did it happen? | Lucy ? C'est moi, Émilie ! Oh non, je suis désolée. C'est arrivé quand ?
 B | An hour ago. I went to the market, and there was a big crowd. | Il y a une heure. Je suis allée au marché, et il y avait une grande foule.
-A | Did you see the thief? | Vous avez vu le voleur ?
+A | Did you see the thief? | Tu as vu le voleur ?
 B | No, I didn't see anything. I thought my bag was on my shoulder. | Non, je n'ai rien vu. Je croyais que mon sac était sur mon épaule.
-A | OK, your card is blocked now. You should go to the police too. | D'accord, votre carte est bloquée. Vous devriez aussi aller à la police.
+A | OK, your card is blocked now. You should go to the police too. | D'accord, ta carte est bloquée. Tu devrais aussi aller à la police.
 B | Wait… My husband is calling. He found my bag. It was in the car! | Attendez… Mon mari m'appelle. Il a trouvé mon sac. Il était dans la voiture !
-A | That's good news! Your new card arrives on Friday. | Bonne nouvelle ! Votre nouvelle carte arrive vendredi.`),
+A | That's good news! Your new card arrives on Friday. Now, breathe! | Bonne nouvelle ! Ta nouvelle carte arrive vendredi. Maintenant, respire !`),
           questions: [
             ["Où était le sac ?", ["Dans la voiture", "Au marché", "Au commissariat"]],
-            ["Qu'est-ce qu'Amara a fait ?", ["Elle a bloqué la carte", "Elle a appelé la police", "Elle a trouvé le sac"]],
+            ["Qu'est-ce qu'Émilie a fait ?", ["Elle a bloqué la carte", "Elle a appelé la police", "Elle a trouvé le sac"]],
           ],
         },
         redaction: {
@@ -282,15 +283,15 @@ payment | paiement | The payment was on Monday. | Le paiement était lundi.
 recent | récent | Is this photo recent? | Cette photo est récente ?
 refund | remboursement | I'd like a refund, please. | Je voudrais un remboursement, s'il vous plaît.`,
         dialogue: {
-          titre: "Un paiement bizarre", allure: 1.12, voix: { A: "amara", B: "tom" },
+          titre: "Un paiement bizarre", allure: 1.12, voix: { A: "emilie", B: "tom" },
           lignes: lignes(`B | Hello, I've got a question about my statement. | Bonjour, j'ai une question sur mon relevé.
-A | Of course. What's the problem? | Bien sûr. Quel est le problème ?
+A | Of course, Tom. Sit down. What's the problem? | Bien sûr, Tom. Assieds-toi. C'est quoi, le problème ?
 B | There's a payment of ninety pounds, and I don't remember it. | Il y a un paiement de quatre-vingt-dix livres, et je ne m'en souviens pas.
 A | When was it? | C'était quand ?
 B | On Saturday night. | Samedi soir.
-A | Did you go out on Saturday? | Vous êtes sorti samedi ?
+A | Did you go out on Saturday? | Tu es sorti samedi ?
 B | Yes, I went to a karaoke bar with Sam. | Oui, je suis allé dans un bar karaoké avec Sam.
-A | And did you pay for everybody's drinks? | Et vous avez payé les boissons de tout le monde ?
+A | And did you pay for everybody's drinks? | Et tu as payé les boissons de tout le monde ?
 B | Oh. Yes. I think I did. And I sang… | Oh. Oui. Je crois bien. Et j'ai chanté…`),
           questions: [
             ["De combien est le paiement ?", ["90 livres", "19 livres", "900 livres"]],
@@ -342,7 +343,7 @@ decide | décider | You can decide tomorrow. | Vous pouvez décider demain.
 both | les deux | I like both cards. | J'aime les deux cartes.
 limit | limite, plafond | What's the limit on this card? | Quel est le plafond de cette carte ?`,
         dialogue: {
-          titre: "Bleue, verte ou dorée ?", allure: 1.12, voix: { A: "amara", B: "priya" },
+          titre: "Bleue, verte ou dorée ?", allure: 1.12, voix: { A: "emilie", B: "priya" },
           lignes: lignes(`B | I need a new card. What's the difference between these three? | J'ai besoin d'une nouvelle carte. Quelle est la différence entre ces trois-là ?
 A | The blue card is the cheapest. It's free. | La carte bleue est la moins chère. Elle est gratuite.
 B | And the green one? | Et la verte ?
@@ -374,22 +375,22 @@ B | Ha! The green one, please. | Ha ! La verte, s'il vous plaît.`),
     mission: {
       titre: "Mission : ouvrir ton compte", lieu: "La Banque de Maplewood", role: "ta conseillère",
       lignes: [
-        dit("Good afternoon, and welcome. How can I help you?", "Bonjour et bienvenue. Que puis-je faire pour vous ?"),
-        choix(["Good afternoon. I'd like to open an account, please.", "Of course. Did you bring your ID?", "Bien sûr. Vous avez apporté votre pièce d'identité ?"],
+        dit("Good afternoon, and welcome! In Rosebury, I made your coffee. Now I work at the bank! How can I help you?", "Bonjour et bienvenue ! À Rosebury, je te préparais ton café. Maintenant, je travaille à la banque ! Qu'est-ce que je peux faire pour toi ?"),
+        choix(["Good afternoon. I'd like to open an account, please.", "Lovely! Did you bring your ID?", "Super ! Tu as apporté ta pièce d'identité ?"],
           ["!I want open account.", "Hmm, one moment…", "Entre deux verbes, il faut to : I want to open an account. Et I'd like to… est plus poli."],
           ["!Open me an account.", "Good afternoon to you too!", "C'est un ordre, donc un peu sec. Essaie : I'd like to open an account, please."]),
-        choix(["Yes, I did. Here's my passport.", "Thank you. And do you have proof of your address?", "Merci. Et vous avez un justificatif de domicile ?"],
+        choix(["Yes, I did. Here's my passport.", "Thank you. Oh, nice photo! And do you have proof of your address?", "Merci. Oh, jolie photo ! Et tu as un justificatif de domicile ?"],
           ["!Yes, I brought… I bringed it.", "Ha, irregular verbs!", "Réponse courte et sûre : Yes, I did. Here's my passport."]),
-        choix(["Yes, I've got my flat contract.", "Perfect. What do you do? Do you have a job?", "Parfait. Vous faites quoi dans la vie ? Vous avez un travail ?"],
-          ["Sorry, I forgot it. Can I send it by email?", "Yes, that's fine. What do you do? Do you have a job?", "Oui, pas de problème. Vous faites quoi dans la vie ? Vous avez un travail ?"]),
-        libre("Dis ce que tu fais (métier ou études)", "\\b(i am|i work|i study|i have|my job)\\b", "I'm a waiter.", "Great. Why did you choose our bank?", "Très bien. Pourquoi avez-vous choisi notre banque ?"),
+        choix(["Yes, I've got my flat contract.", "Perfect. Oh, you live opposite Manon! What do you do? Do you have a job?", "Parfait. Oh, tu habites en face de chez Manon ! Tu fais quoi dans la vie ? Tu as un travail ?"],
+          ["Sorry, I forgot it. Can I send it by email?", "Yes, that's fine. What do you do? Do you have a job?", "Oui, pas de problème. Tu fais quoi dans la vie ? Tu as un travail ?"]),
+        libre("Dis ce que tu fais (métier ou études)", "\\b(i am|i work|i study|i have|my job)\\b", "I'm a waiter.", "Great! And why did you choose our bank? For my coffee?", "Super ! Et pourquoi tu as choisi notre banque ? Pour mon café ?"),
         libre("Réponds avec « because »", "\\bbecause\\b|\\bit is\\b", "Because it's near my flat.", "That's a good reason! So, the blue card is free, and the green card is two pounds a month.", "C'est une bonne raison ! Alors, la carte bleue est gratuite, et la verte coûte deux livres par mois."),
         choix(["What's the difference between the two?", "The green card is better for travel. There are no fees in foreign countries.", "La verte est mieux pour voyager. Il n'y a pas de frais à l'étranger."],
           ["The blue one, please. It's the cheapest!", "A good choice. It's also our most popular card.", "Bon choix. C'est aussi notre carte la plus demandée."],
           ["!The blue one is more cheap than.", "Cheaper, yes!", "Cheap est un mot court : cheaper, et the cheapest pour « la moins chère »."]),
-        dit("Now, please fill in this form and sign here.", "Maintenant, remplissez ce formulaire et signez ici, s'il vous plaît."),
-        libre("Pose une question sur la carte (quand arrive-t-elle ? combien puis-je retirer ?)", "\\b(when|how much|how many|how long|what|where|can i|do i|does|is there)\\b", "When does my card arrive?", "In five days, at your home. And you can use the app today!", "Dans cinq jours, chez vous. Et vous pouvez utiliser l'appli dès aujourd'hui !"),
-        choix(["Great, thank you for your help!", "My pleasure. And remember: never tell anyone your PIN!", "Avec plaisir. Et souvenez-vous : ne dites jamais votre code à personne !"],
+        dit("Now, please fill in this form and sign here. One sugar or two? Oh, sorry, wrong job!", "Maintenant, remplis ce formulaire et signe ici, s'il te plaît. Un sucre ou deux ? Oh, pardon, je me trompe de métier !"),
+        libre("Pose une question sur la carte (quand arrive-t-elle ? combien puis-je retirer ?)", "\\b(when|how much|how many|how long|what|where|can i|do i|does|is there)\\b", "When does my card arrive?", "In five days, at your home. And you can use the app today!", "Dans cinq jours, chez toi. Et tu peux utiliser l'appli dès aujourd'hui !"),
+        choix(["Great, thank you for your help!", "My pleasure. And remember: never tell anyone your PIN! Not even me!", "Avec plaisir. Et souviens-toi : ne dis jamais ton code à personne ! Même pas à moi !"],
           ["!Great! My PIN is 1234.", "No, no, no! Don't tell me!", "Ton code est secret, même pour ta banque. Dis simplement : Thank you for your help!"]),
       ],
     },

@@ -1,9 +1,10 @@
-// Vague 3, Maplewood (A2), quartier 2 : le cabinet du Dr Kim. Format : voir a2-base.js.
+// Vague 3, Maplewood (A2), quartier 2 : le cabinet médical, où Manon est médecin. Format : voir a2-base.js.
 (function () {
   const { trou, qcm, ordre, ecrire, lignes, dit, choix, libre } = window.A2;
   window.QUARTIERS_A2.push({
-    id: "medecin", nom: "Le Cabinet du Dr Kim", situation: "Le corps, dire ce qui ne va pas", niveau: "A2",
-    guide: "kim", dessin: "medecin", couleur: "#1c8f73",
+    id: "medecin", nom: "Le Cabinet médical", situation: "Le corps, dire ce qui ne va pas", niveau: "A2",
+    guide: "manon", dessin: "medecin", couleur: "#1c8f73",
+    bonjour: ["Don't worry, I'm a good doctor!", "Ma blouse est neuve, mais j'ai toujours autant de patience. Ici, on apprend à dire où on a mal, à comprendre un conseil et à lire une ordonnance."],
     lecons: [
       {
         id: "medecin-1", titre: "Le corps", sousTitre: "my head hurts",
@@ -40,14 +41,14 @@ knee | genou | This knee is bigger. | Ce genou est plus gros.
 foot | pied | My left foot hurts. | J'ai mal au pied gauche.
 hurt | faire mal | Does it hurt here? | Ça fait mal ici ?`,
         dialogue: {
-          titre: "Où est-ce que ça fait mal ?", allure: 1.1, voix: { A: "kim", B: "jack" },
-          lignes: lignes(`A | Good morning, Jack. What's the problem? | Bonjour, Jack. Quel est le problème ?
+          titre: "Où est-ce que ça fait mal ?", allure: 1.1, voix: { A: "manon", B: "jack" },
+          lignes: lignes(`A | Good morning, Jack. Yes, it's me: no trains today! What's the problem? | Bonjour, Jack. Oui, c'est moi : pas de trains aujourd'hui ! Quel est le problème ?
 B | My back hurts, and my neck hurts too. | J'ai mal au dos, et au cou aussi.
 A | Does it hurt here, between the shoulders? | Ça fait mal ici, entre les épaules ?
 B | Ow! Yes, it does! | Aïe ! Oui !
 A | Do you work at a desk all day? | Vous travaillez à un bureau toute la journée ?
 B | No, I'm a waiter. But I sleep on my friend's sofa at the moment. | Non, je suis serveur. Mais je dors sur le canapé d'un ami en ce moment.
-A | Jack, you don't need a doctor. You need a bed! | Jack, vous n'avez pas besoin d'un médecin. Vous avez besoin d'un lit !`),
+A | Jack, you don't need a doctor. You need a bed! I know a good hotel… | Jack, vous n'avez pas besoin d'un médecin. Vous avez besoin d'un lit ! Je connais un bon hôtel…`),
           questions: [
             ["Où Jack a-t-il mal ?", ["Au dos et au cou", "À la tête", "Aux pieds"]],
             ["D'où vient le problème ?", ["Il dort sur un canapé", "Il travaille à un bureau", "Il porte des sacs lourds"]],
@@ -98,7 +99,7 @@ tissue | mouchoir en papier | Do you need a tissue? | Tu as besoin d'un mouchoir
 worried | inquiet | I'm worried about my son. | Je suis inquiet pour mon fils.
 catch | attraper | Children often catch colds. | Les enfants attrapent souvent des rhumes.`,
         dialogue: {
-          titre: "Au téléphone avec le cabinet", allure: 1.1, voix: { A: "kim", B: "priya" },
+          titre: "Au téléphone avec le cabinet", allure: 1.1, voix: { A: "manon", B: "priya" },
           lignes: lignes(`B | Hello, doctor. I'm worried about my daughter. She's ill. | Bonjour, docteur. Je suis inquiète pour ma fille. Elle est malade.
 A | I'm sorry to hear that. What are her symptoms? | Je suis désolée. Quels sont ses symptômes ?
 B | She's got a sore throat and a runny nose. And she sneezes all the time. | Elle a mal à la gorge et le nez qui coule. Et elle éternue tout le temps.
@@ -106,7 +107,7 @@ A | Has she got a fever? | Elle a de la fièvre ?
 B | No, she hasn't. | Non.
 A | Is she allergic to anything? | Elle est allergique à quelque chose ?
 B | Hmm… We've got a new cat. She sleeps with him every night! | Hmm… On a un nouveau chat. Elle dort avec lui toutes les nuits !
-A | Ah! Maybe it isn't a cold. Come and see me this afternoon. | Ah ! Ce n'est peut-être pas un rhume. Venez me voir cet après-midi.`),
+A | Ah! I love cats, but maybe this isn't a cold. Come and see me this afternoon. | Ah ! J'adore les chats, mais ce n'est peut-être pas un rhume. Venez me voir cet après-midi.`),
           questions: [
             ["Quel symptôme la fille n'a-t-elle PAS ?", ["De la fièvre", "Mal à la gorge", "Le nez qui coule"]],
             ["Qu'est-ce qui la rend peut-être malade ?", ["Le chat", "L'école", "Un gâteau aux œufs"]],
@@ -160,13 +161,13 @@ try | essayer | Try this tea, it helps. | Essaie ce thé, ça aide.
 instead | à la place | Drink water instead. | Bois de l'eau à la place.
 asleep | endormi | The children are asleep. | Les enfants sont endormis.`,
         dialogue: {
-          titre: "Ben ne dort plus", allure: 1.1, voix: { A: "kim", B: "ben" },
+          titre: "Ben ne dort plus", allure: 1.1, voix: { A: "manon", B: "ben" },
           lignes: lignes(`B | Doctor, I can't sleep. I'm awake until three every night. | Docteur, je n'arrive pas à dormir. Je suis réveillé jusqu'à trois heures toutes les nuits.
-A | Do you drink coffee? | Vous buvez du café ?
+A | Do you drink a lot of coffee? | Vous buvez beaucoup de café ?
 B | Yes, six or seven cups a day. | Oui, six ou sept tasses par jour.
-A | Seven? You should drink less, and you shouldn't have any after lunch. | Sept ? Vous devriez en boire moins, et ne pas en prendre après le déjeuner.
+A | Seven? Don't tell Émilie, but you should drink less, and you shouldn't have any after lunch. | Sept ? Ne le dites pas à Émilie, mais vous devriez en boire moins, et ne pas en prendre après le déjeuner.
 B | OK. What should I do in the evening? I usually look at my phone. | D'accord. Qu'est-ce que je devrais faire le soir ? D'habitude, je regarde mon téléphone.
-A | Try a book instead. And open the window: fresh air helps. | Essayez un livre à la place. Et ouvrez la fenêtre : l'air frais, ça aide.
+A | Try a book instead. Train timetables work well too! And open the window: fresh air helps. | Essayez un livre à la place. Les horaires de train, ça marche bien aussi ! Et ouvrez la fenêtre : l'air frais, ça aide.
 B | Thank you for the advice. Can I have a coffee now? | Merci pour les conseils. Je peux avoir un café maintenant ?
 A | Ben! | Ben !`),
           questions: [
@@ -282,14 +283,14 @@ see | voir | Can I see the doctor today? | Je peux voir le médecin aujourd'hui 
 waiting room | salle d'attente | The waiting room was full. | La salle d'attente était pleine.
 appointment | rendez-vous (médecin, banque) | I've got an appointment at ten. | J'ai rendez-vous à dix heures.`,
         dialogue: {
-          titre: "Où étais-tu ?", allure: 1.1, voix: { A: "nora", B: "sam" },
-          lignes: lignes(`A | Sam! Where were you yesterday? You weren't at work. | Sam ! Tu étais où hier ? Tu n'étais pas au travail.
+          titre: "Où étais-tu ?", allure: 1.1, voix: { A: "kira", B: "sam" },
+          lignes: lignes(`A | Sam! Where were you yesterday? You weren't at the gym. | Sam ! Tu étais où hier ? Tu n'étais pas à la salle de sport.
 B | I was at the hospital with my son. | J'étais à l'hôpital avec mon fils.
 A | Oh no! Was it serious? | Oh non ! C'était grave ?
 B | No, it was his ear. But the waiting room was full. We were there for five hours! | Non, c'était son oreille. Mais la salle d'attente était pleine. On y est restés cinq heures !
 A | Five hours! Was he afraid? | Cinq heures ! Il a eu peur ?
 B | No, he was very brave. The nurse was funny and kind. | Non, il a été très courageux. L'infirmière était drôle et gentille.
-A | And you? | Et toi ?
+A | Good for him! And you? | Bravo à lui ! Et toi ?
 B | Me? There was an injection… I was on the floor. | Moi ? Il y a eu une piqûre… J'étais par terre.`),
           questions: [
             ["Pourquoi Sam était-il à l'hôpital ?", ["Pour l'oreille de son fils", "Pour une opération", "Pour voir une amie infirmière"]],
@@ -341,14 +342,14 @@ recover | se remettre, guérir | She recovered in two weeks. | Elle s'est remise
 ladder | échelle | The ladder moved. | L'échelle a bougé.
 helmet | casque | Always wear a helmet on your bike. | Porte toujours un casque à vélo.`,
         dialogue: {
-          titre: "Une échelle et un chat", allure: 1.1, voix: { A: "kim", B: "mark" },
-          lignes: lignes(`A | Hello, Mark. What happened? | Bonjour, Mark. Que s'est-il passé ?
+          titre: "Une échelle et un chat", allure: 1.1, voix: { A: "manon", B: "mark" },
+          lignes: lignes(`A | Hello, Mark. What happened? | Salut, Mark. Qu'est-ce qui s'est passé ?
 B | I had an accident in the garden. I was on a ladder. | J'ai eu un accident dans le jardin. J'étais sur une échelle.
-A | And you slipped? | Et vous avez glissé ?
-B | No! Nora's cat jumped on my head! | Non ! Le chat de Nora m'a sauté sur la tête !
-A | Oh dear. Your ankle is very swollen. Can you move your foot? | Oh là là. Votre cheville est très enflée. Vous pouvez bouger le pied ?
-B | A little. Ow! Don't touch it! | Un peu. Aïe ! N'y touchez pas !
-A | Sorry. You need an X-ray. Who helped you? | Pardon. Il vous faut une radio. Qui vous a aidé ?
+A | And you slipped? | Et tu as glissé ?
+B | No! Your cat jumped on my head! | Non ! Ton chat m'a sauté sur la tête !
+A | My cat? Oh dear. Your ankle is very swollen. Can you move your foot? | Mon chat ? Oh là là. Ta cheville est très enflée. Tu peux bouger le pied ?
+B | A little. Ow! Don't touch it! | Un peu. Aïe ! N'y touche pas !
+A | Sorry. You need an X-ray. Who helped you? | Pardon. Il te faut une radio. Qui t'a aidé ?
 B | Nobody helped me. But the cat watched me for an hour. | Personne ne m'a aidé. Mais le chat m'a regardé pendant une heure.`),
           questions: [
             ["Pourquoi Mark est-il tombé ?", ["À cause d'un chat", "Il a glissé sur l'herbe", "L'échelle était cassée"]],
@@ -370,24 +371,24 @@ B | Nobody helped me. But the cat watched me for an hour. | Personne ne m'a aid�
       },
     ],
     mission: {
-      titre: "Mission : chez le médecin", lieu: "Cabinet du Dr Kim",
+      titre: "Mission : chez le médecin", lieu: "Cabinet médical de Maplewood", role: "ta médecin",
       lignes: [
-        dit("Good morning. Please sit down. How do you feel today?", "Bonjour. Asseyez-vous, je vous en prie. Comment vous sentez-vous aujourd'hui ?"),
-        choix(["Not very well. I feel weak and I've got a headache.", "I'm sorry to hear that. Have you got a fever?", "Désolée de l'apprendre. Vous avez de la fièvre ?"],
+        dit("Hello again! Here, people call me Doctor Manon. Please sit down. How do you feel today?", "Re-bonjour ! Ici, on m'appelle docteur Manon. Assieds-toi, je t'en prie. Comment te sens-tu aujourd'hui ?"),
+        choix(["Not very well. I feel weak and I've got a headache.", "I'm sorry to hear that. In Rosebury, you were never ill! Have you got a fever?", "Désolée de l'apprendre. À Rosebury, tu n'étais jamais malade ! Tu as de la fièvre ?"],
           ["!I am headache.", "You are… a headache?", "I am = je suis. Pour une douleur : I've got a headache."],
           ["!I feel me bad.", "Hmm, I think I understand.", "Feel n'a pas besoin de « me » : I feel ill, ou I don't feel well."]),
-        choix(["Yes, I have. It was thirty-nine last night.", "I see. When did it start?", "Je vois. Quand est-ce que ça a commencé ?"],
+        choix(["Yes, I have. It was thirty-nine last night.", "Thirty-nine? That's a bus, not a temperature! When did it start?", "Trente-neuf ? C'est un numéro de bus, pas une température ! Quand est-ce que ça a commencé ?"],
           ["No, but I cough a lot.", "I see. When did it start?", "Je vois. Quand est-ce que ça a commencé ?"],
           ["!Yes, I am fever.", "Sorry?", "La fièvre, on l'a : I've got a fever."]),
-        libre("Dis quand ça a commencé (hier, il y a deux jours…)", "\\b(ago|yesterday|last \\w+|on \\w+day|this morning)\\b", "Two days ago.", "OK. Open your mouth, please… Your throat is very red. Does it hurt here?", "D'accord. Ouvrez la bouche… Votre gorge est très rouge. Ça fait mal ici ?"),
+        libre("Dis quand ça a commencé (hier, il y a deux jours…)", "\\b(ago|yesterday|last \\w+|on \\w+day|this morning)\\b", "Two days ago.", "OK. Open your mouth, please… Your throat is as red as a London bus. Does it hurt here?", "D'accord. Ouvre la bouche… Ta gorge est aussi rouge qu'un bus de Londres. Ça fait mal ici ?"),
         choix(["Yes, it hurts a lot!", "Sorry! It isn't serious. It's flu.", "Pardon ! Ce n'est pas grave. C'est la grippe."],
           ["!Yes, it hurt me the throat.", "I think that's a yes!", "On dit : My throat hurts, ou simplement : Yes, it hurts."]),
-        dit("Here's your prescription. Take one pill three times a day, after meals.", "Voici votre ordonnance. Prenez un comprimé trois fois par jour, après les repas."),
-        libre("Demande un conseil avec « should » (travailler, rester au lit…)", "\\bshould i\\b|what should", "Should I stay in bed?", "Yes, you should rest for three days. And you mustn't go to work.", "Oui, vous devriez vous reposer trois jours. Et vous ne devez pas aller travailler."),
-        choix(["OK. Are there any side effects?", "You can feel sleepy, so don't drive.", "Vous pouvez avoir sommeil, alors ne conduisez pas."],
-          ["Can I drink alcohol with the pills?", "No, you mustn't! Drink water or tea instead.", "Non, surtout pas ! Buvez plutôt de l'eau ou du thé."],
+        dit("Here's your prescription. It's like a train ticket: don't lose it! Take one pill three times a day, after meals.", "Voici ton ordonnance. C'est comme un billet de train : ne la perds pas ! Prends un comprimé trois fois par jour, après les repas."),
+        libre("Demande un conseil avec « should » (travailler, rester au lit…)", "\\bshould i\\b|what should", "Should I stay in bed?", "Yes, you should rest for three days. And you mustn't go to work.", "Oui, tu devrais te reposer trois jours. Et tu ne dois pas aller travailler."),
+        choix(["OK. Are there any side effects?", "You can feel sleepy, so don't drive.", "Tu peux avoir sommeil, alors ne conduis pas."],
+          ["Can I drink alcohol with the pills?", "No, you mustn't! Drink water or tea instead.", "Non, surtout pas ! Bois plutôt de l'eau ou du thé."],
           ["!I must to not drive?", "Nearly!", "Après must, pas de to : I mustn't drive."]),
-        choix(["Thank you for your advice, doctor.", "You're welcome. Get well soon!", "Je vous en prie. Bon rétablissement !"],
+        choix(["Thank you for your advice, doctor.", "You're welcome, neighbour. Get well soon!", "De rien, voisin. Remets-toi vite !"],
           ["!Thank you for your advices.", "One piece of advice, or ten: it's always advice!", "Advice ne prend jamais de -s."]),
       ],
     },

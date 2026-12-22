@@ -1,9 +1,10 @@
-// Vague 3, Maplewood (A2), quartier 6 : l'aéroport, où Jade part en vacances avec toi. Format : voir a2-base.js.
+// Vague 3, Maplewood (A2), quartier 6 : l'aéroport, où Méghane est hôtesse de l'air. Format : voir a2-base.js.
 (function () {
   const { trou, qcm, ordre, ecrire, lignes, dit, choix, libre } = window.A2;
   window.QUARTIERS_A2.push({
     id: "aeroport", nom: "L'Aéroport", situation: "Voyager, l'enregistrement, la douane", niveau: "A2",
-    guide: "jade", dessin: "aeroport", couleur: "#5b6ee1",
+    guide: "meghane", dessin: "aeroport", couleur: "#5b6ee1",
+    bonjour: ["Ready for take-off?", "Tu as déjà ta tenue, elle vient de ma boutique ! Il te manque juste les mots pour l'enregistrement, la sécurité et l'avion."],
     lecons: [
       {
         id: "aero-1", titre: "Préparer le voyage", sousTitre: "I'm flying on Monday",
@@ -40,15 +41,15 @@ confirm | confirmer | Please confirm your booking. | Confirmez votre réservatio
 sun cream | crème solaire | You need sun cream at the beach. | Il te faut de la crème solaire à la plage.
 camera | appareil photo | This camera is very old. | Cet appareil photo est très vieux.`,
         dialogue: {
-          titre: "La valise de Jade", allure: 1.16, voix: { A: "jade", B: "nora" },
+          titre: "La valise de Kira", allure: 1.16, voix: { A: "kira", B: "meghane" },
           lignes: lignes(`A | We're flying to Lisbon tomorrow! Have you packed? | On s'envole pour Lisbonne demain ! Tu as fait ta valise ?
-B | Of course. One small backpack. And you? | Bien sûr. Un petit sac à dos. Et toi ?
+B | Of course. One small backpack, and my uniform. And you? | Bien sûr. Un petit sac à dos, et mon uniforme. Et toi ?
 A | Two suitcases. I need my trainers, my weights… | Deux valises. J'ai besoin de mes baskets, de mes haltères…
-B | Your weights? Jade, we're going for four days! | Tes haltères ? Jade, on part quatre jours !
+B | Your weights? Kira, we're going for four days! | Tes haltères ? Kira, on part quatre jours !
 A | OK, OK. No weights. What time are we leaving? | OK, OK. Pas d'haltères. On part à quelle heure ?
 B | At five in the morning. The flight is at eight. | À cinq heures du matin. Le vol est à huit heures.
 A | Five? I'm sleeping at the airport tonight, then. | Cinq heures ? Alors ce soir, je dors à l'aéroport.
-B | Just don't forget your passport! | N'oublie pas ton passeport, c'est tout !`),
+B | Just don't forget your passport! And one nice dress! | N'oublie pas ton passeport, c'est tout ! Et une jolie robe !`),
           questions: [
             ["Combien de temps partent-elles ?", ["Quatre jours", "Une semaine", "Deux jours"]],
             ["À quelle heure est le vol ?", ["À huit heures", "À cinq heures", "À midi"]],
@@ -100,7 +101,7 @@ announcement | annonce (au micro) | Did you hear the announcement? | Tu as enten
 final call | dernier appel | This is the final call for Rome. | Dernier appel pour Rome.
 sticker | autocollant, étiquette | Put this sticker on your bag. | Collez cette étiquette sur votre sac.`,
         dialogue: {
-          titre: "Trois kilos de trop", allure: 1.18, voix: { A: "comptoir", B: "jade" },
+          titre: "Trois kilos de trop", allure: 1.18, voix: { A: "comptoir", B: "kira" },
           lignes: lignes(`A | Good morning. May I see your passport, please? | Bonjour. Puis-je voir votre passeport, s'il vous plaît ?
 B | Here you are. I've got one suitcase and one small bag. | Voilà. J'ai une valise et un petit sac.
 A | Hmm. I'm afraid your suitcase is overweight. It's twenty-six kilos. | Hmm. Je crains que votre valise soit trop lourde. Elle fait vingt-six kilos.
@@ -224,8 +225,8 @@ nap | sieste | I had a short nap. | J'ai fait une petite sieste.
 life jacket | gilet de sauvetage | The life jacket is under your seat. | Le gilet de sauvetage est sous votre siège.
 beside | à côté de | Can I sit beside you? | Je peux m'asseoir à côté de toi ?`,
         dialogue: {
-          titre: "Place 14A", allure: 1.18, voix: { A: "nora", B: "jack" },
-          lignes: lignes(`A | Excuse me, I think you're in my seat. I'm in 14A. | Excusez-moi, je crois que vous êtes à ma place. Je suis en 14A.
+          titre: "Place 14A", allure: 1.18, voix: { A: "manon", B: "jack" },
+          lignes: lignes(`A | Excuse me, I think you're in my seat. I'm in 14A. I checked twice. | Excusez-moi, je crois que vous êtes à ma place. Je suis en 14A. J'ai vérifié deux fois.
 B | Oh, sorry! Is this row fourteen? I'm in row fifteen. | Oh, pardon ! C'est la rangée quatorze ? Je suis à la quinze.
 A | No problem. Would you mind helping me with my bag? | Pas de problème. Ça vous dérangerait de m'aider avec mon sac ?
 B | Of course not. Overhead locker? | Pas du tout. Dans le compartiment du haut ?
@@ -348,7 +349,7 @@ countryside | campagne | I prefer the countryside. | Je préfère la campagne.
 recommend | recommander | What do you recommend? | Qu'est-ce que vous recommandez ?
 discover | découvrir | We discovered a tiny café. | On a découvert un tout petit café.`,
         dialogue: {
-          titre: "Au bureau du tourisme", allure: 1.18, voix: { A: "tourisme", B: "jade" },
+          titre: "Au bureau du tourisme", allure: 1.18, voix: { A: "tourisme", B: "kira" },
           lignes: lignes(`B | Hi! We've got one day in the city. What do you recommend? | Bonjour ! On a une journée en ville. Qu'est-ce que vous recommandez ?
 A | You should start with the castle. It's the most famous place here. | Vous devriez commencer par le château. C'est l'endroit le plus célèbre d'ici.
 B | Is it far? | C'est loin ?
@@ -357,48 +358,48 @@ B | Three hundred! That's the best news I've ever heard! | Trois cents ! C'est l
 A | Really? Most tourists take the bus. | Vraiment ? La plupart des touristes prennent le bus.
 B | Not me! And where can we eat? | Pas moi ! Et où est-ce qu'on peut manger ?
 A | There's a small market near the river, where local people have lunch. | Il y a un petit marché près du fleuve, où les gens du coin déjeunent.
-B | Perfect. My friend Nora is going to hate the steps, and love the market. | Parfait. Mon amie Nora va détester les marches, et adorer le marché.`),
+B | Perfect. My friend Manon is going to hate the steps, and love the market. | Parfait. Mon amie Manon va détester les marches, et adorer le marché.`),
           questions: [
-            ["Pourquoi Jade est-elle contente ?", ["Il y a trois cents marches", "Il y a un bus", "Le château est gratuit"]],
+            ["Pourquoi Kira est-elle contente ?", ["Il y a trois cents marches", "Il y a un bus", "Le château est gratuit"]],
             ["Où mangent les gens du coin ?", ["Au marché près du fleuve", "Au château", "Dans le bus"]],
           ],
         },
         redaction: {
           titre: "Une carte postale", mots: 28,
-          consigne: "Tu es en voyage (vrai ou inventé). Écris une carte postale à Nora : dis où tu es, ce que tu as déjà vu ou fait, ce que tu préfères, et ce que tu vas faire demain.",
+          consigne: "Tu es en voyage (vrai ou inventé). Écris une carte postale à Émilie, qui est restée à Maplewood : dis où tu es, ce que tu as déjà vu ou fait, ce que tu préfères, et ce que tu vas faire demain.",
           points: [
-            ["Commence par Dear ou Hi", "^(dear|hi|hello)\\b", "Dear Nora,"],
+            ["Commence par Dear ou Hi", "^(dear|hi|hello)\\b", "Dear Émilie,"],
             ["Dis où tu es", "\\b(i am|we are|i am here) (in|at|on)\\b|\\b(greetings|hello|hi) from\\b", "I'm in Lisbon!"],
             ["Dis ce que tu as déjà fait ou vu", "\\b(i|we) (have|visited|went|saw|ate|swam|walked|took|bought|climbed)\\b", "We've already visited the castle."],
             ["Dis ce que tu préfères, avec the best, the most… ou I love", "\\bthe (best|most|\\w+est)\\b|\\bfavourite\\b|\\bi love\\b|\\bi prefer\\b", "It's the most beautiful city I've ever seen."],
             ["Dis ce que tu vas faire demain", "\\b(tomorrow|going to|will)\\b", "Tomorrow, we're going to swim."],
           ],
-          modele: "Dear Nora, I'm in Lisbon with Jade! We've already visited the castle and the market. It's the most beautiful city I've ever seen, and the cakes are wonderful. Tomorrow, we're going to take a boat to an island. I miss you! Best wishes, Alex",
-          modeleFr: "Chère Nora, je suis à Lisbonne avec Jade ! On a déjà visité le château et le marché. C'est la plus belle ville que j'aie jamais vue, et les gâteaux sont merveilleux. Demain, on va prendre un bateau pour une île. Tu me manques ! Amitiés, Alex",
+          modele: "Dear Émilie, I'm in Lisbon with Kira! We've already visited the castle and the market. It's the most beautiful city I've ever seen, and the cakes are wonderful. Tomorrow, we're going to take a boat to an island. I miss you! Best wishes, Alex",
+          modeleFr: "Chère Émilie, je suis à Lisbonne avec Kira ! On a déjà visité le château et le marché. C'est la plus belle ville que j'aie jamais vue, et les gâteaux sont merveilleux. Demain, on va prendre un bateau pour une île. Tu me manques ! Amitiés, Alex",
         },
       },
     ],
     mission: {
-      titre: "Mission : attraper l'avion", lieu: "L'aéroport de Maplewood", role: "elle voyage avec toi",
+      titre: "Mission : attraper l'avion", lieu: "L'aéroport de Maplewood", role: "ton hôtesse de l'air",
       lignes: [
-        dit("There you are! Our flight is in two hours. Have you got everything?", "Te voilà ! Notre vol est dans deux heures. Tu as tout ?"),
+        dit("There you are! No clothes shop today: I'm your flight attendant! Our flight is in two hours. Have you got everything?", "Te voilà ! Pas de boutique aujourd'hui : je suis ton hôtesse de l'air ! Notre vol est dans deux heures. Tu as tout ?"),
         choix(["Yes, I've already checked twice.", "Good! And your passport? May I see it?", "Bien ! Et ton passeport ? Je peux le voir ?"],
           ["I think so. I've just packed my toothbrush.", "Good! And your passport? May I see it?", "Bien ! Et ton passeport ? Je peux le voir ?"],
           ["!Yes, I have yet everything.", "Yet?", "Yet va dans les questions et les négations. Ici : I've already got everything."]),
-        choix(["Of course, here you are.", "Great photo! Look, the check-in desk is open. How many bags have you got?", "Super photo ! Regarde, l'enregistrement est ouvert. Tu as combien de bagages ?"],
+        choix(["Of course, here you are.", "Great photo! Is that the T-shirt from my shop? Look, the check-in desk is open. How many bags have you got?", "Super photo ! C'est le T-shirt de ma boutique ? Regarde, l'enregistrement est ouvert. Tu as combien de bagages ?"],
           ["!Yes, you may it.", "Ha! Just show me!", "Pour donner quelque chose : Here you are."]),
-        libre("Dis combien de bagages tu as", "\\b(one|two|three|a|just|only|no|\\d)\\b", "One suitcase and one backpack.", "OK. Now, security. Oh no, you've got a big bottle of water!", "OK. Maintenant, la sécurité. Oh non, tu as une grande bouteille d'eau !"),
-        choix(["Oh, it isn't allowed! I'll drink it now.", "Quick! Good. Now take off your shoes.", "Vite ! Bien. Maintenant, enlève tes chaussures."],
+        libre("Dis combien de bagages tu as", "\\b(one|two|three|a|just|only|no|\\d)\\b", "One suitcase and one backpack.", "That's less than me! Now, security. Oh no, you've got a big bottle of water!", "C'est moins que moi ! Maintenant, la sécurité. Oh non, tu as une grande bouteille d'eau !"),
+        choix(["Oh, it isn't allowed! I'll drink it now.", "Quick! Good. Now take off your shoes. Ooh, nice socks!", "Vite ! Bien. Maintenant, enlève tes chaussures. Oh, jolies chaussettes !"],
           ["!It's not allow. I take off the water.", "You take off… the water?", "Take off, c'est pour un vêtement. Dis : It isn't allowed. I'll drink it."],
           ["!You don't have to take water.", "Hmm, it's more serious than that!", "Don't have to = pas obligé. Ici c'est interdit : You're not allowed to take water."]),
         dit("Listen… \"Flight MW 214 to Lisbon is delayed by one hour.\"", "Écoute… « Le vol MW 214 pour Lisbonne est retardé d'une heure. »"),
         choix(["Oh no! What's the reason?", "A technical problem, I think. Shall we get a coffee?", "Un problème technique, je crois. On prend un café ?"],
-          ["Never mind, we can have a coffee!", "I like your attitude! There's a café near gate nine.", "J'aime ton état d'esprit ! Il y a un café près de la porte neuf."],
+          ["Never mind, we can have a coffee!", "I like your attitude! There's a café near gate nine. Don't tell Émilie!", "J'aime ton état d'esprit ! Il y a un café près de la porte neuf. Ne le dis pas à Émilie !"],
           ["!Oh no! It is cancelled!", "No, no! Don't scare me!", "Delayed = retardé. Cancelled = annulé."]),
         libre("Dans l'avion, quelqu'un est à ta place (14A). Dis-le poliment", "\\b(my seat|14a|fourteen a)\\b", "Excuse me, I think this is my seat.", "He's moving. Well done, very polite! Fasten your seat belt, we're leaving!", "Il se déplace. Bravo, très poli ! Attache ta ceinture, on part !"),
-        libre("Dis à Jade ce que tu vas faire à Lisbonne (going to…)", "\\b(going to|want to|would like to|will)\\b", "I'm going to visit the castle.", "Me too! And I'm going to run up all the steps!", "Moi aussi ! Et je vais monter toutes les marches en courant !"),
+        libre("Dis à Méghane ce que tu vas faire à Lisbonne (going to…)", "\\b(going to|want to|would like to|will)\\b", "I'm going to visit the castle.", "Me too! And then, I'm going to visit all the shops!", "Moi aussi ! Et après, je vais faire toutes les boutiques !"),
         choix(["You're the craziest guide I've ever met!", "Ha! Thank you! Now sleep, we land in two hours.", "Ha ! Merci ! Maintenant dors, on atterrit dans deux heures."],
-          ["Would you mind waiting for me?", "Of course not! We'll go slowly. Promise!", "Bien sûr que non ! On ira doucement. Promis !"],
+          ["Would you mind waiting for me?", "Of course not! We'll go slowly. But not in the shops!", "Bien sûr que non ! On ira doucement. Mais pas dans les boutiques !"],
           ["!You are the more crazy guide!", "The craziest!", "« La plus » : the + -est : the craziest."]),
       ],
     },

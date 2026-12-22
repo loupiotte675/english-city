@@ -18,13 +18,13 @@
 - Chaque quartier = une situation de la vie. **5 à 8 leçons de 5 min**, puis une mission (vraie conversation avec la guide). La mission ouvre le quartier suivant.
 - **Fin de chaque ville : test de niveau** (gare centrale), avec un niveau estimé affiché clairement (« tu es A1 »). À 70 % on valide, et le train mène à la ville suivante.
 - Boss final : un épisode de série regardé sans sous-titres (le Studio TV, C1).
-- Guides : les 4 guides actuelles pour A1 ; de nouveaux guides animés pour les autres villes.
+- Guides : toujours Émilie, Manon, Méghane et Kira, dans les 5 villes, de A1 à C1. Elles jouent plusieurs rôles en gardant leur caractère, leur visage et leur voix (voir « Les 4 guides »).
 
 ## Le contenu
 - Du vrai contenu, pas une coquille vide. On avance par vagues ; on finit une vague avant d'en lancer une autre.
 - Vague 1 (faite) : 3 quartiers A1 (Café, Gare, Boutique), dans `contenu/quartiers.js`.
 - Vague 2 (faite) : toute la ville A1 : 8 quartiers, 40 leçons, 8 missions, 614 mots, test de niveau A1. Contenu compact dans `contenu/a1-*.js`.
-- Vague 3 (faite) : toute la ville A2 : 7 quartiers, 42 leçons, 7 missions, 840 mots (1 454 en tout), 21 petits textes à écrire, test de niveau A2. Contenu dans `contenu/a2-*.js` (guides et voix dans `a2-base.js`).
+- Vague 3 (faite) : toute la ville A2 : 7 quartiers, 42 leçons, 7 missions, 840 mots (1 454 en tout), 21 petits textes à écrire, test de niveau A2. Contenu dans `contenu/a2-*.js` (voix des figurants dans `a2-base.js`).
 - Vagues suivantes : vague 4 = B1 (Harbourton), vague 5 = B2, etc. Grosses vagues : une ville entière à chaque fois.
 - **Vocabulaire : objectif 8 000 mots** (familles de mots). Repères : A1 ≈ 600, A2 ≈ 1 500, B1 ≈ 2 500, B2 ≈ 4 000, C1 ≈ 8 000. Ordre de fréquence : les 2 000 mots les plus courants d'abord.
 - **15 à 20 nouveaux mots par leçon, toujours dans une phrase** (jamais un mot isolé) : chaque mot a sa phrase d'exemple et sa traduction. Pas de doublon d'un mot entre deux leçons (le carnet est indexé par le mot anglais).
@@ -49,11 +49,23 @@ Elles me parlent dans des bulles qui s'écrivent, apparaissent en rebondissant, 
 - **Méghane** : vendeuse à la boutique Colours (quartier 3). Rousse bouclée. Drôle, pétillante, adore la mode. Couleur violette #9b51e0. Voix en-US.
 - **Kira** : la coach, longs cheveux bruns, elle connaît toute la ville : accueil, révisions, défis de la semaine, mode flemme. Couleur verte #1fa37e. Voix en-GB.
 
-Photos : `img/guides/emilie.jpg`, `manon.jpg`, `meghane.jpg`, `kira.jpg` (photos libres de droits, carrées, visage centré, 600 px). Tant qu'une photo manque, un portrait illustré animé s'affiche à sa place. Avec une photo, la guide respire, rebondit, réagit et cligne des yeux (paupières posées sur ses yeux ; position réglable par guide avec `yeux: { g: [x%, y%], d: [x%, y%], l: largeur %, a: inclinaison }` dans `GUIDES`). Crédits obligatoires dans `credits.js`.
+Photos : `img/guides/emilie.jpg`, `manon.jpg`, `meghane.jpg`, `kira.jpg` (photos libres de droits, carrées, visage centré, 600 px). Avec une photo, la guide respire, rebondit, réagit et cligne des yeux (paupières posées sur ses yeux ; position réglable par guide avec `yeux: { g: [x%, y%], d: [x%, y%], l: largeur %, a: inclinaison }` dans `GUIDES`). Crédits obligatoires dans `credits.js`.
 
-### Les guides de Maplewood (A2)
-Portraits illustrés animés (`PERSOS` dans `dessins.js`), pas de photo.
-- **Nora** : la voisine (appartement, puis la fête). **Dr Kim** : la médecin. **Amara** : la banque et la poste. **Jade** : la coach (salle de sport, puis l'aéroport).
+### Leurs rôles
+- Maplewood (A2) : Manon = appartement (voisine de palier) et médecin ; Émilie = banque (conseillère) et poste (guichet) ; Kira = salle de sport (coach) ; Méghane = aéroport (hôtesse de l'air) ; les quatre ensemble à la fête, le final de la ville (`guides: [...]` sur le quartier, `par("emilie", …)` pour faire parler l'une d'elles dans la mission).
+- Elles ont pris le train avec moi : elles parlent de ce qu'on a vécu dans les villes d'avant. Quand l'une change de rôle, elle le dit avec humour, en anglais simple (« Yes, it's me again! Today, I'm your doctor. »).
+- L'anglais reste celui de tous les jours : ce qu'on dit vraiment, pas des phrases de manuel.
+
+### Aucun visage dessiné
+- À l'écran, uniquement les vraies photos des guides. Aucun portrait illustré, aucun avatar. Si une photo ne charge pas : le prénom sur un rond de couleur.
+- Les autres personnes des dialogues ont un prénom et une voix, sans image. Garder aussi des voix d'hommes.
+- S'il faut une nouvelle tête un jour : me demander la photo, ne pas en inventer.
+
+### Les guides en entier
+- Images détourées (fond transparent, 1000 px de haut) dans `img/guides/entier/`. Liste « quartier → image », phrases et mode d'emploi dans `contenu/entrees.js`. Nouvelle image : le fichier, son nom dans `ENTIERS_PRETES`, et `FICHIERS` de `sw.js`. Tant qu'une image manque : le rond avec le visage, sans trou ni image cassée.
+- Où : à l'entrée d'un quartier (bulle en anglais avec la traduction, bouton « Entrer », une seule fois par quartier et par jour, un appui pour passer), au début et à la fin d'une mission. Jamais dans les exercices : là, le rond avec le visage.
+- La bulle ne touche jamais ses cheveux, ses pieds sont sur le sol, rien derrière ses jambes (`SOLS` dans `dessins.js` : objets sur les côtés seulement). Ombre douce, légère respiration, petit rebond à l'arrivée, rien de plus : pas de clignement sur ces images. Beau en 360 × 640 comme en 412 × 915.
+- Crédit : « images créées par IA, ne représentent personne ».
 
 ## La motivation
 - Mode flemme : 1 minute (4 cartes, ou 3 mots si le carnet est vide), et la journée compte.
@@ -85,7 +97,7 @@ Portraits illustrés animés (`PERSOS` dans `dessins.js`), pas de photo.
 - Tout reste dans le téléphone (localStorage, clé `anglais`). Changement d'appareil : Réglages › Sauvegarde (fichier JSON).
 - Rappel du soir (20 h à 22 h, seulement si rien n'a été fait) : Réglages › Rappel du soir donne un code à mettre dans le secret GitHub `RAPPEL` ; `.github/workflows/rappel.yml` réveille le téléphone, `sw.js` décide d'afficher ou non.
 - Hébergé sur GitHub Pages (`.nojekyll` à la racine).
-- Ajouter un quartier : une entrée dans `window.QUARTIERS_A1` (ou le fichier de sa ville), son id dans `quartiers` de la ville (`contenu/villes.js`) et le retirer de `prevus`, un bâtiment (`BATIMENTS`) et un décor (`DECORS`) dans `dessins.js`. Nouveau fichier de contenu : l'ajouter dans `index.html` ET dans `FICHIERS` de `sw.js`.
+- Ajouter un quartier : une entrée dans `window.QUARTIERS_A1` (ou le fichier de sa ville), son id dans `quartiers` de la ville (`contenu/villes.js`) et le retirer de `prevus`, un bâtiment (`BATIMENTS`), un décor (`DECORS`) et un sol dégagé (`SOLS`) dans `dessins.js`, sa ligne dans `contenu/entrees.js`. Nouveau fichier de contenu : l'ajouter dans `index.html` ET dans `FICHIERS` de `sw.js`.
 
 ## Façon de travailler
 - Réponses courtes et concrètes, en français.

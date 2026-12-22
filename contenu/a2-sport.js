@@ -1,9 +1,10 @@
-// Vague 3, Maplewood (A2), quartier 5 : la salle de sport de Jade. Format : voir a2-base.js.
+// Vague 3, Maplewood (A2), quartier 5 : la salle de sport de Kira. Format : voir a2-base.js.
 (function () {
   const { trou, qcm, ordre, ecrire, lignes, dit, choix, libre } = window.A2;
   window.QUARTIERS_A2.push({
     id: "sport", nom: "La Salle de sport", situation: "Le corps, les habitudes, les conseils", niveau: "A2",
-    guide: "jade", dessin: "sport", couleur: "#d8600f",
+    guide: "kira", dessin: "sport", couleur: "#d8600f",
+    bonjour: ["Ready to move?", "On a déjà marché dans toutes les rues de Rosebury, alors tu es échauffé ! Zéro pression : ici, même une minute, ça compte."],
     lecons: [
       {
         id: "sport-1", titre: "Quel sport pour toi ?", sousTitre: "I love swimming, I hate running",
@@ -41,8 +42,8 @@ changing room | vestiaire | The changing rooms are downstairs. | Les vestiaires 
 locker | casier | Put your bag in a locker. | Mets ton sac dans un casier.
 fun | amusant, amusement | This class is really fun! | Ce cours est vraiment amusant !`,
         dialogue: {
-          titre: "Le premier jour", allure: 1.14, voix: { A: "jade", B: "tom" },
-          lignes: lignes(`A | Hi! Are you here to join the gym? | Salut ! Tu viens t'inscrire à la salle ?
+          titre: "Le premier jour", allure: 1.14, voix: { A: "kira", B: "tom" },
+          lignes: lignes(`A | Hi Tom! Are you here to join the gym? | Salut Tom ! Tu viens t'inscrire à la salle ?
 B | Maybe. But I hate running, and I'm not very strong. | Peut-être. Mais je déteste courir, et je ne suis pas très fort.
 A | No problem! What do you like doing? | Pas de problème ! Qu'est-ce que tu aimes faire ?
 B | I like swimming, and I don't mind cycling. | J'aime nager, et le vélo, ça ne me dérange pas.
@@ -57,8 +58,8 @@ B | Free? OK, see you on Tuesday! | Gratuit ? D'accord, à mardi !`),
         },
         lecture: {
           titre: "Le tableau des cours",
-          en: "Welcome to Maplewood Gym! Monday at six: yoga, all levels. Tuesday at seven: cycling for beginners. Wednesday at six: basketball, bring your friends and make a team! Thursday is quiet: no classes, but the gym is open. Friday at five: dancing with Jade, the most popular class of the week. Members can join every class for free. The lockers cost one pound, but you get your coin back.",
-          fr: "Bienvenue à la salle de Maplewood ! Lundi à six heures : yoga, tous niveaux. Mardi à sept heures : vélo pour débutants. Mercredi à six heures : basket, viens avec tes amis et formez une équipe ! Le jeudi est calme : pas de cours, mais la salle est ouverte. Vendredi à cinq heures : danse avec Jade, le cours le plus apprécié de la semaine. Les membres peuvent suivre tous les cours gratuitement. Les casiers coûtent une livre, mais tu récupères ta pièce.",
+          en: "Welcome to Maplewood Gym! Monday at six: yoga, all levels. Tuesday at seven: cycling for beginners. Wednesday at six: basketball, bring your friends and make a team! Thursday is quiet: no classes, but the gym is open. Friday at five: dancing with Kira, the most popular class of the week. Members can join every class for free. The lockers cost one pound, but you get your coin back.",
+          fr: "Bienvenue à la salle de Maplewood ! Lundi à six heures : yoga, tous niveaux. Mardi à sept heures : vélo pour débutants. Mercredi à six heures : basket, viens avec tes amis et formez une équipe ! Le jeudi est calme : pas de cours, mais la salle est ouverte. Vendredi à cinq heures : danse avec Kira, le cours le plus apprécié de la semaine. Les membres peuvent suivre tous les cours gratuitement. Les casiers coûtent une livre, mais tu récupères ta pièce.",
           questions: [
             ["Quel est le cours le plus apprécié ?", ["La danse", "Le yoga", "Le basket"]],
             ["Que se passe-t-il le jeudi ?", ["Il n'y a pas de cours", "La salle est fermée", "C'est gratuit pour tous"]],
@@ -100,17 +101,17 @@ easily | facilement | You can do it easily. | Tu peux le faire facilement.
 show | montrer | Show me your exercise. | Montre-moi ton exercice.
 follow | suivre | Follow me, please. | Suivez-moi, s'il vous plaît.`,
         dialogue: {
-          titre: "Dix de plus !", allure: 1.14, voix: { A: "jade", B: "ben" },
+          titre: "Dix de plus !", allure: 1.14, voix: { A: "kira", B: "ben" },
           lignes: lignes(`A | OK Ben, first we warm up. Jump slowly. Good! | OK Ben, d'abord on s'échauffe. Saute doucement. Bien !
 B | I'm tired already. | Je suis déjà fatigué.
-A | We started one minute ago! Now, take these weights and follow me. | On a commencé il y a une minute ! Maintenant, prends ces haltères et suis-moi.
+A | We started one minute ago! OK, one minute already counts. Now, take these weights and follow me. | On a commencé il y a une minute ! Bon, une minute, ça compte déjà. Maintenant, prends ces haltères et suis-moi.
 B | Like this? | Comme ça ?
 A | No, be careful with your back. Bend your knees, then lift slowly. | Non, fais attention à ton dos. Plie les genoux, puis soulève lentement.
 B | OK… One… two… | OK… Un… deux…
 A | You're doing really well! Now repeat ten times. | Tu te débrouilles super bien ! Maintenant, répète dix fois.
 B | Ten? Can you show me again? Very, very slowly? | Dix ? Tu peux me remontrer ? Très, très lentement ?`),
           questions: [
-            ["Quel conseil Jade donne-t-elle pour le dos ?", ["Plier les genoux", "Lever les bras", "Sauter"]],
+            ["Quel conseil Kira donne-t-elle pour le dos ?", ["Plier les genoux", "Lever les bras", "Sauter"]],
             ["Combien de fois Ben doit-il répéter ?", ["Dix fois", "Deux fois", "Cent fois"]],
           ],
         },
@@ -163,18 +164,18 @@ challenge | défi | It's a big challenge for me. | C'est un grand défi pour moi
 skateboard | skateboard | My son got a skateboard. | Mon fils a eu un skateboard.
 hike | randonnée, faire une randonnée | We hiked for five hours. | On a fait cinq heures de randonnée.`,
         dialogue: {
-          titre: "La peur du vide", allure: 1.14, voix: { A: "jade", B: "zoe" },
+          titre: "La peur du vide", allure: 1.14, voix: { A: "kira", B: "zoe" },
           lignes: lignes(`A | Zoe, have you ever been climbing? | Zoe, tu as déjà fait de l'escalade ?
 B | No, never. I've done yoga and I've tried surfing, but never climbing. | Non, jamais. J'ai fait du yoga et j'ai essayé le surf, mais jamais l'escalade.
 A | We're going on Saturday. Come with us! | On y va samedi. Viens avec nous !
 B | Is it dangerous? | C'est dangereux ?
 A | No, it's very safe. I've climbed in ten countries, and I've never had an accident. | Non, c'est très sûr. J'ai grimpé dans dix pays, et je n'ai jamais eu d'accident.
-B | But I'm scared on a chair, Jade! | Mais j'ai peur sur une chaise, Jade !
+B | But I'm scared on a chair, Kira! | Mais j'ai peur sur une chaise, Kira !
 A | Then it's a good challenge! | Alors c'est un bon défi !
 B | OK. But I'll stay near the ground. | D'accord. Mais je resterai près du sol.`),
           questions: [
             ["Quel sport Zoe n'a-t-elle jamais essayé ?", ["L'escalade", "Le surf", "Le yoga"]],
-            ["Combien d'accidents Jade a-t-elle eus ?", ["Aucun", "Un", "Dix"]],
+            ["Combien d'accidents Kira a-t-elle eus ?", ["Aucun", "Un", "Dix"]],
           ],
         },
         lecture: {
@@ -222,7 +223,7 @@ final | finale | We're in the final! | On est en finale !
 cheer | encourager, acclamer | We cheered for our team. | On a encouragé notre équipe.
 proud | fier | I'm so proud of you! | Je suis si fier de toi !`,
         dialogue: {
-          titre: "La finale des moins de dix ans", allure: 1.16, voix: { A: "jade", B: "sam" },
+          titre: "La finale des moins de dix ans", allure: 1.16, voix: { A: "kira", B: "sam" },
           lignes: lignes(`A | How was your son's match? | Comment s'est passé le match de ton fils ?
 B | Incredible! They were in the final, against Harbourton. | Incroyable ! Ils étaient en finale, contre Harbourton.
 A | And? Did they win? | Et alors ? Ils ont gagné ?
@@ -284,8 +285,8 @@ natural | naturel | This juice is natural. | Ce jus est naturel.
 regularly | régulièrement | Drink water regularly. | Bois de l'eau régulièrement.
 lentils | lentilles | Lentils are cheap and healthy. | Les lentilles sont bon marché et saines.`,
         dialogue: {
-          titre: "Le smoothie vert", allure: 1.16, voix: { A: "jade", B: "liam" },
-          lignes: lignes(`B | Jade, I've got no energy. Look at me! | Jade, je n'ai aucune énergie. Regarde-moi !
+          titre: "Le smoothie vert", allure: 1.16, voix: { A: "kira", B: "liam" },
+          lignes: lignes(`B | Kira, I've got no energy. Look at me! | Kira, je n'ai aucune énergie. Regarde-moi !
 A | What did you have for breakfast? | Tu as pris quoi au petit-déjeuner ?
 B | Nothing. I always skip breakfast. | Rien. Je saute toujours le petit-déjeuner.
 A | If you skip breakfast, you'll be tired all morning. Here, try this smoothie. | Si tu sautes le petit-déjeuner, tu seras fatigué toute la matinée. Tiens, goûte ce smoothie.
@@ -300,7 +301,7 @@ B | …Actually, it's not bad! | …En fait, c'est pas mauvais !`),
           ],
         },
         lecture: {
-          titre: "La recette de Jade",
+          titre: "La recette de Kira",
           en: "Lentil soup for four people. You need two onions, three carrots, a tin of tomatoes and a cup of lentils. Cut the vegetables. Cook the onions slowly in a little oil. Add everything and a litre of water. Wait thirty minutes. If you like spicy food, add some pepper. If the soup is too thick, add water. It's cheap, it's full of protein, and if you make a lot, you'll have lunch for tomorrow!",
           fr: "Soupe de lentilles pour quatre personnes. Il te faut deux oignons, trois carottes, une boîte de tomates et une tasse de lentilles. Coupe les légumes. Fais cuire les oignons doucement dans un peu d'huile. Ajoute tout le reste et un litre d'eau. Attends trente minutes. Si tu aimes les plats épicés, ajoute du poivre. Si la soupe est trop épaisse, ajoute de l'eau. C'est pas cher, c'est plein de protéines, et si tu en fais beaucoup, tu auras ton déjeuner pour demain !",
           questions: [
@@ -345,7 +346,7 @@ measure | mesurer | Measure your progress every week. | Mesure tes progrès chaq
 future | avenir | What are your plans for the future? | Quels sont tes projets pour l'avenir ?
 personal | personnel | It's my personal record. | C'est mon record personnel.`,
         dialogue: {
-          titre: "Un petit pas après l'autre", allure: 1.16, voix: { A: "jade", B: "priya" },
+          titre: "Un petit pas après l'autre", allure: 1.16, voix: { A: "kira", B: "priya" },
           lignes: lignes(`A | So, Priya, what's your aim this year? | Alors, Priya, quel est ton objectif cette année ?
 B | I'm going to run a marathon! | Je vais courir un marathon !
 A | Wow! How far can you run now? | Waouh ! Tu peux courir quelle distance, là ?
@@ -354,7 +355,7 @@ A | OK… Let's start with small steps. Run for five minutes, three times a week
 B | Only five minutes? | Seulement cinq minutes ?
 A | Yes. Next week, six. If you're patient, you'll succeed. | Oui. La semaine prochaine, six. Si tu es patiente, tu réussiras.
 B | And when I'm lazy? | Et quand j'ai la flemme ?
-A | Then put your shoes on and walk to the door. That's already a good result! | Alors mets tes baskets et marche jusqu'à la porte. C'est déjà un bon résultat !`),
+A | Then do just one minute! Put your shoes on and walk to the door. That's already a good result! | Alors fais juste une minute ! Mets tes baskets et marche jusqu'à la porte. C'est déjà un bon résultat !`),
           questions: [
             ["Par quoi Priya doit-elle commencer ?", ["Courir cinq minutes", "Un marathon", "Courir tous les jours"]],
             ["Que faire les jours de flemme ?", ["Mettre ses baskets et aller à la porte", "Rester au lit", "Courir deux fois plus"]],
@@ -375,26 +376,26 @@ A | Then put your shoes on and walk to the door. That's already a good result! |
       },
     ],
     mission: {
-      titre: "Mission : ta première séance", lieu: "Maplewood Gym",
+      titre: "Mission : ta première séance", lieu: "Maplewood Gym", role: "ta coach, en baskets",
       lignes: [
-        dit("Hey, welcome! I'm Jade. Is this your first time here?", "Salut, bienvenue ! Moi, c'est Jade. C'est ta première fois ici ?"),
-        choix(["Yes, it is. I'd like to join the gym.", "Awesome! Have you ever done any sport?", "Génial ! Tu as déjà fait du sport ?"],
+        dit("Hey, it's me! In Rosebury, I was your English coach. Here, I'm your sports coach too! Is this your first time at the gym?", "Salut, c'est moi ! À Rosebury, j'étais ta coach d'anglais. Ici, je suis aussi ta coach de sport ! C'est ta première fois à la salle ?"),
+        choix(["Yes, it is. I'd like to join the gym.", "Great! We walked a lot on Market Street. Have you ever done any other sport?", "Super ! On a beaucoup marché dans Market Street. Tu as déjà fait un autre sport ?"],
           ["!Yes, I am. I like join.", "Almost!", "Is this…? → Yes, it is. Et : I'd like to join the gym."]),
         choix(["Yes, I played football when I was a child.", "Great! And what do you like doing now?", "Super ! Et qu'est-ce que tu aimes faire maintenant ?"],
-          ["No, never. I'm a complete beginner!", "Perfect, everyone starts there! What do you like doing?", "Parfait, tout le monde commence par là ! Qu'est-ce que tu aimes faire ?"],
+          ["No, never. I'm a complete beginner!", "Perfect! You were a beginner in English too, and look at you now! What do you like doing?", "Parfait ! En anglais aussi, tu étais débutant, et regarde-toi maintenant ! Qu'est-ce que tu aimes faire ?"],
           ["!Yes, I have played football yesterday when I am child.", "Yesterday… or as a child?", "Un moment précis du passé : I played football when I was a child."]),
         libre("Dis ce que tu aimes faire (I like / I love + -ing)", "\\b(like|love|enjoy|do not mind|prefer)\\b.*(ing\\b|yoga|football|tennis|basketball|sport|music|nothing)", "I love swimming.", "Nice! And why do you want to come to the gym?", "Sympa ! Et pourquoi tu veux venir à la salle ?"),
         libre("Dis dans quel but (to… ou because…)", "\\b(to \\w+|because|for)\\b", "To feel better and to have more energy.", "Good aim! OK, let's warm up. Raise your arms… slowly! Are you OK?", "Bon objectif ! Allez, on s'échauffe. Lève les bras… lentement ! Ça va ?"),
         choix(["Yes, but can you show me again, please?", "Of course! Like this. You're doing really well!", "Bien sûr ! Comme ça. Tu te débrouilles super bien !"],
           ["Yes! Is this correct?", "Perfect! Bend your knees a little… you're doing really well!", "Parfait ! Plie un peu les genoux… tu te débrouilles super bien !"],
           ["!Yes, I do it very good!", "You do it very WELL!", "Good devient well quand on parle de la façon de faire : I do it very well."]),
-        dit("Now ten push-ups. If you finish, I'll give you a free smoothie!", "Maintenant, dix pompes. Si tu finis, je t'offre un smoothie !"),
+        dit("You learned six hundred words in Rosebury, so ten push-ups are easy! If you finish, I'll give you a free smoothie!", "Tu as appris six cents mots à Rosebury, alors dix pompes, c'est facile ! Si tu finis, je t'offre un smoothie !"),
         choix(["Ten? OK, I'll try!", "Seven… eight… nine… TEN! High five!", "Sept… huit… neuf… DIX ! Tape là !"],
           ["Is the smoothie green?", "Ha! Yes, with beans. Eight… nine… TEN! High five!", "Ha ! Oui, avec des haricots. Huit… neuf… DIX ! Tape là !"],
           ["!I couldn't to do ten!", "Yes, you can!", "Couldn't = passé, et jamais de to derrière. Maintenant : I can't do ten!"]),
         libre("Dis ce que tu vas faire la prochaine fois (going to / will)", "\\b(going to|will|see you|next)\\b", "I'm going to come twice a week.", "That's the spirit! Small steps, big results.", "Voilà le bon état d'esprit ! Petits pas, grands résultats."),
-        choix(["Thanks, Jade! See you on Tuesday!", "See you! And don't skip breakfast!", "À mardi ! Et ne saute pas le petit-déjeuner !"],
-          ["!Thanks, Jade! See you Tuesday last!", "Last Tuesday? You have a time machine?", "Last = dernier (passé). Pour mardi qui vient : See you on Tuesday."]),
+        choix(["Thanks, Kira! See you on Tuesday!", "See you! And if you're tired, just come for one minute!", "À mardi ! Et si tu es fatigué, viens juste une minute !"],
+          ["!Thanks, Kira! See you Tuesday last!", "Last Tuesday? You have a time machine?", "Last = dernier (passé). Pour mardi qui vient : See you on Tuesday."]),
       ],
     },
   });

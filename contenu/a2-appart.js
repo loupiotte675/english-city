@@ -1,19 +1,20 @@
-// Vague 3, Maplewood (A2), quartier 1 : l'appartement de Nora. Format : voir a2-base.js.
+// Vague 3, Maplewood (A2), quartier 1 : l'appartement de Manon. Format : voir a2-base.js.
 (function () {
   const { trou, qcm, ordre, ecrire, lignes, dit, choix, libre } = window.A2;
   window.QUARTIERS_A2.push({
-    id: "appart", nom: "L'Appartement de Nora", situation: "La maison, la famille, le quotidien", niveau: "A2",
-    guide: "nora", dessin: "appart", couleur: "#d9861a",
+    id: "appart", nom: "L'Appartement de Manon", situation: "La maison, la famille, le quotidien", niveau: "A2",
+    guide: "manon", dessin: "appart", couleur: "#d9861a",
+    bonjour: ["Come in, neighbour!", "On a pris le train ensemble, et nous voilà voisins ! Ici, on parle de la famille, de la maison et de tous les petits gestes du quotidien."],
     lecons: [
       {
-        id: "appart-1", titre: "La famille", sousTitre: "have got, Nora's brother",
+        id: "appart-1", titre: "La famille", sousTitre: "have got, Tom's brother",
         notions: [
           { texte: "Pour dire « j'ai », les Anglais disent souvent <b>I have got</b>, raccourci en <b>I've got</b>. Avec he, she et it, ça devient <b>has got</b> : <b>she's got</b>. C'est exactement le même sens que <b>I have</b>, juste plus parlé.", exemple: { en: "I've got two brothers. She's got a son.", fr: "J'ai deux frères. Elle a un fils." },
             exos: [
               trou("He ___ got a sister.", "Il a une sœur.", "has", "'s"),
               qcm("Comment dit-on « Je n'ai pas d'enfants » ?", ["I haven't got any children.", "I don't have got children.", "I not have got children."], "Au négatif : haven't got, ou hasn't got avec he et she."),
             ] },
-          { texte: "En français, on dit « le frère <b>de</b> Nora ». En anglais, on retourne la phrase : d'abord le propriétaire, puis <b>'s</b>, puis la chose : <b>Nora's brother</b>. Imagine une étiquette collée sur un cahier : le nom du propriétaire vient toujours en premier.", exemple: { en: "This is my sister's room.", fr: "C'est la chambre de ma sœur." },
+          { texte: "En français, on dit « le frère <b>de</b> Tom ». En anglais, on retourne la phrase : d'abord le propriétaire, puis <b>'s</b>, puis la chose : <b>Tom's brother</b>. Imagine une étiquette collée sur un cahier : le nom du propriétaire vient toujours en premier.", exemple: { en: "This is my sister's room.", fr: "C'est la chambre de ma sœur." },
             exos: [
               ordre("Le mari de Lucy est médecin.", "Lucy's husband is a doctor.", "of"),
               ecrire("la mère de Tom", ["Tom's mother", "Tom's mum"], "D'abord Tom, puis 's…"),
@@ -40,13 +41,13 @@ married | marié | Are you married? | Tu es marié ?
 have got | avoir (à l'oral) | I have got a big family. | J'ai une grande famille.
 twins | jumeaux, jumelles | The twins are ten today. | Les jumeaux ont dix ans aujourd'hui.`,
         dialogue: {
-          titre: "La photo sur le mur", allure: 1.1, voix: { A: "nora", B: "tom" },
+          titre: "La photo sur le mur", allure: 1.1, voix: { A: "manon", B: "tom" },
           lignes: lignes(`B | Who are all these people? | C'est qui, tous ces gens ?
-A | That's my family. The tall woman is my mother. | C'est ma famille. La grande femme, c'est ma mère.
+A | That's my family, at my old station. The tall woman is my mother. | C'est ma famille, dans mon ancienne gare. La grande femme, c'est ma mère.
 B | And the man with the hat? | Et l'homme au chapeau ?
-A | He's my uncle Jim. He's got six children! | C'est mon oncle Jim. Il a six enfants !
+A | He's my uncle Jim. He's got six children. That's a full train! | C'est mon oncle Jim. Il a six enfants. Ça fait un train complet !
 B | Six? Wow. Have you got any brothers or sisters? | Six ? Waouh. Tu as des frères et sœurs ?
-A | I've got one sister, Ruby. Those two girls are Ruby's twins. | J'ai une sœur, Ruby. Ces deux filles, ce sont les jumelles de Ruby.
+A | I've got one sister, Ruby. Those two girls are Ruby's twins. They love trains! | J'ai une sœur, Ruby. Ces deux filles, ce sont les jumelles de Ruby. Elles adorent les trains !
 B | They're lovely! I haven't got any children, but I've got a very funny dog. | Elles sont adorables ! Moi, je n'ai pas d'enfants, mais j'ai un chien très drôle.`),
           questions: [
             ["Combien d'enfants a l'oncle Jim ?", ["Six", "Deux", "Un"]],
@@ -54,11 +55,11 @@ B | They're lovely! I haven't got any children, but I've got a very funny dog. |
           ],
         },
         lecture: {
-          titre: "La famille de Nora",
-          en: "Hi, I'm Nora. I live in Maplewood with my cat. My parents live in Leeds. My father is a bus driver and my mother works in a school. I've got one sister, Ruby. She is married and she's got twins. My grandfather is ninety, and he walks two miles every day!",
-          fr: "Salut, je suis Nora. J'habite à Maplewood avec mon chat. Mes parents habitent à Leeds. Mon père est chauffeur de bus et ma mère travaille dans une école. J'ai une sœur, Ruby. Elle est mariée et elle a des jumelles. Mon grand-père a quatre-vingt-dix ans, et il marche trois kilomètres tous les jours !",
+          titre: "La famille de Manon",
+          en: "Hi, it's Manon, from the station! Now I live in Maplewood with my cat. My parents live in Leeds. My father is a bus driver and my mother works in a school. I've got one sister, Ruby. She is married and she's got twins. My grandfather is ninety, and he walks two miles every day!",
+          fr: "Salut, c'est Manon, de la gare ! Maintenant, j'habite à Maplewood avec mon chat. Mes parents habitent à Leeds. Mon père est chauffeur de bus et ma mère travaille dans une école. J'ai une sœur, Ruby. Elle est mariée et elle a des jumelles. Mon grand-père a quatre-vingt-dix ans, et il marche trois kilomètres tous les jours !",
           questions: [
-            ["Où travaille la mère de Nora ?", ["Dans une école", "Dans un bus", "Dans une banque"]],
+            ["Où travaille la mère de Manon ?", ["Dans une école", "Dans un bus", "Dans une banque"]],
             ["Qui marche tous les jours ?", ["Son grand-père", "Son père", "Sa sœur"]],
           ],
         },
@@ -98,10 +99,10 @@ under | sous | The bag is under the table. | Le sac est sous la table.
 above | au-dessus de | The clock is above the door. | L'horloge est au-dessus de la porte.
 everywhere | partout | There are books everywhere! | Il y a des livres partout !`,
         dialogue: {
-          titre: "Où sont mes clés ?", allure: 1.1, voix: { A: "nora", B: "ruby" },
-          lignes: lignes(`A | I'm late, and I can't find my keys! | Je suis en retard, et je ne trouve pas mes clés !
+          titre: "Où sont mes clés ?", allure: 1.1, voix: { A: "manon", B: "ruby" },
+          lignes: lignes(`A | I'm late, and I can't find my keys! Me, late! | Je suis en retard, et je ne trouve pas mes clés ! Moi, en retard !
 B | Are they in the kitchen, above the fridge? | Elles sont dans la cuisine, au-dessus du frigo ?
-A | No, they aren't there. | Non, elles n'y sont pas.
+A | No, they aren't there. And my train is in ten minutes! | Non, elles n'y sont pas. Et mon train est dans dix minutes !
 B | Look in the drawer of your desk. | Regarde dans le tiroir de ton bureau.
 A | There's only an old phone in the drawer. | Il y a juste un vieux téléphone dans le tiroir.
 B | Wait. What's that under the sofa, next to the cat? | Attends. C'est quoi, ça, sous le canapé, à côté du chat ?
@@ -113,7 +114,7 @@ A | My keys! Thank you, Ruby. Bad cat! | Mes clés ! Merci, Ruby. Vilain chat !`
         },
         redaction: {
           titre: "Décris ta chambre", mots: 15,
-          consigne: "Nora ne connaît pas ta chambre. Décris-la en 3 phrases : comment elle est, ce qu'il y a dedans, et où est un objet.",
+          consigne: "Manon ne connaît pas ta chambre. Décris-la en 3 phrases : comment elle est, ce qu'il y a dedans, et où est un objet.",
           points: [
             ["Dis comment est ta chambre (petite, grande, jolie…)", "\\b(my |the )?(bed)?room is\\b|\\bit is\\b", "My bedroom is small but nice."],
             ["Dis ce qu'il y a, avec there is ou there are", "\\bthere (is|are)\\b|\\bi have\\b", "There is a bed and a desk."],
@@ -158,14 +159,14 @@ routine | routine, habitudes | I like my morning routine. | J'aime ma routine du
 relax | se détendre | I relax on the sofa. | Je me détends sur le canapé.
 alone | seul | She lives alone. | Elle vit seule.`,
         dialogue: {
-          titre: "Le matin de Liam", allure: 1.1, voix: { A: "nora", B: "liam" },
+          titre: "Le matin de Liam", allure: 1.1, voix: { A: "manon", B: "liam" },
           lignes: lignes(`A | You look tired, Liam. What time do you get up? | Tu as l'air fatigué, Liam. Tu te lèves à quelle heure ?
 B | I usually wake up at five. I start work at six. | D'habitude, je me réveille à cinq heures. Je commence le travail à six heures.
-A | Five? I never get up before seven! | Cinq heures ? Moi, je ne me lève jamais avant sept heures !
+A | Five? That's before the first train! I never get up before seven. | Cinq heures ? C'est avant le premier train ! Moi, je ne me lève jamais avant sept heures.
 B | It's not so bad. I finish at two, and I'm always home for lunch. | C'est pas si mal. Je finis à deux heures, et je suis toujours à la maison pour déjeuner.
 A | And what do you do after lunch? | Et tu fais quoi après le déjeuner ?
 B | I sometimes go for a walk, but I often sleep on the sofa. | Parfois je vais me promener, mais souvent je dors sur le canapé.
-A | That's my favourite routine! | C'est ma routine préférée !`),
+A | That's my favourite routine! My cat has got the same. | C'est ma routine préférée ! Mon chat a la même.`),
           questions: [
             ["À quelle heure Liam commence-t-il le travail ?", ["À six heures", "À cinq heures", "À sept heures"]],
             ["Que fait-il souvent après le déjeuner ?", ["Il dort sur le canapé", "Il va courir", "Il retourne au travail"]],
@@ -216,12 +217,12 @@ him | le, lui (un homme) | I know him very well. | Je le connais très bien.
 them | les, eux, elles | I see them every day. | Je les vois tous les jours.
 messy | en désordre | My brother's room is messy. | La chambre de mon frère est en désordre.`,
         dialogue: {
-          titre: "Les parents arrivent !", allure: 1.1, voix: { A: "nora", B: "ruby" },
-          lignes: lignes(`A | Mum and Dad are coming at six, and the flat is so messy! | Papa et maman arrivent à six heures, et l'appartement est dans un tel désordre !
+          titre: "Les parents arrivent !", allure: 1.1, voix: { A: "manon", B: "ruby" },
+          lignes: lignes(`A | Mum and Dad's train arrives at six, and the flat is so messy! | Le train de papa et maman arrive à six heures, et l'appartement est dans un tel désordre !
 B | Don't worry, I can help you. What do we have to do? | T'inquiète pas, je peux t'aider. Qu'est-ce qu'on doit faire ?
 A | I have to vacuum the living room. Can you do the washing-up? | Je dois passer l'aspirateur dans le salon. Tu peux faire la vaisselle ?
 B | OK. And these clothes? Do I put them in the washing machine? | D'accord. Et ces vêtements ? Je les mets dans le lave-linge ?
-A | No, they're clean. Put them in my bedroom, please. | Non, ils sont propres. Mets-les dans ma chambre, s'il te plaît.
+A | No, they're clean. Put them in my bedroom, please. Second door on the left. | Non, ils sont propres. Mets-les dans ma chambre, s'il te plaît. Deuxième porte à gauche.
 B | And do we have to cook? | Et on doit cuisiner ?
 A | No, we don't have to. Dad has got a big pizza for us! | Non, pas besoin. Papa a une grande pizza pour nous !`),
           questions: [
@@ -246,7 +247,7 @@ A | No, we don't have to. Dad has got a big pizza for us! | Non, pas besoin. Pap
         notions: [
           { texte: "En anglais, il y a deux présents. Pour une habitude : <b>I cook every day</b>. Pour ce qui se passe <b>maintenant, sous tes yeux</b> : <b>be + verbe + -ing</b> : <b>I'm cooking</b> (je suis en train de cuisiner). C'est la différence entre un album photo (l'habitude) et une vidéo en direct (maintenant).", exemple: { en: "Listen! The baby is crying.", fr: "Écoute ! Le bébé pleure." },
             exos: [
-              qcm("Nora est au téléphone, là, tout de suite. On dit :", ["Nora is talking on the phone.", "Nora talks on the phone.", "Nora talking on the phone."], "Maintenant : is + talking."),
+              qcm("Manon est au téléphone, là, tout de suite. On dit :", ["Manon is talking on the phone.", "Manon talks on the phone.", "Manon talking on the phone."], "Maintenant : is + talking."),
               trou("Shh! The children are ___.", "Chut ! Les enfants dorment.", "sleeping"),
               qcm("« Je bois du thé tous les matins » :", ["I drink tea every morning.", "I'm drinking tea every morning.", "I drinking tea every morning."], "Tous les matins : une habitude, donc le présent simple."),
             ] },
@@ -277,24 +278,24 @@ pet | animal de compagnie | Have you got a pet? | Tu as un animal ?
 cat | chat | My cat sleeps all day. | Mon chat dort toute la journée.
 dog | chien | I walk the dog every evening. | Je promène le chien tous les soirs.`,
         dialogue: {
-          titre: "Du bruit à l'étage", allure: 1.1, voix: { A: "nora", B: "mark" },
-          lignes: lignes(`B | Hello, Nora? It's Mark, from downstairs. | Allô, Nora ? C'est Mark, du dessous.
+          titre: "Du bruit à l'étage", allure: 1.1, voix: { A: "manon", B: "mark" },
+          lignes: lignes(`B | Hello, Manon? It's Mark, from downstairs. | Allô, Manon ? C'est Mark, du dessous.
 A | Hi Mark! What are you doing up so late? | Salut Mark ! Qu'est-ce que tu fais debout si tard ?
 B | I'm trying to sleep! What's that noise? | J'essaie de dormir ! C'est quoi, ce bruit ?
-A | Oh, sorry! My nieces are here. They're singing and dancing. | Oh, pardon ! Mes nièces sont là. Elles chantent et elles dansent.
+A | Oh, sorry! My nieces are here for the weekend. They're singing and dancing. | Oh, pardon ! Mes nièces sont là pour le week-end. Elles chantent et elles dansent.
 B | At eleven o'clock? And is somebody crying? | À onze heures ? Et il y a quelqu'un qui pleure ?
 A | No, that's the cat. He doesn't like their songs. | Non, ça, c'est le chat. Il n'aime pas leurs chansons.
 B | I'm with the cat! | Je suis d'accord avec le chat !
-A | OK, OK, I'm turning the music off. Good night, Mark! | D'accord, d'accord, j'éteins la musique. Bonne nuit, Mark !`),
+A | OK, OK, I'm turning the music off. Last stop! Good night, Mark! | D'accord, d'accord, j'éteins la musique. Terminus ! Bonne nuit, Mark !`),
           questions: [
-            ["Que font les nièces de Nora ?", ["Elles chantent et dansent", "Elles dorment", "Elles pleurent"]],
+            ["Que font les nièces de Manon ?", ["Elles chantent et dansent", "Elles dorment", "Elles pleurent"]],
             ["Pourquoi Mark appelle-t-il ?", ["Il n'arrive pas à dormir", "Il cherche son chat", "Il veut danser"]],
           ],
         },
         lecture: {
           titre: "Dans l'immeuble, à 19 heures",
-          en: "It is seven o'clock in the evening. On the ground floor, Mr Hill is cooking fish. He cooks fish every Friday. On the first floor, Priya is talking to her mother on the phone. She is laughing a lot. On the second floor, Nora is drawing at her desk. Her cat is sitting on her drawing. And upstairs? Nobody is home. It is very quiet!",
-          fr: "Il est sept heures du soir. Au rez-de-chaussée, M. Hill cuisine du poisson. Il cuisine du poisson tous les vendredis. Au premier étage, Priya parle à sa mère au téléphone. Elle rit beaucoup. Au deuxième étage, Nora dessine à son bureau. Son chat est assis sur son dessin. Et en haut ? Il n'y a personne. C'est très calme !",
+          en: "It is seven o'clock in the evening. On the ground floor, Mr Hill is cooking fish. He cooks fish every Friday. On the first floor, Priya is talking to her mother on the phone. She is laughing a lot. On the second floor, Manon is drawing at her desk. Her cat is sitting on her drawing. And upstairs? Nobody is home. It is very quiet!",
+          fr: "Il est sept heures du soir. Au rez-de-chaussée, M. Hill cuisine du poisson. Il cuisine du poisson tous les vendredis. Au premier étage, Priya parle à sa mère au téléphone. Elle rit beaucoup. Au deuxième étage, Manon dessine à son bureau. Son chat est assis sur son dessin. Et en haut ? Il n'y a personne. C'est très calme !",
           questions: [
             ["Que fait Priya ?", ["Elle téléphone à sa mère", "Elle cuisine", "Elle dessine"]],
             ["Quel jour sommes-nous sûrement ?", ["Vendredi", "Lundi", "Dimanche"]],
@@ -367,23 +368,23 @@ B | That's better! When can I move in? | Voilà qui est mieux ! Quand est-ce que
       },
     ],
     mission: {
-      titre: "Mission : devenir le voisin de Nora", lieu: "L'appartement du deuxième étage", role: "elle te fait visiter l'immeuble",
+      titre: "Mission : devenir le voisin de Manon", lieu: "L'appartement du deuxième étage", role: "ta voisine de palier",
       lignes: [
-        dit("Hi! You're here for the flat, right? The landlord is late, so I can show you.", "Salut ! Tu viens pour l'appartement, c'est ça ? Le propriétaire est en retard, alors je peux te le montrer."),
-        choix(["Yes, I am. Thank you, that's very nice.", "No problem! Come in. This is the living room.", "Pas de problème ! Entre. Voici le salon."],
+        dit("Hello again! No train tickets today: I live here! You're here for the flat, right? The landlord is late, so I can show you.", "Re-bonjour ! Pas de billets de train aujourd'hui : j'habite ici ! Tu viens pour l'appartement, c'est ça ? Le propriétaire est en retard, alors je peux te le montrer."),
+        choix(["Yes, I am. Thank you, that's very nice.", "No problem! We took the train together, so we're friends. This is the living room.", "Pas de problème ! On a pris le train ensemble, alors on est amis. Voici le salon."],
           ["!Yes, I have. I'm the flat.", "You're the flat? Nice to meet you, flat!", "I'm the flat = je suis l'appartement. Réponds simplement : Yes, I am."]),
-        choix(["It's really bright! Is it furnished?", "Yes, the sofa and the beds stay here. The kitchen is upstairs.", "Oui, le canapé et les lits restent ici. La cuisine est en haut."],
+        choix(["It's really bright! Is it furnished?", "Yes, the sofa and the beds stay here. It's smaller than Hotel Bellevue, but it's cosy!", "Oui, le canapé et les lits restent ici. C'est plus petit que l'Hôtel Bellevue, mais on y est bien !"],
           ["It's bigger than my flat now!", "Lucky you! And the sofa stays here. The kitchen is upstairs.", "Quelle chance ! Et le canapé reste ici. La cuisine est en haut."],
           ["!It's more big than my flat!", "More… big?", "Big est un mot court : bigger than."]),
-        libre("Demande combien coûte le loyer", "how much|what is the rent|what is the price", "How much is the rent?", "It's six hundred pounds a month. Do you live alone?", "C'est six cents livres par mois. Tu vis seul ?"),
+        libre("Demande combien coûte le loyer", "how much|what is the rent|what is the price", "How much is the rent?", "It's six hundred pounds a month. That's cheaper than the hotel! Do you live alone?", "C'est six cents livres par mois. C'est moins cher que l'hôtel ! Tu vis seul ?"),
         choix(["No, I've got a cat. Is that OK?", "Of course! I've got one too. He never sleeps at night…", "Bien sûr ! J'en ai un aussi. Il ne dort jamais la nuit…"],
           ["Yes, I live alone, and I'm very quiet.", "Perfect! The people downstairs are always tired.", "Parfait ! Les gens d'en bas sont toujours fatigués."],
           ["!No, I have 30 years.", "Thirty years… in a flat?", "Elle demande si tu vis seul. Et pour l'âge, on dit I'm thirty, pas I have."]),
-        dit("Listen… Can you hear that? Liam is singing in the shower. He sings every day!", "Écoute… Tu entends ? Liam chante sous la douche. Il chante tous les jours !"),
+        dit("Listen… Can you hear that? Liam is singing in the shower. He sings every day at seven. He's never late, like a good train!", "Écoute… Tu entends ? Liam chante sous la douche. Il chante tous les jours à sept heures. Jamais en retard, comme un bon train !"),
         choix(["Ha! Is he always so loud?", "Only in the morning. You don't have to listen!", "Seulement le matin. Tu n'es pas obligé d'écouter !"],
           ["!He sings now? He is singing every day?", "Hmm, you've got it the wrong way round!", "Maintenant : he is singing. Tous les jours : he sings."]),
-        libre("Dis quand tu veux emménager (un jour, un mois…)", "\\b(move in|on \\w+day|in \\w+|next (week|month|\\w+day)|tomorrow|today|now)\\b", "I'd like to move in next week.", "Great! The landlord is coming now. Welcome to Maplewood, neighbour!", "Super ! Le propriétaire arrive. Bienvenue à Maplewood, voisin !"),
-        choix(["Thank you for your help, Nora!", "Any time! Come and have a cup of tea.", "Quand tu veux ! Viens prendre une tasse de thé."],
+        libre("Dis quand tu veux emménager (un jour, un mois…)", "\\b(move in|on \\w+day|in \\w+|next (week|month|\\w+day)|tomorrow|today|now)\\b", "I'd like to move in next week.", "Great! The landlord is coming now. In Rosebury, you were a visitor. Here, you're at home. Welcome, neighbour!", "Super ! Le propriétaire arrive. À Rosebury, tu étais de passage. Ici, tu es chez toi. Bienvenue, voisin !"),
+        choix(["Thank you for your help, Manon!", "Any time! My door is opposite. Come and have a cup of tea.", "Quand tu veux ! Ma porte est en face. Viens prendre une tasse de thé."],
           ["!Thank you for help me!", "Almost! But I understand.", "On dit : thank you for your help, ou thank you for helping me."]),
       ],
     },

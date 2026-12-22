@@ -1,0 +1,30 @@
+// L'entrée des quartiers et des missions : la guide debout, en entier, avec sa phrase.
+//
+// Ajouter une image détourée (fond transparent, 1000 px de haut) :
+//   1. la mettre dans img/guides/entier/ ;
+//   2. ajouter son nom dans ENTIERS_PRETES ci-dessous, et le fichier dans FICHIERS de sw.js.
+// Les quartiers l'utilisent alors tout seuls. Tant qu'elle manque, c'est le rond avec le visage qui s'affiche.
+window.ENTIERS_PRETES = ["manon", "manon-medecin", "emilie-banque"];
+// Attendues : "emilie-cafe", "meghane", "kira", "kira-coach".
+
+// quartier → image, phrase d'entrée [anglais, français], phrase de début de mission [anglais, français].
+// Plusieurs guides (quartier.guides) : une image par guide, dans le même ordre. Il les faut toutes pour les montrer debout.
+window.ENTREES = {
+  // Rosebury (A1)
+  cafe: { image: "emilie-cafe", entree: ["Hi! Welcome to my café. Come in!", "Salut ! Bienvenue dans mon café. Entre !"], mission: ["Are you ready? Let's order a real coffee!", "Tu es prêt ? On commande un vrai café !"] },
+  gare: { image: "manon", entree: ["Good morning! The train is on time. You too!", "Bonjour ! Le train est à l'heure. Toi aussi !"], mission: ["A ticket to London? Let's go!", "Un billet pour Londres ? C'est parti !"] },
+  boutique: { image: "meghane", entree: ["Hey there! Come in, I love your style!", "Coucou ! Entre, j'adore ton style !"], mission: ["Let's find the perfect T-shirt!", "On va trouver le T-shirt parfait !"] },
+  supermarche: { image: "meghane", entree: ["Yes, I work here too! Are you hungry?", "Oui, je travaille ici aussi ! Tu as faim ?"], mission: ["Take a basket. Let's go shopping!", "Prends un panier. On fait les courses !"] },
+  rue: { image: "kira", entree: ["Let's go for a walk! I know every street.", "Allons nous promener ! Je connais toutes les rues."], mission: ["Are you lost? Don't worry, just ask!", "Tu es perdu ? Pas de panique, demande !"] },
+  hotel: { image: "manon", entree: ["It's me again! No trains here, only beds.", "C'est encore moi ! Ici, pas de trains, seulement des lits."], mission: ["Your room is ready. Are you?", "Ta chambre est prête. Et toi ?"] },
+  restaurant: { image: "emilie-cafe", entree: ["Me again! Coffee by day, dinner by night.", "Encore moi ! Café le jour, dîner le soir."], mission: ["Your table is ready. Are you hungry?", "Ta table est prête. Tu as faim ?"] },
+  meteo: { image: "kira", entree: ["Sun or rain? In England, take both!", "Soleil ou pluie ? En Angleterre, prévois les deux !"], mission: ["Let's talk about the weather. It's very English!", "Parlons de la météo. C'est très anglais !"] },
+  // Maplewood (A2)
+  appart: { image: "manon", entree: ["Hi! I'm your neighbour. Come in!", "Salut ! Je suis ta voisine. Entre !"], mission: ["There's a free flat opposite mine. Come and see!", "Il y a un appartement libre en face du mien. Viens voir !"] },
+  medecin: { image: "manon-medecin", entree: ["Yes, it's me again! Today, I'm your doctor.", "Oui, c'est encore moi ! Aujourd'hui, je suis ta médecin."], mission: ["Next, please! Oh, it's you. What's wrong?", "Au suivant ! Oh, c'est toi. Qu'est-ce qui ne va pas ?"] },
+  banque: { image: "emilie-banque", entree: ["No coffee today. Let's open your account!", "Pas de café aujourd'hui. On ouvre ton compte !"], mission: ["Have you got your passport? Let's do this!", "Tu as ton passeport ? C'est parti !"] },
+  poste: { image: "emilie-banque", entree: ["Me again! I never stop, you know.", "Encore moi ! Je n'arrête jamais, tu sais."], mission: ["A parcel for your grandmother? I can help!", "Un colis pour ta grand-mère ? Je peux t'aider !"] },
+  sport: { image: "kira-coach", entree: ["New shoes, same coach! Are you ready?", "Nouvelles baskets, même coach ! Tu es prêt ?"], mission: ["It's your first session. Easy, I promise!", "C'est ta première séance. Facile, promis !"] },
+  aeroport: { image: "meghane", entree: ["It's me! Today, I'm your flight attendant.", "C'est moi ! Aujourd'hui, je suis ton hôtesse de l'air."], mission: ["Hurry up! We've got a plane to catch!", "Dépêche-toi ! On a un avion à prendre !"] },
+  fete: { image: ["manon", "emilie-cafe", "meghane", "kira"], entree: ["We're all here! Come in, it's party time!", "On est toutes là ! Entre, c'est la fête !"], mission: ["The party starts now. Come and meet everyone!", "La fête commence. Viens rencontrer tout le monde !"] },
+};

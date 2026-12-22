@@ -2,34 +2,9 @@
 //   redaction : un petit texte à écrire, corrigé avec des explications (voir ETAPES.redaction dans app.js et contenu/ecrit.js)
 //     { titre, consigne, mots: longueur minimale, points: [[ce qu'il faut dire, ce qu'on cherche (sur le texte normalisé), exemple]], modele, modeleFr }
 //   dialogue.allure : vitesse des voix par rapport au réglage (1.1 = un peu plus rapide qu'en A1)
-// Ce fichier : les guides de Maplewood, les nouvelles voix, et de petites fonctions pour écrire le contenu plus court.
-
-Object.assign(window.GUIDES, {
-  nora: {
-    nom: "Nora", role: "ta voisine à Maplewood", couleur: "#d9861a", voix: { lang: "en-GB", pitch: 1.1 },
-    bonjour: ["Hi, neighbour! I'm Nora.", "Bienvenue dans mon appartement ! Fais comme chez toi : ici, on parle de la famille, de la maison et de tous les petits gestes du quotidien."],
-    bravo: ["Brilliant!", "You're a star!", "Lovely work!", "That's it!"],
-    oups: ["So close!", "Not quite.", "Don't worry!"],
-  },
-  kim: {
-    nom: "Dr Kim", role: "médecin au cabinet de Maplewood", couleur: "#1c8f73", voix: { lang: "en-US", pitch: 1.0 },
-    bonjour: ["Hello, I'm Dr Kim. Come in!", "Ici, on apprend à dire où on a mal, à comprendre un conseil et à lire une ordonnance. Détends-toi, je ne pique pas."],
-    bravo: ["Excellent!", "Very good!", "You're in great shape!", "Perfect!"],
-    oups: ["Almost.", "Let's look at that again.", "It's nothing serious!"],
-  },
-  amara: {
-    nom: "Amara", role: "conseillère à la banque", couleur: "#3568cf", voix: { lang: "en-GB", pitch: 0.95 },
-    bonjour: ["Good morning! I'm Amara.", "Comptes, cartes, colis, formulaires : tout ce qui a l'air compliqué, on le fait ensemble, un mot après l'autre."],
-    bravo: ["Exactly!", "Well done!", "That's right!", "Very impressive!"],
-    oups: ["Not exactly.", "Let's check.", "Nearly!"],
-  },
-  jade: {
-    nom: "Jade", role: "coach à la salle de sport", couleur: "#d8600f", voix: { lang: "en-AU", pitch: 1.1 },
-    bonjour: ["Hey! I'm Jade. Ready?", "On échauffe les muscles et l'anglais en même temps. Zéro pression : ici, tout le monde a commencé débutant."],
-    bravo: ["Awesome!", "Yes! High five!", "You smashed it!", "Great effort!"],
-    oups: ["One more try!", "Nearly there!", "Shake it off!"],
-  },
-});
+//   quartier.bonjour : ce que dit la guide à la première visite ; quartier.guides : quand elles sont plusieurs (la fête)
+// Les guides sont les mêmes que dans les autres villes : Émilie, Manon, Méghane et Kira (quartiers.js).
+// Ce fichier : les nouvelles voix, et de petites fonctions pour écrire le contenu plus court.
 
 // Nouveaux figurants des dialogues (accents variés).
 Object.assign(window.VOIX, {
@@ -58,5 +33,6 @@ window.A2 = {
   dit: (en, fr) => ({ qui: "guide", en, fr }),
   choix: (...c) => ({ qui: "moi", choix: c.map(([en, reaction, x]) => (en[0] === "!" ? { en: en.slice(1), ok: false, reaction, explication: x } : { en, ok: true, reaction, fr: x })) }),
   libre: (consigne, modele, exemple, reaction, fr) => ({ qui: "moi", libre: { consigne, modele, exemple, reaction, fr } }),
+  par: (guide, ligne) => ({ ...ligne, par: guide }), // cette réplique (ou cette réaction) est dite par une autre guide que celle du quartier
 };
 window.QUARTIERS_A2 = [];

@@ -1,6 +1,6 @@
 // Hors ligne : tout le code, les polices et les images sont mis en cache à l'installation.
 // Change VERSION à chaque mise à jour de l'appli pour que le téléphone la récupère.
-const VERSION = "anglais-v11";
+const VERSION = "anglais-v12";
 const ETAT = "anglais-etat"; // dernier jour pratiqué, écrit par l'appli pour le rappel du soir
 const FICHIERS = [
   "./",
@@ -25,6 +25,7 @@ const FICHIERS = [
   "contenu/dico.js",
   "contenu/dico-licence.txt",
   "contenu/villes.js",
+  "contenu/entrees.js",
   "manifest.webmanifest",
   "polices/fredoka.woff2",
   "polices/nunito.woff2",
@@ -32,6 +33,9 @@ const FICHIERS = [
   "icones/icone-192.png",
   "icones/icone-512.png",
   "icones/icone-maskable-512.png",
+  "img/guides/entier/manon.webp",
+  "img/guides/entier/manon-medecin.webp",
+  "img/guides/entier/emilie-banque.webp",
 ];
 const PHOTOS = ["img/guides/emilie.jpg", "img/guides/manon.jpg", "img/guides/meghane.jpg", "img/guides/kira.jpg"];
 

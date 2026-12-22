@@ -6,4 +6,6 @@ window.CREDITS = {
   manon: { licence: "photo libre de droits" },
   meghane: { licence: "photo libre de droits" },
   kira: { licence: "photo libre de droits" },
+  // Les guides en entier (img/guides/entier/).
+  entier: { nom: "Guides en entier", licence: "images créées par IA, ne représentent personne" },
 };

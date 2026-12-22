@@ -56,7 +56,7 @@
   // Toujours une phrase déjà vue, et jamais une phrase demandée plus tard (elle donnerait la réponse).
   function ajouterOral(etapes) {
     const cle = (s) => s.toLowerCase().replace(/[^a-z' ]/g, "").trim();
-    const dicible = (s) => { const m = s.split(" "); return m.length >= 2 && m.length <= 7 && /^[A-Za-z' ,.!?-]+$/.test(s) && m.slice(1).every((x) => /^(I\b|[a-z])/.test(x)) && !/^(Manon|Kira|Nora|Amara|Priya|Liam|Zoe|Leo|Kim)\b/.test(s); }; // les noms propres sont mal reconnus
+    const dicible = (s) => { const m = s.split(" "); return m.length >= 2 && m.length <= 7 && /^[A-Za-z' ,.!?-]+$/.test(s) && m.slice(1).every((x) => /^(I\b|[a-z])/.test(x)) && !/^(Manon|Kira|Priya|Liam|Zoe|Leo)\b/.test(s); }; // les noms propres sont mal reconnus
     const vues = [], demandees = new Map();
     etapes.forEach((e, i) => {
       const voir = (en, fr) => { if (en && fr && dicible(en)) vues.push({ en, fr, i, n: en.split(" ").length }); };
@@ -93,9 +93,9 @@
   const DEFAUT = { lecons: {}, missions: {}, cartes: {}, jours: [], semaines: {}, tests: {}, textes: {}, reglages: { vitesse: 0.9, sons: true, voix: "", muet: false }, vu: {} };
   let D = (() => { try { return Object.assign(structuredClone(DEFAUT), JSON.parse(localStorage.getItem(CLE)) || {}); } catch (e) { return structuredClone(DEFAUT); } })();
   D.reglages = Object.assign({}, DEFAUT.reglages, D.reglages);
-  // Les guides ont changé de prénom : on met à jour les phrases déjà rangées dans le carnet.
-  const PRENOMS = { Emma: "Émilie", Grace: "Manon", Maya: "Méghane", Olivia: "Kira" };
-  Object.values(D.cartes).forEach((c) => ["ex", "exfr"].forEach((k) => { if (c[k]) c[k] = c[k].replace(/\b(Emma|Grace|Maya|Olivia)\b/g, (m) => PRENOMS[m]); }));
+  // Un prénom ou une phrase a changé dans les leçons : les cartes déjà rangées dans le carnet suivent, sans perdre leur progression.
+  const PHRASES = new Map(Q.flatMap((q) => q.lecons.flatMap((l) => l.etapes.filter((e) => e.type === "decouverte").flatMap((e) => e.mots))).filter((m) => m.ex).map((m) => [m.en, m]));
+  Object.values(D.cartes).forEach((c) => { const m = PHRASES.get(c.en); if (m && c.ex) { c.ex = m.ex; c.exfr = m.exfr; } });
   const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) { /* stockage bloqué : la partie continue sans être gardée */ } };
 
   // ───────────── Dates (vraie date du téléphone) ─────────────
@@ -291,9 +291,13 @@
   function portrait(cle, taille = "m") {
     const g = G[cle] || G.kira;
     return `<div class="portrait taille-${taille}" style="--c:${g.couleur}" data-guide="${cle}">
-      <div class="portrait-in">${avatarSVG(cle)}${g.photo ? `<div class="photo"><img src="${g.photo}" alt="" onload="photoGuide(this)" onerror="this.parentElement.remove()">${paupieres(g)}</div>` : ""}</div>
+      <div class="portrait-in"><b class="prenom">${esc(g.nom)}</b>${g.photo ? `<div class="photo"><img src="${g.photo}" alt="" onload="photoGuide(this)" onerror="this.parentElement.remove()">${paupieres(g)}</div>` : ""}</div>
     </div>`;
   }
+  // Les guides d'un quartier : une seule en général, les quatre à la fête.
+  const guidesDe = (q) => q.guides || [q.guide];
+  const nomsDe = (q) => { const n = guidesDe(q).map((k) => G[k].nom); return n.length > 1 ? `${n.slice(0, -1).join(", ")} et ${n[n.length - 1]}` : n[0]; };
+  const ronds = (cles, taille) => cles.map((k) => portrait(k, taille)).join("");
   // Avec une vraie photo, deux paupières couleur peau se ferment de temps en temps : la guide cligne des yeux.
   // Position réglable par guide : GUIDES.x.yeux = { g: [x%, y%], d: [x%, y%], l: largeur%, a: inclinaison en degrés }.
   function paupieres(g) {
@@ -313,13 +317,14 @@
       });
     } catch (e) { /* on garde la couleur par défaut */ }
   };
+  const insecable = (s) => s.replace(/« /g, "«\u00a0").replace(/ (»|[!?:;](?![^<]*>))/g, "\u00a0$1"); // jamais un « ? » tout seul à la ligne
   function guideBulle(cle, html, { en, taille = "m", classe = "" } = {}) {
     return `<div class="guide ${classe}" data-guide="${cle}">
       ${portrait(cle, taille)}
       <div class="bulle" style="--c:${G[cle].couleur}">
         <div class="bulle-nom">${G[cle].nom}</div>
         ${en ? `<button class="bulle-en" data-dire="${esc(en)}" data-guide="${cle}">${ICONE.son}<span>${esc(en)}</span></button>` : ""}
-        <div class="tape" data-texte="${esc(html.replace(/« /g, "«\u00a0").replace(/ (»|[!?:;](?![^<]*>))/g, "\u00a0$1"))}"></div>
+        <div class="tape" data-texte="${esc(insecable(html))}"></div>
       </div>
     </div>`;
   }
@@ -335,6 +340,41 @@
       el.closest(".bulle")?.addEventListener("click", finir, { once: true });
     });
   }
+  // ───────────── La guide en entier : entrée d'un quartier, début et fin d'une mission ─────────────
+  const ENTREES = window.ENTREES || {}, PRETES = window.ENTIERS_PRETES || [];
+  const imagesDe = (q) => { const l = [(ENTREES[q.id] || {}).image || []].flat(); return l.length === guidesDe(q).length && l.every((n) => PRETES.includes(n)) ? l : null; };
+  function enEntier(q) { // sans image prête : le rond avec le visage
+    const cles = guidesDe(q), images = imagesDe(q);
+    return `<div class="debouts n${cles.length} ${images ? "" : "en-rond"}" data-guides="${cles.join(" ")}">${images
+      ? images.map((n, i) => `<div class="debout" style="--i:${i}"><i class="ombre-sol"></i><img src="img/guides/entier/${n}.webp" alt="${esc(G[cles[i]].nom)}" onload="this.parentElement.classList.add('la')" onerror="enRond(this)"></div>`).join("")
+      : ronds(cles, "geant")}</div>`;
+  }
+  window.enRond = (img) => { const d = img.closest(".debouts"); if (!d) return; d.classList.add("en-rond"); d.innerHTML = ronds(d.dataset.guides.split(" "), "geant"); };
+  function sceneGuide(q, [en, fr], bouton, suite) {
+    plein(true);
+    app.innerHTML = `
+      <div class="scene" style="--c:${q.couleur}">
+        ${decorLieu(q.dessin, true)}
+        <div class="scene-haut"><button class="bouton-rond petit" data-passer aria-label="Passer">${ICONE.fermer}</button>${boutonSon()}</div>
+        <button class="scene-bulle" data-dire="${esc(en)}" data-guide="${q.guide}"><small>${esc(nomsDe(q))}</small><b>${esc(en)}</b><span>${esc(insecable(fr))}</span></button>
+        ${enEntier(q)}
+        <button class="gros-bouton" data-passer>${bouton}</button>
+      </div>`;
+    const sc = $(".scene");
+    sc.addEventListener("click", (e) => { // un appui n'importe où suffit pour passer, sauf sur la bulle (réécouter) et le haut-parleur
+      if (e.target.closest(".scene-bulle, [data-muet]")) return;
+      e.stopPropagation(); bip("tap"); if (synth) synth.cancel(); parle(null); rejouer = null; suite(); window.scrollTo(0, 0);
+    });
+    rejouer = () => dire(en, q.guide);
+    setTimeout(() => { if (sc.isConnected) dire(en, q.guide); }, 450);
+  }
+  // Une seule fois par quartier et par jour.
+  const noterEntree = (q) => { D.vu["entree-" + q.id] = iso(); sauver(); };
+  function entrer(q, suite) {
+    if (!ENTREES[q.id] || D.vu["entree-" + q.id] === iso()) return false;
+    noterEntree(q); sceneGuide(q, ENTREES[q.id].entree, "Entrer", suite); return true;
+  }
+
   function reagir(ok, cible) {
     (cible ? [cible] : $$(".portrait")).forEach((p) => {
       p.classList.remove("saute", "secoue"); void p.offsetWidth;
@@ -695,11 +735,13 @@
   // ───────────── Écran : un quartier ─────────────
   function ecranQuartier(id) {
     const q = quartier(id); if (!q) return (location.hash = "#/");
+    if (entrer(q, () => ecranQuartier(id))) return;
     plein(false); ongletActif("ville");
     const g = G[q.guide], m = moment();
     const chezElle = Q.find((x) => x.guide === q.guide) === q; // son propre quartier, ou un autre lieu où on la recroise
-    const premiere = !D.vu["q-" + q.id];
-    D.vu["q-" + q.id] = true; sauver();
+    const cleVu = (q.bonjour ? "bonjour-" : "q-") + q.id, premiere = !D.vu[cleVu];
+    D.vu[cleVu] = true; sauver();
+    const accueil = q.bonjour || (chezElle ? g.bonjour : ["Hello again!", `On se retrouve ici ! Au programme : ${q.situation[0].toLowerCase()}${q.situation.slice(1)}.`]);
     const mots = q.lecons.flatMap((l) => l.etapes.filter((e) => e.type === "decouverte").flatMap((e) => e.mots));
     app.innerHTML = `
       <div class="page-quartier" style="--c:${q.couleur}">
@@ -710,7 +752,7 @@
         <div class="qt-dessin">${batiment(q.dessin, m.cle === "nuit")}</div>
       </section>
       <div class="qt-texte"><span class="niveau">${q.niveau}</span><h1>${esc(q.nom)}</h1><p>${esc(q.situation)}</p></div>
-      <div class="quartier-guide">${guideBulle(q.guide, premiere ? (chezElle ? g.bonjour[1] : `On se retrouve ici ! Au programme : ${q.situation[0].toLowerCase()}${q.situation.slice(1)}.`) : hasard(["On continue ? Chaque leçon dure à peu près 5 minutes.", "Prêt ? Je t'attends à l'intérieur.", "Tu progresses vite. On enchaîne ?"]), { en: chezElle ? g.bonjour[0] : "Hello again!", taille: "xl" })}</div>
+      <div class="quartier-guide">${guideBulle(q.guide, premiere ? accueil[1] : hasard(["On continue ? Chaque leçon dure à peu près 5 minutes.", "Prêt ? Je t'attends à l'intérieur.", "Tu progresses vite. On enchaîne ?"]), { en: accueil[0], taille: "xl" })}</div>
       <ol class="liste-lecons">
         ${q.lecons.map((l, i) => {
           const fait = !!D.lecons[l.id], ouvert = leconOuverte(q, i);
@@ -722,7 +764,7 @@
         }).join("")}
         <li><a class="lecon-ligne mission ${D.missions[q.id] ? "faite" : ""} ${missionOuverte(q) ? "" : "fermee"}" ${missionOuverte(q) ? `href="#/mission/${q.id}"` : `aria-disabled="true"`} style="--c:${q.couleur};--d:.2s">
           <span class="ll-num">${D.missions[q.id] ? ICONE.ok : missionOuverte(q) ? ICONE.etoile : ICONE.cadenas}</span>
-          <span class="ll-texte"><b>${esc(q.mission.titre)}</b><small>${missionOuverte(q) ? "Une vraie conversation avec " + g.nom : `Après les ${q.lecons.length} leçons`}</small></span>
+          <span class="ll-texte"><b>${esc(q.mission.titre)}</b><small>${missionOuverte(q) ? "Une vraie conversation avec " + nomsDe(q) : `Après les ${q.lecons.length} leçons`}</small></span>
           ${missionOuverte(q) ? `<span class="ll-go">${ICONE.jouer}</span>` : ""}
         </a></li>
       </ol>
@@ -741,6 +783,7 @@
   function ecranLecon(id) {
     const trouve = lecon(id); if (!trouve) return (location.hash = "#/");
     const { q, l } = trouve;
+    if (entrer(q, () => ecranLecon(id))) return;
     jouerSerie({ q, guide: q.guide, etapes: l.etapes, titre: l.titre, fin: (res) => {
       const nouveaux = ajouterMots(q, l);
       const deja = !!D.lecons[l.id];
@@ -825,7 +868,7 @@
   const ecouteur = (en, guide) => muet() ? aLire(en) : `<div class="ecouteur"><button class="gros-son" data-dire="${esc(en)}" data-guide="${guide}" aria-label="Écouter">${ICONE.son}</button><button class="son-lent" data-dire="${esc(en)}" data-guide="${guide}" data-lent aria-label="Écouter lentement">${ICONE.tortue}</button></div>`;
 
   const nomVoix = (k) => (G[k] || VOIX[k] || {}).nom || k;
-  const avatarVoix = (k) => G[k] ? portrait(k, "xs") : `<span class="avatar-lettre" style="--c:${["#ff7a59", "#2d9cdb", "#9b51e0", "#1fa37e", "#f2994a", "#e2557a"][k.length % 6]}">${esc(nomVoix(k)[0])}</span>`;
+  const avatarVoix = (k) => G[k] ? portrait(k, "xs") : ""; // les autres personnes : un prénom et une voix, sans image
   const ETAPES = {
     // Écoute d'un dialogue : texte caché, on peut l'afficher après (et la traduction).
     dialogue({ e, guide, corps, bas, termine }) {
@@ -1111,14 +1154,25 @@
   }
 
   // ───────────── Fin de leçon / mission ─────────────
-  function ecranFin({ q, guide, titre, lignes, retour, encore }) { // encore : pas encore réussi, on encourage sans crier victoire
+  function ecranFin({ q, guide, titre, lignes, retour, encore, mission }) { // encore : pas encore réussi, on encourage sans crier victoire
     plein(true); bip("fini"); if (!encore) confettis();
     const g = G[guide], cri = encore ? "Keep going!" : hasard(g.bravo);
+    if (mission && imagesDe(q)) { // la guide debout, et le bilan à côté d'elle
+      app.innerHTML = `
+        <div class="scene scene-fin" style="--c:${q.couleur}">
+          ${decorLieu(q.dessin, true)}
+          <button class="scene-bulle" data-dire="${esc(cri)}" data-guide="${guide}"><small>${esc(nomsDe(q))}</small><b>${esc(cri)}</b><span>${esc(insecable(titre))}</span></button>
+          <div class="scene-bilan n${guidesDe(q).length}">${enEntier(q)}<div class="bilan">${lignes.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div></div>
+          <a class="gros-bouton" href="${retour}">Continuer</a>
+        </div>`;
+      setTimeout(() => dire(cri, guide), 500);
+      return;
+    }
     app.innerHTML = `
       <div class="fin" style="--c:${q ? q.couleur : g.couleur}">
-        <div class="fin-guide">${portrait(guide, "xl")}</div>
+        <div class="fin-guide ${mission && q.guides ? "groupe" : ""}">${ronds(mission ? guidesDe(q) : [guide], "xl")}</div>
         <h1>${esc(titre)}</h1>
-        <p class="fin-en"><button class="lien-son" data-dire="${esc(cri)}" data-guide="${guide}">${ICONE.son}<b>${esc(cri)}</b></button> ${esc(g.nom)} ${encore ? "croit en toi" : "est fière de toi"}.</p>
+        <p class="fin-en"><button class="lien-son" data-dire="${esc(cri)}" data-guide="${guide}">${ICONE.son}<b>${esc(cri)}</b></button> ${mission && q.guides ? "Tes guides sont fières de toi" : `${esc(g.nom)} ${encore ? "croit en toi" : "est fière de toi"}`}.</p>
         <div class="fin-stats">${lignes.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div>
         <a class="gros-bouton blanc" href="${retour}">Continuer</a>
       </div>`;
@@ -1128,6 +1182,10 @@
   // ───────────── Mission : une vraie conversation ─────────────
   function ecranMission(id) {
     const q = quartier(id); if (!q || !missionOuverte(q)) return (location.hash = `#/quartier/${id}`);
+    if (!ENTREES[q.id]) return jouerMission(q);
+    noterEntree(q); sceneGuide(q, ENTREES[q.id].mission, "Commencer", () => jouerMission(q));
+  }
+  function jouerMission(q) {
     plein(true);
     const g = G[q.guide];
     let traduire = false, erreurs = 0;
@@ -1139,20 +1197,20 @@
           ${boutonSon()}
           <button class="bascule" id="traduire" aria-pressed="false">FR</button>
         </div>
-        <div class="mission-scene">${decorLieu(q.dessin)}${portrait(q.guide, "xl")}<div class="mission-nom"><b>${g.nom}</b><small>${esc(q.mission.role || g.role)}</small></div></div>
+        <div class="mission-scene">${decorLieu(q.dessin)}${q.guides ? `<div class="mission-groupe">${ronds(q.guides, "m")}</div>` : portrait(q.guide, "xl")}<div class="mission-nom"><b>${q.guides ? "Toutes les quatre" : g.nom}</b><small>${esc(q.mission.role || g.role)}</small></div></div>
         <div class="fil" aria-live="polite"></div>
         <div class="mission-bas"></div>
       </div>`;
     const fil = $(".fil"), bas = $(".mission-bas");
     $("#traduire").onclick = (ev) => { traduire = !traduire; ev.currentTarget.setAttribute("aria-pressed", traduire); $(".ecran-mission").classList.toggle("avec-fr", traduire); };
     const defile = () => requestAnimationFrame(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: reduit ? "auto" : "smooth" }));
-    const bulleGuide = (en, fr) => new Promise((res) => {
+    const bulleGuide = (en, fr, qui = q.guide) => new Promise((res) => {
       const t = document.createElement("div"); t.className = "msg guide-msg ecrit"; t.innerHTML = `<span class="points"><i></i><i></i><i></i></span>`;
       fil.appendChild(t); defile();
       setTimeout(() => {
         t.classList.remove("ecrit");
-        t.innerHTML = `<button class="msg-en" data-dire="${esc(en)}" data-guide="${q.guide}">${ICONE.son}<span class="tape" data-texte="${esc(en)}"></span></button>${fr ? `<small class="msg-fr">${esc(fr)}</small>` : ""}`;
-        animerBulles(t); dire(en, q.guide); defile(); setTimeout(res, 300);
+        t.innerHTML = `${q.guides ? `<span class="msg-qui">${portrait(qui, "xs")}${esc(G[qui].nom)}</span>` : ""}<button class="msg-en" data-dire="${esc(en)}" data-guide="${qui}">${ICONE.son}<span class="tape" data-texte="${esc(en)}"></span></button>${fr ? `<small class="msg-fr">${esc(fr)}</small>` : ""}`;
+        animerBulles(t); dire(en, qui); defile(); setTimeout(res, 300);
       }, reduit ? 50 : 700);
     });
     const bulleMoi = (en) => { const m = document.createElement("div"); m.className = "msg moi-msg"; m.textContent = en; fil.appendChild(m); defile(); };
@@ -1164,7 +1222,7 @@
         const premiere = !D.missions[q.id];
         D.missions[q.id] = { date: iso(), erreurs }; statsSemaine().lecons++; pratique();
         const idx = Q.indexOf(q), prochain = Q[idx + 1] && Q[idx + 1].ville === q.ville ? Q[idx + 1] : null, test = !prochain && villeFinie(villeDe(q)) && !testReussi(villeDe(q));
-        setTimeout(() => ecranFin({ q, guide: q.guide, titre: "Mission réussie !", lignes: [
+        setTimeout(() => ecranFin({ q, guide: q.guide, mission: true, titre: "Mission réussie !", lignes: [
           [String(q.mission.lignes.filter((l) => l.qui === "moi").length), "répliques en anglais"],
           [erreurs ? String(erreurs) : "0", erreurs ? "petites gaffes (ça arrive à tout le monde)" : "gaffe : parfait"],
           ...(premiere && prochain ? [["Nouveau", `quartier ouvert : ${prochain.nom}`]] : premiere && test ? [["Test", `de niveau ${q.ville} ouvert à la gare`]] : []),
@@ -1172,7 +1230,7 @@
         return;
       }
       const l = q.mission.lignes[i++];
-      if (l.qui === "guide") { await bulleGuide(l.en, l.fr); suite(); return; }
+      if (l.qui === "guide") { await bulleGuide(l.en, l.fr, l.par); suite(); return; }
       if (l.choix) {
         setTimeout(defile, 50);
         bas.innerHTML = `<p class="ta-reponse">Ta réponse</p><div class="choix">${melange(l.choix.map((c, k) => k)).map((k) => `<button class="choix-b" data-k="${k}">${esc(l.choix[k].en)}</button>`).join("")}</div>`;
@@ -1182,7 +1240,7 @@
           bas.onclick = null; bulleMoi(c.en); dire(c.en, "kira"); bas.innerHTML = "";
           bip(c.ok ? "ok" : "ko"); reagir(c.ok);
           await new Promise((r) => setTimeout(r, 600));
-          await bulleGuide(c.reaction, c.fr);
+          await bulleGuide(c.reaction, c.fr, l.par);
           if (c.explication) conseil(c.explication);
           if (!c.ok) { erreurs++; i--; setTimeout(suite, 400); return; }
           suite();
@@ -1198,8 +1256,8 @@
           const val = input.value.trim(), ok = new RegExp(l.libre.modele, "i").test(norm(val));
           bas.innerHTML = ""; bulleMoi(val); bip(ok ? "ok" : "ko"); reagir(ok);
           await new Promise((r) => setTimeout(r, 500));
-          if (ok) { statsSemaine().ecrits++; await bulleGuide(l.libre.reaction, l.libre.fr); suite(); }
-          else { erreurs++; await bulleGuide("Sorry?"); conseil(`Essaie par exemple : ${l.libre.exemple}`); i--; setTimeout(suite, 300); }
+          if (ok) { statsSemaine().ecrits++; await bulleGuide(l.libre.reaction, l.libre.fr, l.par); suite(); }
+          else { erreurs++; await bulleGuide("Sorry?", "", l.par); conseil(`Essaie par exemple : ${l.libre.exemple}`); i--; setTimeout(suite, 300); }
         };
       }
     }
@@ -1469,7 +1527,7 @@
       </section>
       <section class="carte-blanche">
         <h2>Les guides</h2>
-        ${Object.entries(G).map(([k, g]) => `<div class="guide-ligne">${portrait(k, "s")}<div><b>${g.nom}</b><small>${esc(g.role)}</small></div></div>`).join("")}
+        ${Object.entries(G).map(([k, g]) => `<div class="guide-ligne">${portrait(k, "s")}<div><b>${g.nom}</b><small>${esc(g.roles || g.role)}</small></div></div>`).join("")}
         <a class="lien" href="#/credits">Crédits des images</a>
       </section>`;
     carteRappel();
@@ -1546,8 +1604,8 @@
     const c = window.CREDITS || {};
     app.innerHTML = `<header class="entete"><a class="bouton-rond" href="#/plus" aria-label="Retour">${ICONE.retour}</a><div><h1>Crédits</h1></div></header>
       <section class="carte-blanche">
-        <p>Polices : Fredoka et Nunito (SIL Open Font License). Bâtiments et portraits dessinés pour l'appli. Liste de mots courants : SCOWL, de Kevin Atkinson (<a class="lien" href="contenu/dico-licence.txt">mention légale</a>).</p>
-        ${Object.keys(c).length ? Object.entries(c).map(([k, v]) => `<p><b>${esc(G[k] ? G[k].nom : k)}</b> : ${v.auteur ? `photo de ${esc(v.auteur)}, ` : ""}${esc(v.licence)}.${v.page ? ` <a class="lien" href="${esc(v.page)}" target="_blank" rel="noopener">Source</a>` : ""}</p>`).join("") : "<p>Photos des guides : à ajouter dans img/guides/ (voir README).</p>"}
+        <p>Polices : Fredoka et Nunito (SIL Open Font License). Bâtiments et décors dessinés pour l'appli. Liste de mots courants : SCOWL, de Kevin Atkinson (<a class="lien" href="contenu/dico-licence.txt">mention légale</a>).</p>
+        ${Object.keys(c).length ? Object.entries(c).map(([k, v]) => `<p><b>${esc(v.nom || (G[k] ? G[k].nom : k))}</b> : ${v.auteur ? `photo de ${esc(v.auteur)}, ` : ""}${esc(v.licence)}.${v.page ? ` <a class="lien" href="${esc(v.page)}" target="_blank" rel="noopener">Source</a>` : ""}</p>`).join("") : "<p>Photos des guides : à ajouter dans img/guides/ (voir README).</p>"}
       </section>`;
   }
 
