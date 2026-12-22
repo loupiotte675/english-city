@@ -22,7 +22,7 @@ Puis captures en 360 × 640 et 412 × 915, relecture de l'anglais, et envoi sur 
 - [x] Le Bureau
 - [x] Appels et mails pro
 - [x] Le Dépanneur
-- [ ] Raconter ses vacances
+- [x] Raconter ses vacances
 - [ ] La Location de voitures
 - [ ] Les Infos (Laurine si son image arrive, sinon Méghane)
 - [ ] Test de niveau B1 (texte + écoute)
