@@ -35,4 +35,5 @@ window.ENTREES = {
   location: { image: "manon", entree: ["Welcome! Trains or cars, I'm always on time.", "Bienvenue ! En train ou en voiture, je suis toujours à l'heure."], mission: ["Let's find you the right car.", "On va te trouver la bonne voiture."] },
   infos: { image: "meghane", entree: ["Shh! We're live in ten seconds!", "Chut ! On est en direct dans dix secondes !"], mission: ["Don't panic. It's only live television.", "Pas de panique. Ce n'est que du direct."] },
   cinema: { image: "emilie", entree: ["Popcorn? You can't watch a film without it!", "Du pop-corn ? On ne regarde pas un film sans ça !"], mission: ["Quick! The film starts in ten minutes!", "Vite ! Le film commence dans dix minutes !"] },
+  series: { image: "meghane", entree: ["One more episode? You can't say no!", "Encore un épisode ? Tu ne peux pas dire non !"], mission: ["Hurry up! The finale starts at nine!", "Dépêche-toi ! Le dernier épisode commence à neuf heures !"] },
 };

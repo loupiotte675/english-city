@@ -40,7 +40,7 @@ Puis captures en 360 × 640 et 412 × 915, relecture de l'anglais, et envoi sur 
 
 ### 5. B2 Brightwell
 - [x] Le Cinéma
-- [ ] Les Séries
+- [x] Les Séries
 - [ ] Le Café-débat
 - [ ] Les Actualités
 - [ ] L'Entretien d'embauche

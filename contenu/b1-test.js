@@ -57,7 +57,7 @@ B | Honestly? The food was better, and nobody got sunburnt. | Franchement ? On m
 Pourquoi n'a-t-il pas pris le vol suivant ? | Il était trop cher | Il était complet | Il n'y en avait pas
 Où a-t-il passé ses vacances ? | Chez sa sœur | Au Portugal | À l'aéroport`)),
     texte(redac("Test : un mail au support", 50, "Ton ordinateur du travail a un problème. Écris au support : dis ce qui se passe et depuis quand, dis ce que tu as déjà essayé, explique pourquoi c'est urgent, et demande poliment quand ce sera réparé.", [
-      ["Décris le problème", "\\b(does not|is not|will not|cannot|stopped|broke|crash|crashes|crashed|frozen|freezes|slow|broken|problem|issue|error)\\b", "My laptop doesn't start."],
+      ["Décris le problème", "\\b(does not|is not|will not|can ?not|stopped|broke|crash|crashes|crashed|frozen|freezes|slow|broken|problem|issue|error)\\b", "My laptop doesn't start."],
       ["Dis depuis quand", "\\b(since|for (two|three|four|five|a|an|several|\\d+)|yesterday|this morning)\\b", "It has been like this since Monday."],
       ["Dis ce que tu as déjà essayé", "\\b(have|has) (already |also |just )?(tried|restarted|checked|unplugged|changed|turned|done|reset|updated|called)\\b|\\b(tried|restarted|checked)\\b", "I've already restarted it."],
       ["Explique pourquoi c'est urgent", "\\b(because|urgent|deadline|as soon as|meeting|need it)\\b", "It's urgent because I have a meeting."],

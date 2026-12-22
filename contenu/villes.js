@@ -11,9 +11,8 @@ window.VILLES = [
   { id: "B1", nom: "Harbourton", sousTitre: "Le port, le travail, les histoires", couleur: "#5b6ee1", mots: 2500,
     quartiers: ["bureau", "appels", "garage", "vacances", "location", "infos"], fichiers: ["contenu/outils-contenu.js", "contenu/b1-bureau.js", "contenu/b1-appels.js", "contenu/b1-garage.js", "contenu/b1-plage.js", "contenu/b1-location.js", "contenu/b1-infos.js", "contenu/b1-test.js"] },
   { id: "B2", nom: "Brightwell", sousTitre: "La ville des écrans et des débats", couleur: "#e2557a", mots: 4000, vague: 5,
-    quartiers: ["cinema"], fichiers: ["contenu/outils-contenu.js", "contenu/b2-cinema.js"],
+    quartiers: ["cinema", "series"], fichiers: ["contenu/outils-contenu.js", "contenu/b2-cinema.js", "contenu/b2-series.js"],
     prevus: [
-      { nom: "Les Séries", situation: "Épisodes écrits pour l'appli, sans texte", dessin: "series", couleur: "#9b51e0" },
       { nom: "Le Café-débat", situation: "Opinions, être d'accord ou pas", dessin: "debat", couleur: "#d35400" },
       { nom: "Les Actualités", situation: "Articles, nuances, le conditionnel", dessin: "actus", couleur: "#3d7be0" },
       { nom: "L'Entretien d'embauche", situation: "Se vendre, parler de son parcours", dessin: "entretien", couleur: "#27ae8f" },
