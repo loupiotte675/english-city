@@ -27,4 +27,6 @@ window.ENTREES = {
   sport: { image: "kira-coach", entree: ["New shoes, same coach! Are you ready?", "Nouvelles baskets, même coach ! Tu es prêt ?"], mission: ["It's your first session. Easy, I promise!", "C'est ta première séance. Facile, promis !"] },
   aeroport: { image: "meghane", entree: ["It's me! Today, I'm your flight attendant.", "C'est moi ! Aujourd'hui, je suis ton hôtesse de l'air."], mission: ["Hurry up! We've got a plane to catch!", "Dépêche-toi ! On a un avion à prendre !"] },
   fete: { image: ["manon", "emilie-cafe", "meghane", "kira"], entree: ["We're all here! Come in, it's party time!", "On est toutes là ! Entre, c'est la fête !"], mission: ["The party starts now. Come and meet everyone!", "La fête commence. Viens rencontrer tout le monde !"] },
+  // Harbourton (B1)
+  bureau: { image: "meghane", entree: ["Guess who's your team leader? Me!", "Devine qui est ta cheffe d'équipe ? Moi !"], mission: ["It's your first day. No pressure!", "C'est ton premier jour. Pas de pression !"] },
 };

@@ -528,7 +528,7 @@
   });
 
   // ───────────── Écran : la ville ─────────────
-  const villeFinie = (v) => { const qs = Q.filter((q) => q.ville === v.id); return qs.length > 0 && qs.every((q) => D.missions[q.id]); };
+  const villeFinie = (v) => { const qs = Q.filter((q) => q.ville === v.id); return !(v.prevus || []).length && qs.length > 0 && qs.every((q) => D.missions[q.id]); };
   const testReussi = (v) => (D.tests[v.id] || {}).score >= 70;
   const villeOuverte = (v) => { const i = VILLES.indexOf(v); return i === 0 || (Q.some((q) => q.ville === v.id) && testReussi(VILLES[i - 1])); };
   function villeCourante() {
@@ -546,9 +546,9 @@
     const valeur = defi.stat === "jours" ? D.jours.filter((j) => { const d = new Date(j + "T12:00"), s = semaine(d), t = semaine(); return s.an === t.an && s.num === t.num; }).length : sd[defi.stat] || 0;
     const prog = Math.min(valeur, defi.cible);
     const jouables = Q.map((q, i) => ({ ...q, ouvert: quartierOuvert(i), verrou: villeOuverte(V) ? "1" : "ville", fini: quartierFini(q), avancement: (nbFaites(q) + (D.missions[q.id] ? 1 : 0)) / (q.lecons.length + 1) })).filter((q) => q.ville === V.id);
-    const tous = jouables.length ? jouables : (V.prevus || []).map((q, i) => ({ ...q, id: `prevu-${i}`, niveau: V.id, avenir: true }));
+    const tous = [...jouables, ...(V.prevus || []).map((q, i) => ({ ...q, id: `prevu-${i}`, niveau: V.id, avenir: true }))];
     // Dernier arrêt de la ville : la gare centrale (test de niveau, puis train pour la ville suivante).
-    const fin = V.prevus && !jouables.length ? null : { id: "train", nom: testReussi(V) ? (suivanteV ? `Train pour ${suivanteV.nom}` : "Toutes les villes !") : `Test de niveau ${V.id}`,
+    const fin = V.prevus && V.prevus.length ? null : { id: "train", nom: testReussi(V) ? (suivanteV ? `Train pour ${suivanteV.nom}` : "Toutes les villes !") : `Test de niveau ${V.id}`,
       situation: testReussi(V) ? (suivanteV ? `Niveau ${suivanteV.id}` : "Bravo") : "Puis le train pour la ville suivante", niveau: V.id, dessin: "train", couleur: V.couleur, train: true, verrou: villeOuverte(V) ? "train" : "ville",
       ouvert: villeFinie(V), fini: testReussi(V), avancement: (D.tests[V.id] || {}).score / 100 || 0 };
     if (fin) tous.push(fin);

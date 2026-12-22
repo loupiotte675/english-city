@@ -55,6 +55,14 @@ window.VOIX = {
   comptoir: { nom: "Check-in", voix: { lang: "en-GB", pitch: 0.75 } },
   agent: { nom: "Officer", voix: { lang: "en-US", pitch: 0.95 } },
   bagages: { nom: "Airport desk", voix: { lang: "en-AU", pitch: 1.05 } },
+  // Harbourton (B1) et la suite
+  owen: { nom: "Owen", voix: { lang: "en-GB", pitch: 0.72 } },
+  nadia: { nom: "Nadia", voix: { lang: "en-GB", pitch: 1.12 } },
+  callum: { nom: "Callum", voix: { lang: "en-IE", pitch: 0.78 } },
+  hannah: { nom: "Hannah", voix: { lang: "en-US", pitch: 1.15 } },
+  marcus: { nom: "Marcus", voix: { lang: "en-US", pitch: 0.7 } },
+  iris: { nom: "Iris", voix: { lang: "en-AU", pitch: 1.05 } },
+  repondeur: { nom: "Voicemail", voix: { lang: "en-GB", pitch: 0.9 } },
   tourisme: { nom: "Tourist office", voix: { lang: "en-IE", pitch: 1.0 } },
 };
 

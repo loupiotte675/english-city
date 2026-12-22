@@ -9,8 +9,8 @@ window.VILLES = [
     quartiers: ["appart", "medecin", "banque", "poste", "sport", "aeroport", "fete"],
     fichiers: ["contenu/a2-base.js", "contenu/a2-appart.js", "contenu/a2-medecin.js", "contenu/a2-banque.js", "contenu/a2-poste.js", "contenu/a2-sport.js", "contenu/a2-aeroport.js", "contenu/a2-fete.js"] },
   { id: "B1", nom: "Harbourton", sousTitre: "Le port, le travail, les histoires", couleur: "#5b6ee1", mots: 2500, vague: 4,
+    quartiers: ["bureau"], fichiers: ["contenu/outils-contenu.js", "contenu/b1-bureau.js"],
     prevus: [
-      { nom: "Le Bureau", situation: "Le travail, les réunions", dessin: "bureau", couleur: "#5b6ee1" },
       { nom: "Appels et mails pro", situation: "Téléphoner, écrire un mail clair", dessin: "appels", couleur: "#3d7be0" },
       { nom: "Le Dépanneur", situation: "Expliquer une panne, faire réparer", dessin: "garage", couleur: "#f2994a" },
       { nom: "Raconter ses vacances", situation: "Le passé, les souvenirs", dessin: "plage", couleur: "#0097b2" },

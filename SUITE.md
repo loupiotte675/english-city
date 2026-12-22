@@ -19,7 +19,7 @@ Puis captures en 360 × 640 et 412 × 915, relecture de l'anglais, et envoi sur 
 - [ ] Images en entier : emilie-cafe, meghane, kira, kira-coach (pas encore jointes : le rond avec le visage reste)
 
 ### 2. B1 Harbourton (≈ 1 050 mots)
-- [ ] Le Bureau
+- [x] Le Bureau
 - [ ] Appels et mails pro
 - [ ] Le Dépanneur
 - [ ] Raconter ses vacances

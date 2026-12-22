@@ -107,7 +107,7 @@ V.forEach((v) => {
   });
 });
 Object.entries(window.TESTS).forEach(([id, t]) => t.forEach((e) => verifierEtape(e, `test ${id}`)));
-V.forEach((v) => { if ((v.quartiers || []).length && !(window.TESTS[v.id] || []).length) faute(v.id, "pas de test de niveau"); });
+V.forEach((v) => { if ((v.quartiers || []).length && !(v.prevus || []).length && !(window.TESTS[v.id] || []).length) faute(v.id, "pas de test de niveau"); });
 
 fs.writeFileSync(path.join(RACINE, "contenu/sommaire.js"), `// Fabriqué par outils/construire.mjs : ne pas modifier à la main.\nwindow.SOMMAIRE = ${JSON.stringify(sommaire)};\n`);
 

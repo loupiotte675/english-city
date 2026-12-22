@@ -1,0 +1,8 @@
+// Planche de tous les décors d'un coup :   node outils/decors.mjs sortie.png bureau appels …
+import { createRequire } from "node:module"; import { serveur } from "./serveur.mjs";
+const { chromium } = createRequire(import.meta.url)("playwright");
+const [sortie, ...noms] = process.argv.slice(2), { url, fermer } = await serveur(), nav = await chromium.launch();
+const page = await nav.newPage({ viewport: { width: 412 * Math.min(noms.length, 6), height: 915 }, reducedMotion: "reduce", serviceWorkers: "block" });
+page.on("pageerror", (e) => console.log("ERREUR", e.message)); await page.goto(url); await page.waitForSelector(".ville");
+await page.evaluate((n) => { document.body.className = "plein-ecran"; document.body.innerHTML = `<div style="display:flex;flex-wrap:wrap">${n.map((d) => `<div style="width:412px;height:457px;position:relative;overflow:hidden;transform:translateZ(0)"><div class="lecteur" style="--c:${(window.__contenu.find((q) => q.dessin === d) || window.VILLES.flatMap((v) => v.prevus || []).find((q) => q.dessin === d) || {}).couleur};min-height:457px;height:457px">${window.decorLieu(d)}</div></div>`).join("")}${n.map((d) => `<div style="width:412px;height:457px;position:relative;overflow:hidden;transform:translateZ(0)"><div class="scene" style="--c:${(window.__contenu.find((q) => q.dessin === d) || window.VILLES.flatMap((v) => v.prevus || []).find((q) => q.dessin === d) || {}).couleur};min-height:457px;height:457px">${window.decorLieu(d, true)}</div></div>`).join("")}</div>`; }, noms);
+await page.waitForTimeout(500); await page.screenshot({ path: sortie }); await nav.close(); fermer();
