@@ -1,0 +1,88 @@
+# English City : règles du projet
+
+À lire et appliquer à chaque session.
+
+## Qui j'apprends
+- Vrai débutant, je repars de zéro. Objectif : B2, puis C1 (regarder une série sans sous-titres).
+- Cap : l'appli d'anglais la plus complète possible, meilleure que Duolingo et les autres.
+- Surtout sur téléphone Android, 15 à 30 minutes par jour.
+- Priorités : 1) lire et écrire, 2) écouter (but final : regarder une série sans sous-titres), 3) parler en dernier.
+
+## Le concept (validé)
+- **5 villes, une par niveau, reliées par le train** (passer de niveau = prendre le train), environ 45 quartiers en tout. Définies dans `contenu/villes.js`.
+  - A1 Rosebury : café, gare, boutique, supermarché, la rue (chemin, transports), hôtel, restaurant, météo et saisons.
+  - A2 Maplewood : appartement, médecin, banque, poste, salle de sport, voyage et aéroport, fête entre amis.
+  - B1 Harbourton : bureau, appels et mails pro, dépannage, raconter ses vacances, location de voiture, les infos.
+  - B2 Brightwell : cinéma, séries, débats et opinions, actualités, entretien d'embauche, technologie.
+  - C1 Studio City : humour et sous-entendus, accents (UK, US, Australie…), argot, expressions, podcasts, puis BOSS FINAL au Studio TV.
+- Chaque quartier = une situation de la vie. **5 à 8 leçons de 5 min**, puis une mission (vraie conversation avec la guide). La mission ouvre le quartier suivant.
+- **Fin de chaque ville : test de niveau** (gare centrale), avec un niveau estimé affiché clairement (« tu es A1 »). À 70 % on valide, et le train mène à la ville suivante.
+- Boss final : un épisode de série regardé sans sous-titres (le Studio TV, C1).
+- Guides : les 4 guides actuelles pour A1 ; de nouveaux guides animés pour les autres villes.
+
+## Le contenu
+- Du vrai contenu, pas une coquille vide. On avance par vagues ; on finit une vague avant d'en lancer une autre.
+- Vague 1 (faite) : 3 quartiers A1 (Café, Gare, Boutique), dans `contenu/quartiers.js`.
+- Vague 2 (faite) : toute la ville A1 : 8 quartiers, 40 leçons, 8 missions, 614 mots, test de niveau A1. Contenu compact dans `contenu/a1-*.js`.
+- Vagues suivantes : vague 3 = A2, vague 4 = B1, etc. Grosses vagues : une ville entière à chaque fois.
+- **Vocabulaire : objectif 8 000 mots** (familles de mots). Repères : A1 ≈ 600, A2 ≈ 1 500, B1 ≈ 2 500, B2 ≈ 4 000, C1 ≈ 8 000. Ordre de fréquence : les 2 000 mots les plus courants d'abord.
+- **15 à 20 nouveaux mots par leçon, toujours dans une phrase** (jamais un mot isolé) : chaque mot a sa phrase d'exemple et sa traduction. Pas de doublon d'un mot entre deux leçons (le carnet est indexé par le mot anglais).
+- Grammaire expliquée simplement en français, avec une progression qui suit le CECRL, pas seulement « devine ».
+- Vrai écrit : réponses tapées, dictées, phrases à remettre dans l'ordre, et petits textes à écrire dès A2 (corrigés avec des explications).
+- Vraie écoute : dialogues naturels de plus en plus rapides, plusieurs voix et accents (`window.VOIX`), bouton lent, transcription cachée qu'on peut afficher après.
+- Lectures : petits textes, puis articles, puis scripts de scènes de série écrits pour l'appli (jamais de contenu copié).
+- À partir de B1 : des « épisodes » écrits pour l'appli, avec des personnages récurrents, à écouter sans texte, puis questions de compréhension (entraînement pour le boss).
+- Parler en dernier : reconnaissance vocale du téléphone pour répéter des phrases, à partir de A2.
+- Simulateur de situations : vraies conversations à choix et à écrire (commander, réserver, se plaindre, appeler un support…) : ce sont les missions.
+- Chaque notion est expliquée simplement en français, comme à un enfant de 11 ans, avec un exemple de la vie courante.
+- Je trouve les réponses moi-même (écrire, dictée, remettre dans l'ordre, compléter) au lieu de recopier.
+- Audio : voix de synthèse anglaise du téléphone (speechSynthesis), toujours réécoutable, avec un bouton « lent ».
+- **Mode silencieux** (haut-parleur à l'accueil, dans les leçons et missions, et Réglages) : je ne peux pas toujours parler ni écouter. Tout doit rester faisable sans son ni micro : tout nouvel exercice d'écoute ou de parole a sa version à lire ou à écrire (`muet()` dans app.js ; `muet: { consigne, texte }` sur une étape si le texte seul donnerait la réponse).
+- Révision du vocabulaire façon Anki, mais en jeu (répétition espacée, boîtes 0 à 7, intervalles 0-1-2-4-8-16-32-64 jours). Les mots d'une leçon entrent dans le carnet quand on la termine. Plus un mot est connu, plus l'exercice demande de le produire soi-même.
+- Les exercices ratés reviennent une fois à la fin de la leçon.
+
+## Les 4 guides
+Elles me parlent dans des bulles qui s'écrivent, apparaissent en rebondissant, respirent doucement, clignent des yeux et réagissent (saut + étincelles si je réussis, petit hochement si je me trompe). Elles ne doivent jamais avoir l'air figées.
+- **Émilie** : barista au Café des Roses (quartier 1). Blonde, joyeuse, chaleureuse. Couleur corail #ff7a59. Voix en-GB, un peu aiguë.
+- **Manon** : agente à la gare de Kings Road (quartier 2). Brune aux cheveux attachés. Calme, précise, rassurante. Couleur bleue #2d9cdb. Voix en-GB, posée.
+- **Méghane** : vendeuse à la boutique Colours (quartier 3). Rousse bouclée. Drôle, pétillante, adore la mode. Couleur violette #9b51e0. Voix en-US.
+- **Kira** : la coach, longs cheveux bruns, elle connaît toute la ville : accueil, révisions, défis de la semaine, mode flemme. Couleur verte #1fa37e. Voix en-GB.
+
+Photos : `img/guides/emilie.jpg`, `manon.jpg`, `meghane.jpg`, `kira.jpg` (photos libres de droits, carrées, visage centré, 600 px). Tant qu'une photo manque, un portrait illustré animé s'affiche à sa place. Avec une photo, la guide respire, rebondit, réagit et cligne des yeux (paupières posées sur ses yeux ; position réglable par guide avec `yeux: { g: [x%, y%], d: [x%, y%], l: largeur %, a: inclinaison }` dans `GUIDES`). Crédits obligatoires dans `credits.js`.
+
+## La motivation
+- Mode flemme : 1 minute (4 cartes, ou 3 mots si le carnet est vide), et la journée compte.
+- Pas de culpabilité : la chaîne pardonne jusqu'à 2 jours de repos d'affilée ; au retour après une pause, message gentil (« Content de te revoir »). Jamais de reproche.
+- De la nouveauté chaque semaine : un défi qui change selon le numéro de la semaine, et un nouveau quartier à chaque vague.
+- Zéro pub, pas de coffres, pas de vies, pas de gemmes, pas de mécaniques agaçantes à la Duolingo.
+- Toujours la vraie date et l'heure du téléphone (salutation, ciel de la ville selon l'heure, défi de la semaine, mot du jour, révisions).
+
+## Le design (aussi important que le contenu)
+- Coloré et joueur, mais soigné, comme un vrai jeu. Rien de plat ou basique.
+- Carte de la ville vivante : ciel qui change avec l'heure (aube, jour, soir, nuit étoilée), nuages qui passent, ville en 3D isométrique (`dessins.js` : mini moteur `vol`, `toit`, `store`…), voitures, route animée. Les quartiers verrouillés gardent leurs couleurs (cadenas, un peu moins saturés).
+- La carte se voit dès l'ouverture ; la prochaine leçon et le mode flemme restent accessibles en bas de l'écran.
+- Écrans de leçon : décor du lieu aux couleurs du quartier (`DECORS` dans `dessins.js`), grandes cartes, jamais de grand vide blanc.
+- Tout réagit tout de suite au toucher (enfoncement des boutons, petits sons, vibration courte).
+- Gros boutons (58 px), bon contraste, textes lisibles (18 px minimum pour le corps), pensé pour Android en portrait.
+- Polices : Fredoka (titres) et Nunito (texte), embarquées dans `polices/` pour le hors ligne.
+- Avant de rendre la main : tester chaque écran modifié en taille téléphone (412 × 915) avec Playwright, regarder les captures et corriger ce qui n'est pas beau ou pas fluide.
+
+## Format du contenu
+- Leçon compacte (`contenu/a1-*.js`) : `mots` (une ligne par mot : `anglais | français | phrase | traduction`), `notions` (1 ou 2, avec leurs exercices), `dialogue` (voix, répliques, questions avec la bonne réponse en premier), `lecture` optionnelle. `construireLecon` (app.js) en fait les exercices : mots par groupes de 6 → écoute + trou/écrire, puis la notion, paires, ordre, dictée, dialogue, lecture.
+- Les leçons écrites à la main (`etapes`) restent possibles (vague 1).
+- Vérifier après chaque vague : pas de doublon de mots, toutes les leçons jouables jusqu'au bout (tests Playwright).
+
+## La technique
+- PWA en JavaScript sans framework, même base que les autres applis (Cuisine) : `index.html`, `style.css`, `app.js`, données en fichiers `.js`, routage par `#/…`, `sw.js`, `manifest.webmanifest`, `icones/`.
+- Hors ligne et en ligne : `sw.js` met tout en cache. **Changer `VERSION` dans `sw.js` à chaque mise à jour.**
+- Tout reste dans le téléphone (localStorage, clé `anglais`). Changement d'appareil : Réglages › Sauvegarde (fichier JSON).
+- Rappel du soir (20 h à 22 h, seulement si rien n'a été fait) : Réglages › Rappel du soir donne un code à mettre dans le secret GitHub `RAPPEL` ; `.github/workflows/rappel.yml` réveille le téléphone, `sw.js` décide d'afficher ou non.
+- Hébergé sur GitHub Pages (`.nojekyll` à la racine).
+- Ajouter un quartier : une entrée dans `window.QUARTIERS_A1` (ou le fichier de sa ville), son id dans `quartiers` de la ville (`contenu/villes.js`) et le retirer de `prevus`, un bâtiment (`BATIMENTS`) et un décor (`DECORS`) dans `dessins.js`. Nouveau fichier de contenu : l'ajouter dans `index.html` ET dans `FICHIERS` de `sw.js`.
+
+## Façon de travailler
+- Réponses courtes et concrètes, en français.
+- Pas de suppositions : une remarque en passant ne devient pas une règle ; si une info manque, demander.
+- Une fois le plan validé, travailler d'une traite, sans s'arrêter toutes les deux minutes, et montrer le résultat à la fin.
+- Avant de rendre la main : tester chaque écran en 412 × 915 avec Playwright, regarder les captures, corriger. Changer VERSION dans `sw.js` et pousser sur main.
+- À la fin d'une vague : dire ce qui est fait, le nombre total de mots et de leçons, et ce qui est prévu pour la vague suivante.

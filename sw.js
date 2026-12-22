@@ -1,0 +1,82 @@
+// Hors ligne : tout le code, les polices et les images sont mis en cache à l'installation.
+// Change VERSION à chaque mise à jour de l'appli pour que le téléphone la récupère.
+const VERSION = "anglais-v7";
+const ETAT = "anglais-etat"; // dernier jour pratiqué, écrit par l'appli pour le rappel du soir
+const FICHIERS = [
+  "./",
+  "index.html",
+  "style.css",
+  "app.js",
+  "dessins.js",
+  "credits.js",
+  "contenu/quartiers.js",
+  "contenu/a1-base.js",
+  "contenu/a1-quartiers-1.js",
+  "contenu/a1-quartiers-2.js",
+  "contenu/villes.js",
+  "manifest.webmanifest",
+  "polices/fredoka.woff2",
+  "polices/nunito.woff2",
+  "icones/icone-180.png",
+  "icones/icone-192.png",
+  "icones/icone-512.png",
+  "icones/icone-maskable-512.png",
+];
+const PHOTOS = ["img/guides/emilie.jpg", "img/guides/manon.jpg", "img/guides/meghane.jpg", "img/guides/kira.jpg"];
+
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(VERSION).then(async (c) => {
+    await c.addAll(FICHIERS);
+    // Les photos des guides sont facultatives : on ne bloque pas l'installation si l'une manque.
+    await Promise.all(PHOTOS.map((p) => c.add(p).catch(() => {})));
+  }).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys()
+    .then((cles) => Promise.all(cles.filter((k) => k !== VERSION && k !== ETAT).map((k) => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+
+// D'abord le cache (instantané, marche sans réseau), sinon le réseau.
+self.addEventListener("fetch", (e) => {
+  if (e.request.method !== "GET") return;
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((r) => r || fetch(e.request).then((rep) => {
+    if (rep.ok && new URL(e.request.url).origin === location.origin) { const copie = rep.clone(); caches.open(VERSION).then((c) => c.put(e.request, copie)); }
+    return rep;
+  })));
+});
+
+// ───────────── Rappel du soir ─────────────
+// Entre 20 h et 22 h, une seule fois, et seulement si rien n'a été fait aujourd'hui.
+const PHRASES = ["Une minute sur le canapé, et ta journée compte.", "Quatre petites cartes, et c'est plié.", "Kira t'attend pour une minute, pas plus.", "Même fatigué, une minute, ça passe."];
+const aujourdhui = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const montrer = () => self.registration.showNotification("T'as pas fait ton anglais !", {
+  body: PHRASES[new Date().getDate() % PHRASES.length], icon: "img/guides/kira.jpg", badge: "icones/icone-192.png", tag: "rappel", lang: "fr", vibrate: [60, 60, 60],
+  actions: [{ action: "flemme", title: "Mode flemme · 1 min" }],
+});
+async function rappeler() {
+  const c = await caches.open(ETAT), lire = async (k) => { const r = await c.match(k); return r ? r.text() : ""; };
+  const jour = aujourdhui(), h = new Date().getHours();
+  if (h < 20 || h >= 22 || await lire("dernier-jour") === jour || await lire("dernier-rappel") === jour) return false;
+  await montrer();
+  await c.put("dernier-rappel", new Response(jour));
+  return true;
+}
+self.addEventListener("push", (e) => e.waitUntil(rappeler().then(async (vu) => {
+  if (vu) return;
+  // Chrome exige une notification à chaque envoi : quand il n'y a rien à rappeler, on l'affiche sans bruit et on la retire aussitôt.
+  await self.registration.showNotification("English City", { tag: "rien", silent: true });
+  (await self.registration.getNotifications({ tag: "rien" })).forEach((n) => n.close());
+})));
+self.addEventListener("periodicsync", (e) => { if (e.tag === "rappel") e.waitUntil(rappeler()); });
+self.addEventListener("message", (e) => { if (e.data === "exemple-rappel") e.waitUntil(montrer()); });
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const lien = new URL("./#/flemme", self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: "window" }).then(async (fenetres) => {
+    if (!fenetres.length) return self.clients.openWindow(lien);
+    await fenetres[0].focus();
+    return fenetres[0].navigate(lien).catch(() => self.clients.openWindow(lien));
+  }));
+});
