@@ -30,4 +30,5 @@ window.ENTREES = {
   // Harbourton (B1)
   bureau: { image: "meghane", entree: ["Guess who's your team leader? Me!", "Devine qui est ta cheffe d'équipe ? Moi !"], mission: ["It's your first day. No pressure!", "C'est ton premier jour. Pas de pression !"] },
   appels: { image: "emilie-banque", entree: ["Hold the line, please! Oh, it's you!", "Ne quittez pas ! Oh, c'est toi !"], mission: ["The phone's ringing. It's for you!", "Le téléphone sonne. C'est pour toi !"] },
+  garage: { image: "kira", entree: ["Hi! Is it broken? I love broken things!", "Salut ! C'est cassé ? J'adore ce qui est cassé !"], mission: ["Show me the patient. I've got my tools!", "Montre-moi le malade. J'ai mes outils !"] },
 };
