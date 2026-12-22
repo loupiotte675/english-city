@@ -9,9 +9,8 @@ window.VILLES = [
     quartiers: ["appart", "medecin", "banque", "poste", "sport", "aeroport", "fete"],
     fichiers: ["contenu/a2-base.js", "contenu/a2-appart.js", "contenu/a2-medecin.js", "contenu/a2-banque.js", "contenu/a2-poste.js", "contenu/a2-sport.js", "contenu/a2-aeroport.js", "contenu/a2-fete.js"] },
   { id: "B1", nom: "Harbourton", sousTitre: "Le port, le travail, les histoires", couleur: "#5b6ee1", mots: 2500, vague: 4,
-    quartiers: ["bureau", "appels", "garage", "vacances"], fichiers: ["contenu/outils-contenu.js", "contenu/b1-bureau.js", "contenu/b1-appels.js", "contenu/b1-garage.js", "contenu/b1-plage.js"],
+    quartiers: ["bureau", "appels", "garage", "vacances", "location"], fichiers: ["contenu/outils-contenu.js", "contenu/b1-bureau.js", "contenu/b1-appels.js", "contenu/b1-garage.js", "contenu/b1-plage.js", "contenu/b1-location.js"],
     prevus: [
-      { nom: "La Location de voitures", situation: "Louer, le contrat, la route", dessin: "location", couleur: "#e05d3d" },
       { nom: "Les Infos", situation: "Comprendre un journal radio", dessin: "infos", couleur: "#2b2350" },
     ] },
   { id: "B2", nom: "Brightwell", sousTitre: "La ville des écrans et des débats", couleur: "#e2557a", mots: 4000, vague: 5,

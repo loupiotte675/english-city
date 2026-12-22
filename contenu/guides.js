@@ -57,6 +57,8 @@ window.VOIX = {
   bagages: { nom: "Airport desk", voix: { lang: "en-AU", pitch: 1.05 } },
   // Harbourton (B1) et la suite
   owen: { nom: "Owen", voix: { lang: "en-GB", pitch: 0.72 } },
+  leo: { nom: "Leo", voix: { lang: "en-US", pitch: 0.95 } },
+  walter: { nom: "Walter", voix: { lang: "en-GB", pitch: 0.62 } },
   nadia: { nom: "Nadia", voix: { lang: "en-GB", pitch: 1.12 } },
   callum: { nom: "Callum", voix: { lang: "en-IE", pitch: 0.78 } },
   hannah: { nom: "Hannah", voix: { lang: "en-US", pitch: 1.15 } },
