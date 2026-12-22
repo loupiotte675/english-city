@@ -49,8 +49,36 @@
     if (l.lecture) { E.push({ type: "lecture", ...l.lecture }); l.lecture.questions.forEach(([q, choix]) => E.push({ type: "qcm", consigne: q, choix, bonne: 0 })); }
     return { id: l.id, titre: l.titre, sousTitre: l.sousTitre, etapes: E };
   }
+  // Deux phrases à dire par leçon : une courte au milieu, une plus longue avant le dialogue.
+  // Toujours une phrase déjà vue, et jamais une phrase demandée plus tard (elle donnerait la réponse).
+  function ajouterOral(etapes) {
+    const cle = (s) => s.toLowerCase().replace(/[^a-z' ]/g, "").trim();
+    const dicible = (s) => { const m = s.split(" "); return m.length >= 2 && m.length <= 7 && /^[A-Za-z' ,.!?-]+$/.test(s) && m.slice(1).every((x) => /^(I\b|[a-z])/.test(x)) && !/^(Manon|Kira)\b/.test(s); }; // les noms propres sont mal reconnus
+    const vues = [], demandees = new Map();
+    etapes.forEach((e, i) => {
+      const voir = (en, fr) => { if (en && fr && dicible(en)) vues.push({ en, fr, i, n: en.split(" ").length }); };
+      if (e.type === "decouverte") e.mots.forEach((m) => voir(m.ex, m.exfr));
+      if (e.type === "explication" && e.exemple) voir(e.exemple.en, e.exemple.fr);
+      if (e.type === "ecoute") voir(e.en, e.choix[e.bonne]);
+      if (e.type === "ordre") { voir(e.mots.join(" "), e.fr); demandees.set(cle(e.mots.join(" ")), i); }
+      if (e.type === "dictee") demandees.set(cle(e.en), i);
+      if (e.type === "ecrire") e.reponses.forEach((r) => demandees.set(cle(r), i));
+      if (e.type === "trou") e.reponses.forEach((r) => demandees.set(cle(e.phrase.replace("___", r)), i));
+    });
+    const lecture = etapes.findIndex((e) => e.type === "dialogue" || e.type === "lecture"), fin = lecture < 0 ? etapes.length : lecture;
+    let milieu = Math.round(fin * 0.45);
+    while (milieu < fin && ["explication", "decouverte"].includes(etapes[milieu - 1].type)) milieu++;
+    const choisir = (place, ideal, sauf) => vues
+      .filter((c) => c.i < place && !(demandees.get(cle(c.en)) >= place) && cle(c.en) !== sauf)
+      .sort((a, b) => Math.abs(a.n - ideal) - Math.abs(b.n - ideal) || b.i - a.i)[0];
+    const a = choisir(milieu, 3), b = choisir(fin, 5, a && cle(a.en));
+    const suite = [...etapes], exo = (c) => ({ type: "parler", en: c.en, fr: c.fr });
+    if (b) suite.splice(fin, 0, exo(b));
+    if (a) suite.splice(milieu, 0, exo(a));
+    return suite;
+  }
   const Q = [...window.QUARTIERS, ...(window.QUARTIERS_A1 || [])].map((q) => ({
-    ...q, lecons: [...q.lecons, ...((window.LECONS_PLUS || {})[q.id] || [])].map((l) => (l.etapes ? l : construireLecon(l))),
+    ...q, lecons: [...q.lecons, ...((window.LECONS_PLUS || {})[q.id] || [])].map((l) => (l.etapes ? l : construireLecon(l))).map((l) => ({ ...l, etapes: ajouterOral(l.etapes) })),
   }));
   const villeDe = (q) => VILLES.find((v) => (v.quartiers || []).includes(q.id)) || VILLES[0];
   Q.forEach((q) => { q.ville = villeDe(q).id; });
@@ -114,6 +142,7 @@
   const hasard = (t) => t[Math.floor(Math.random() * t.length)];
   const ICONE = {
     muet: `<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>`,
+    micro: `<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg>`,
     son: `<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>`,
     tortue: `<svg viewBox="0 0 24 24"><path d="M4 15c0-4 3.5-7 8-7s8 3 8 7z"/><path d="M20 13h1.5a1.5 1.5 0 0 0 0-3H19M6 15l-1 3M18 15l1 3M9 8l1.5 7M15 8l-1.5 7M4.5 12h15"/></svg>`,
     fermer: `<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>`,
@@ -136,6 +165,7 @@
   function basculerMuet() {
     D.reglages.muet = !muet(); sauver();
     if (muet() && synth) { synth.cancel(); parle(null); }
+    couperMicro(); if (!muet()) oralEcrit = false;
     document.body.classList.toggle("muet", muet());
     $$(".bouton-muet").forEach((b) => { b.outerHTML = boutonSon(); });
     toast(muet() ? "Mode silencieux : aucun son, tout se lit." : "Le son est revenu.");
@@ -188,6 +218,36 @@
       synth.speak(u);
     });
     statsSemaine().ecoutes += lignes.length; sauver();
+  }
+
+  // ───────────── Micro : reconnaissance vocale du navigateur ─────────────
+  // Dans Chrome, la voix est transcrite par le service de Google : il faut en général internet.
+  const Reco = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let micro = null; // écoute en cours
+  let oralEcrit = false; // « Je ne peux pas parler » : l'oral passe à l'écrit jusqu'à la fin de la leçon
+  function couperMicro() {
+    if (!micro) return;
+    const r = micro; micro = null; clearTimeout(r.garde);
+    r.onstart = r.onresult = r.onerror = r.onend = null;
+    try { r.abort(); } catch (e) { /* déjà arrêté */ }
+  }
+  // fin({ textes, erreur }) est appelée une seule fois ; textes = ce que le téléphone a cru entendre, du plus au moins probable.
+  function ecouterMoi({ lang, debut, enDirect, fin }) {
+    couperMicro(); if (synth) synth.cancel(); parle(null);
+    const r = new Reco(); let textes = [], erreur = "";
+    r.lang = lang; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
+    const finir = () => { if (micro !== r) return; couperMicro(); fin({ textes, erreur }); };
+    r.onstart = debut;
+    // Android répète parfois les résultats : seul le dernier compte, et on ne juge qu'à la fin.
+    r.onresult = (ev) => {
+      const t = [...ev.results[ev.results.length - 1]].map((a) => a.transcript.trim()).filter(Boolean);
+      if (t.length) { textes = t; enDirect(t[0]); }
+    };
+    r.onerror = (ev) => { erreur = ev.error; };
+    r.onend = finir;
+    r.garde = setTimeout(finir, 15000); // au cas où le téléphone ne répond jamais
+    micro = r;
+    try { r.start(); } catch (e) { erreur = "start"; finir(); }
   }
 
   // ───────────── Petits sons et vibrations ─────────────
@@ -322,7 +382,7 @@
   }
 
   // ───────────── Vérification des réponses tapées ─────────────
-  const CONTRACTIONS = { "i'm": "i am", "it's": "it is", "what's": "what is", "where's": "where is", "that's": "that is", "i'd": "i would", "you're": "you are", "don't": "do not", "he's": "he is", "she's": "she is" };
+  const CONTRACTIONS = { "i'm": "i am", "it's": "it is", "what's": "what is", "where's": "where is", "that's": "that is", "i'd": "i would", "you're": "you are", "don't": "do not", "he's": "he is", "she's": "she is", "we're": "we are", "they're": "they are", "there's": "there is", "i'll": "i will", "i've": "i have", "isn't": "is not", "doesn't": "does not", "can't": "can not", "cannot": "can not" };
   function norm(s) {
     let t = String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘`´]/g, "'")
       .replace(/[.,!?;:"«»()]/g, " ").replace(/\s+/g, " ").trim();
@@ -343,11 +403,34 @@
     return "non";
   }
 
+  // ───────────── Vérification de l'oral ─────────────
+  // Le téléphone écrit « 2 pears » pour « two pears » ou « to » pour « two » : à l'oreille c'est pareil, donc c'est juste.
+  const UNITES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
+  const DIZAINES = "twenty thirty forty fifty sixty seventy eighty ninety".split(" ");
+  const enLettres = (n) => n < 20 ? UNITES[n] : n < 100 ? DIZAINES[Math.floor(n / 10) - 2] + (n % 10 ? " " + UNITES[n % 10] : "") : n < 1000 ? `${UNITES[Math.floor(n / 100)]} hundred${n % 100 ? " and " + enLettres(n % 100) : ""}` : String(n);
+  const PAREILS = {};
+  ("two to too|four for|one won|eight ate|there their|here hear|right write|no know|sun son|meet meat|see sea|by buy bye|where wear|our hour|pear pair|pears pairs|flour flower|flours flowers|i eye|week weak|red read|blue blew|wait weight|way weigh|new knew|be bee|hi high|tea t|aisle isle|check cheque|sale sail|mail male|fare fair|plane plain|would wood|whole hole|ok okay|mr mister|"
+    + "colour color|favourite favorite|centre center|theatre theater|grey gray|metre meter|litre liter|neighbour neighbor|first 1st|second 2nd|third 3rd").split("|").forEach((g) => { const m = g.split(" "); m.forEach((x) => { PAREILS[x] = m[0]; }); });
+  const sons = (s) => norm(String(s).replace(/[£$€]\s?(\d+)/g, "$1 pounds").replace(/[-–]/g, " ")).replace(/\b\d{1,3}\b/g, (n) => enLettres(+n)).split(" ").filter(Boolean).map((m) => PAREILS[m] || m);
+  // Pour chaque mot de la phrase : a-t-il été reconnu, dans l'ordre ? (plus longue suite commune)
+  function motsReconnus(phrase, entendu) {
+    const mots = phrase.split(" "), A = mots.flatMap((m, i) => sons(m).map((t) => ({ t, i }))), B = sons(entendu);
+    const L = Array.from({ length: A.length + 1 }, () => new Array(B.length + 1).fill(0));
+    for (let i = A.length - 1; i >= 0; i--) for (let j = B.length - 1; j >= 0; j--) L[i][j] = A[i].t === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const ok = mots.map(() => true);
+    for (let i = 0, j = 0; i < A.length; i++) {
+      while (j < B.length && A[i].t !== B[j] && L[i][j + 1] === L[i][j]) j++;
+      if (j < B.length && A[i].t === B[j]) j++; else ok[A[i].i] = false;
+    }
+    return ok;
+  }
+
   // ───────────── Navigation ─────────────
   const routes = [];
   const route = (re, f) => routes.push([re, f]);
   function naviguer() {
     if (synth) synth.cancel();
+    couperMicro();
     rejouer = null;
     $$(".confettis, .toast").forEach((x) => x.remove());
     const h = location.hash.slice(1) || "/";
@@ -599,8 +682,8 @@
   }
 
   // Joue une suite d'étapes. Les exercices ratés reviennent une fois à la fin.
-  function jouerSerie({ q, guide, etapes, titre, fin, sansRattrapage, decor }) {
-    plein(true);
+  function jouerSerie({ q, guide, etapes, titre, fin, sansRattrapage, decor, retour }) {
+    plein(true); oralEcrit = false;
     const file = etapes.map((e, i) => ({ e, i, rattrapage: false }));
     const total = file.length;
     let pos = 0, premiers = 0, verifs = 0, faits = 0;
@@ -611,7 +694,7 @@
       <div class="lecteur" style="--c:${decor === "salon" ? G.kira.couleur : q.couleur}">
         ${decorLieu(decor || q.dessin)}
         <div class="lecteur-haut">
-          <a class="bouton-rond petit" href="#/quartier/${q.id}" aria-label="Quitter">${ICONE.fermer}</a>
+          <a class="bouton-rond petit" href="${retour || `#/quartier/${q.id}`}" aria-label="Quitter">${ICONE.fermer}</a>
           <div class="barre"><i></i></div>
           ${boutonSon()}
         </div>
@@ -631,15 +714,16 @@
       // Un corps neuf à chaque étape : aucun écouteur ni état ne traîne d'un exercice à l'autre.
       const neuf = document.createElement("div"); neuf.className = "lecteur-corps entre";
       corps.replaceWith(neuf); corps = neuf; bas.innerHTML = "";
-      ETAPES[e.type]({ e, q, guide, corps, bas, rattrapage, termine: (ok) => {
-        if (VERIFIABLES.includes(e.type) && !rattrapage) { verifs++; if (ok) premiers++; }
-        if (VERIFIABLES.includes(e.type) && !ok && !rattrapage && !sansRattrapage && !ratees.has(file[pos].i)) { ratees.add(file[pos].i); file.push({ e, i: file[pos].i, rattrapage: true }); }
+      ETAPES[e.type]({ e, q, guide, corps, bas, rattrapage, termine: (ok, note = VERIFIABLES.includes(e.type)) => { // note : l'exercice compte dans le score
+        couperMicro();
+        if (note && !rattrapage) { verifs++; if (ok) premiers++; }
+        if (note && !ok && !rattrapage && !sansRattrapage && !ratees.has(file[pos].i)) { ratees.add(file[pos].i); file.push({ e, i: file[pos].i, rattrapage: true }); }
         if (!rattrapage) faits++;
         pos++; avancer();
       } });
       animerBulles(corps);
     }
-    rejouer = () => { if (pos < file.length && !$(".feuille", bas) && (["ecoute", "dictee", "dialogue", "decouverte", "lecture"].includes(file[pos].e.type) || file[pos].e.audio)) avancer(); };
+    rejouer = () => { if (pos < file.length && !$(".feuille", bas) && (["ecoute", "dictee", "parler", "dialogue", "decouverte", "lecture"].includes(file[pos].e.type) || file[pos].e.audio)) avancer(); };
     avancer();
   }
 
@@ -780,6 +864,63 @@
         feuille(bas, { ok, guide, bonne: e.mots.join(" "), suite: () => termine(ok) });
         if (ok) dire(e.mots.join(" "), guide);
       };
+    },
+    // Dire la phrase au micro : mots reconnus en vert, les autres en orange. Jamais de pénalité.
+    parler({ e, guide, corps, bas, termine }) {
+      const parEcrit = () => { memoire(e.en, guide, corps, bas, () => saisieVerifiee({ guide, corps, bas, termine: (ok) => termine(ok, true), reponses: [e.en], ecrit: true })); };
+      if (muet() || oralEcrit || !Reco || !navigator.onLine) return parEcrit();
+      const passerEcrit = () => { bip("tap"); couperMicro(); oralEcrit = true; parEcrit(); animerBulles(corps); };
+      const boutonBas = (texte, action) => { bas.innerHTML = `<button class="gros-bouton discret" id="autre">${texte}</button>`; $("#autre").onclick = action; };
+      corps.innerHTML = `${ligneGuide(guide, "À toi de parler ! Écoute, puis touche le micro et dis la phrase.")}
+        <div class="carte-question oral">
+          <div class="oral-mots">${e.en.split(" ").map((m) => `<button class="oral-mot" data-dire="${esc(m.replace(/[.,!?]/g, ""))}" data-guide="${guide}">${esc(m)}</button>`).join(" ")}</div>
+          <p class="traduction">${esc(e.fr)}</p>
+          <div class="oral-boutons">
+            <button class="son-lent" data-dire="${esc(e.en)}" data-guide="${guide}" aria-label="Écouter">${ICONE.son}</button>
+            <button class="gros-son micro" id="micro" aria-label="Parler">${ICONE.micro}</button>
+            <button class="son-lent" data-dire="${esc(e.en)}" data-guide="${guide}" data-lent aria-label="Écouter lentement">${ICONE.tortue}</button>
+          </div>
+          <p class="oral-etat" aria-live="polite"></p>
+        </div>`;
+      const bouton = $("#micro", corps), etat = $(".oral-etat", corps), mots = $$(".oral-mot", corps);
+      const dis = (html) => { etat.innerHTML = html; };
+      let essais = 0;
+      dis(D.vu.micro ? "Touche le micro pour parler" : "Touche le micro pour parler.<small>Chrome envoie ta voix à Google pour l'écrire. L'appli ne l'enregistre pas.</small>");
+      boutonBas("Je ne peux pas parler", passerEcrit);
+      setTimeout(() => { if (bouton.isConnected && !micro) dire(e.en, guide); }, 350);
+      // Un mot touché pendant que le micro écoute serait entendu par le micro : on arrête d'abord.
+      const repos = () => { bouton.classList.remove("ecoute"); bouton.setAttribute("aria-label", "Parler"); };
+      $$("[data-dire]", corps).forEach((b) => b.addEventListener("click", () => { if (micro) { couperMicro(); repos(); dis("Touche le micro pour parler"); } }));
+      bouton.onclick = () => {
+        if (micro) { try { micro.stop(); } catch (x) { /* déjà arrêté */ } return; } // deuxième appui : j'ai fini
+        if (navigator.vibrate) navigator.vibrate(12);
+        bouton.classList.add("ecoute"); bouton.setAttribute("aria-label", "J'ai fini"); mots.forEach((m) => m.classList.remove("juste", "faux"));
+        dis("Un instant…");
+        ecouterMoi({ lang: (G[guide] || G.kira).voix.lang, debut: () => dis("Je t'écoute… parle !"), enDirect: (t) => dis(`« ${esc(t)} »`), fin: juger });
+      };
+      function juger({ textes, erreur }) {
+        repos();
+        if (!textes.length) {
+          if (["not-allowed", "service-not-allowed"].includes(erreur)) { dis("Le micro est bloqué.<small>Dans Chrome : Paramètres › Paramètres des sites › Micro, puis autorise ${location.hostname}.</small>"); boutonBas("Faire à l'écrit", passerEcrit); }
+          else if (["network", "language-not-supported", "audio-capture", "start"].includes(erreur)) { dis(erreur === "network" ? "Il faut internet pour cet exercice.<small>Réessaie, ou fais-le à l'écrit.</small>" : "Le micro ne répond pas.<small>Réessaie, ou fais-le à l'écrit.</small>"); boutonBas("Faire à l'écrit", passerEcrit); }
+          else dis("Je n'ai rien entendu. Réessaie, un peu plus fort.");
+          return;
+        }
+        D.vu.micro = true; essais++;
+        const compte = (r) => r.filter(Boolean).length;
+        const { t, r } = textes.map((x) => ({ t: x, r: motsReconnus(e.en, x) })).reduce((a, b) => (compte(b.r) > compte(a.r) ? b : a));
+        mots.forEach((m, i) => m.classList.add(r[i] ? "juste" : "faux"));
+        if (r.every(Boolean)) {
+          const s = statsSemaine(); s.oraux = (s.oraux || 0) + 1; sauver();
+          dis("Tous les mots sont compris !"); corps.classList.add("verrou"); bouton.disabled = true;
+          feuille(bas, { ok: true, guide, suite: () => termine(true) });
+          return;
+        }
+        sauver(); reagir(false); if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
+        const aucun = !r.some(Boolean);
+        dis(`J'ai entendu : « ${esc(t)} »<small>${essais >= 3 ? "Tu as bien essayé. Continue quand tu veux." : aucun ? "Réécoute la phrase, puis réessaie." : "Touche un mot orange pour l'écouter, puis réessaie."}</small>`);
+        boutonBas("Continuer", () => { bip("tap"); termine(true); });
+      }
     },
     paires({ e, guide, corps, bas, termine }) {
       const gauche = melange(e.paires.map((p, i) => i)), droite = melange(e.paires.map((p, i) => i));
@@ -944,6 +1085,7 @@
       <div class="rev-actions">
         ${dues.length ? `<a class="gros-bouton" href="#/jeu/dues">Réviser ${Math.min(dues.length, 15)} carte${dues.length > 1 ? "s" : ""}</a>` : ""}
         ${toutes.length >= 4 ? `<a class="gros-bouton ${dues.length ? "secondaire" : ""}" href="#/jeu/libre">Entraînement libre</a>` : ""}
+        ${Reco && !muet() && phrasesOrales().length >= 3 ? `<a class="gros-bouton secondaire" href="#/parler">${ICONE.micro} Parler : 5 phrases</a>` : ""}
         ${!toutes.length ? `<a class="gros-bouton" href="#/">Aller à la première leçon</a>` : ""}
       </div>
       <section class="boites">
@@ -954,6 +1096,18 @@
         <div class="liste-carnet">${toutes.sort((a, b) => a.en.localeCompare(b.en)).map((c) => `<button class="mot-ligne" data-dire="${esc(c.en)}"><span><b>${esc(c.en)}</b><small>${esc(c.fr)}</small></span><i class="niv niv-${Math.min(c.boite, 7)}" aria-label="Niveau ${c.boite}"></i></button>`).join("")}</div>
       </section>`;
     animerBulles();
+  }
+
+  // Entraînement à l'oral : 5 phrases du carnet à dire au micro.
+  const phrasesOrales = () => Object.values(D.cartes).filter((c) => c.ex && c.exfr && c.ex.split(" ").length <= 7 && /^[A-Za-z' ,.!?-]+$/.test(c.ex));
+  function ecranParler() {
+    const cartes = melange(phrasesOrales()).slice(0, 5); if (!cartes.length) return (location.hash = "#/revision");
+    const avant = statsSemaine().oraux || 0;
+    jouerSerie({ q: Q[0], guide: "kira", titre: "Parler", decor: "salon", retour: "#/revision", etapes: cartes.map((c) => ({ type: "parler", en: c.ex, fr: c.exfr })), fin: ({ duree }) => {
+      pratique();
+      const dites = (statsSemaine().oraux || 0) - avant;
+      ecranFin({ guide: "kira", titre: "Bien parlé !", lignes: [[`${dites}/${cartes.length}`, "phrases comprises en entier"], [String(duree), "minute(s), ta journée compte"]], retour: "#/revision" });
+    } });
   }
 
   // Une session de jeu : cartes variées selon le niveau de chaque mot.
@@ -1118,7 +1272,7 @@
       ["Lire", Math.min(100, Math.round((faites / toutesLecons.length) * 100))],
       ["Écrire", Math.min(100, Math.round(((cumul.ecrits || 0) / 120) * 100))],
       ["Écouter", Math.min(100, Math.round(((cumul.ecoutes || 0) / 200) * 100))],
-      ["Parler", 0],
+      ["Parler", Math.min(100, Math.round(((cumul.oraux || 0) / 100) * 100))],
     ];
     // Calendrier des 5 dernières semaines (lundi → dimanche).
     const auj = new Date(), lundi = new Date(auj); lundi.setDate(auj.getDate() - ((auj.getDay() || 7) - 1) - 28);
@@ -1144,7 +1298,7 @@
       </section>
       <section class="carte-blanche">
         <h2>Compétences</h2>
-        ${comp.map(([t, p]) => `<div class="competence"><div><b>${t}</b><span>${t === "Parler" ? "plus tard, c'est prévu" : p + " %"}</span></div><div class="jauge"><i style="width:${p}%"></i></div></div>`).join("")}
+        ${comp.map(([t, p]) => `<div class="competence"><div><b>${t}</b><span>${p} %</span></div><div class="jauge"><i style="width:${p}%"></i></div></div>`).join("")}
       </section>`;
   }
 
@@ -1163,7 +1317,7 @@
       </section>
       <section class="carte-blanche">
         <h2>Mode silencieux</h2>
-        <p class="aide-texte">Pour le bus, le bureau ou le soir : aucun son, et les exercices d'écoute deviennent des exercices à lire. Tu peux aussi le changer avec le haut-parleur, à l'accueil et dans les leçons.</p>
+        <p class="aide-texte">Pour le bus, le bureau ou le soir : aucun son, aucun micro. Les exercices où tu écoutes ou parles se font à lire ou à écrire. Tu peux aussi le changer avec le haut-parleur, à l'accueil et dans les leçons.</p>
         <div class="segment">${[["0", "Avec le son"], ["1", "Silencieux"]].map(([v, x]) => `<button data-silence="${v}" class="${(muet() ? "1" : "0") === v ? "oui" : ""}">${x}</button>`).join("")}</div>
       </section>
       <section class="carte-blanche">
@@ -1268,6 +1422,7 @@
   route(/^\/lecon\/([\w-]+)$/, ecranLecon);
   route(/^\/mission\/([\w-]+)$/, ecranMission);
   route(/^\/revision$/, ecranRevision);
+  route(/^\/parler$/, ecranParler);
   route(/^\/jeu\/(dues|libre)$/, jeuCartes);
   route(/^\/flemme$/, () => jeuCartes("flemme"));
   route(/^\/progres$/, ecranProgres);

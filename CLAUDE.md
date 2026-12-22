@@ -32,7 +32,7 @@
 - Vraie écoute : dialogues naturels de plus en plus rapides, plusieurs voix et accents (`window.VOIX`), bouton lent, transcription cachée qu'on peut afficher après.
 - Lectures : petits textes, puis articles, puis scripts de scènes de série écrits pour l'appli (jamais de contenu copié).
 - À partir de B1 : des « épisodes » écrits pour l'appli, avec des personnages récurrents, à écouter sans texte, puis questions de compréhension (entraînement pour le boss).
-- Parler en dernier : reconnaissance vocale du téléphone pour répéter des phrases, à partir de A2.
+- Parler (dès A1) : 2 phrases à dire au micro par leçon (étape `parler`, placée toute seule par `ajouterOral`), et « Parler : 5 phrases » dans Révision. Mots reconnus en vert, les autres en orange, on réessaie sans pénalité : l'oral ne compte jamais dans le score. Reconnaissance vocale de Chrome (`Reco`), donc internet ; en silencieux, hors ligne ou sur « Je ne peux pas parler », la phrase se fait à l'écrit.
 - Simulateur de situations : vraies conversations à choix et à écrire (commander, réserver, se plaindre, appeler un support…) : ce sont les missions.
 - Chaque notion est expliquée simplement en français, comme à un enfant de 11 ans, avec un exemple de la vie courante.
 - Je trouve les réponses moi-même (écrire, dictée, remettre dans l'ordre, compléter) au lieu de recopier.

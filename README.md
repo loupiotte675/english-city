@@ -7,6 +7,7 @@ Apprendre l'anglais en explorant une ville, quartier par quartier, de A1 à C1. 
 - **Mode flemme** : 1 minute suffit pour garder sa chaîne. Pas de culpabilité si on rate un jour.
 - **Défi de la semaine** : un nouveau défi chaque semaine.
 - **Audio** : voix anglaise du téléphone, à écouter et réécouter (bouton lent).
+- **Parler** : des phrases à dire au micro, corrigées mot par mot (Chrome, avec internet), ou à l'écrit quand on ne peut pas parler.
 
 Vague 1 : Café des Roses, Gare de Kings Road, Boutique Colours (A1).
 
