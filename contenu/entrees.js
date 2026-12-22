@@ -38,4 +38,5 @@ window.ENTREES = {
   series: { image: "meghane", entree: ["One more episode? You can't say no!", "Encore un épisode ? Tu ne peux pas dire non !"], mission: ["Hurry up! The finale starts at nine!", "Dépêche-toi ! Le dernier épisode commence à neuf heures !"] },
   debat: { image: "kira", entree: ["Coffee first, arguments later!", "D'abord le café, ensuite les arguments !"], mission: ["The room is full. It's your turn!", "La salle est pleine. C'est ton tour !"] },
   actus: { image: "emilie", entree: ["Welcome to the newsroom! Can you spell?", "Bienvenue à la rédaction ! Tu sais écrire sans fautes ?"], mission: ["Eighteen minutes left, and no front page!", "Plus que dix-huit minutes, et pas de une !"] },
+  entretien: { image: "manon", entree: ["Take a seat. I don't bite, I promise.", "Assieds-toi. Je ne mords pas, promis."], mission: ["Straighten your collar. It's your turn.", "Redresse ton col. C'est ton tour."] },
 };

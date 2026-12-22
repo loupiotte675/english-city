@@ -142,8 +142,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .bulle::before { content: ""; position: absolute; left: -9px; top: 14px; border: 10px solid transparent; border-right-color: #fff; border-left: 0; }
 @keyframes bulle { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
 .bulle-nom { font-family: var(--titre); font-size: 14px; font-weight: 600; color: color-mix(in srgb, var(--c) 75%, #000); margin-bottom: 2px; }
-.bulle-en { display: inline-flex; align-items: center; gap: 8px; margin: 2px 0 6px; padding: 6px 12px 6px 8px; border: 0; border-radius: 12px; background: color-mix(in srgb, var(--c) 14%, #fff); font-family: var(--titre); font-size: 18px; font-weight: 600; color: var(--encre); }
-.bulle-en svg { width: 22px; height: 22px; color: color-mix(in srgb, var(--c) 80%, #000); }
+.bulle-en { display: inline-flex; align-items: center; gap: 8px; margin: 2px 0 6px; padding: 6px 12px 6px 8px; border: 0; border-radius: 12px; background: color-mix(in srgb, var(--c) 14%, #fff); font-family: var(--titre); text-align: left; font-size: 18px; font-weight: 600; color: var(--encre); }
+.bulle-en svg { flex: none; width: 22px; height: 22px; color: color-mix(in srgb, var(--c) 80%, #000); }
 .tape { font-size: 17px; line-height: 1.5; }
 .tape.en-cours::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--encre); animation: curseur .7s steps(1) infinite; }
 @keyframes curseur { 50% { opacity: 0; } }
