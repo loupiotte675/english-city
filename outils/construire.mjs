@@ -95,6 +95,8 @@ V.forEach((v) => {
         if (!["cafe", "gare", "boutique"].includes(id) || m.ex) { if (!plein(m.ex) || !plein(m.exfr)) faute(l.id, `pas de phrase ou de traduction : ${m.en}`); }
         if (vus.has(k)) (v.id === "A1" ? alerte : faute)(l.id, `mot en double : ${m.en} (déjà dans ${vus.get(k).ou})`); else vus.set(k, { ...m, ou: l.id, niveau: v.id });
         if (m.ex && v.id >= "B1" && !window.LECONS.trouDans(m)) alerte(l.id, `« ${m.en} » n'est pas tel quel dans sa phrase : ${m.ex}`);
+        const phrases = (t) => (t.replace(/\b(Mr|Mrs|Ms|Dr|M)\.|\.\.\./g, "").match(/[.!?…]+(\s|$)/g) || []).length;
+        if (m.ex && v.id >= "B1" && phrases(m.ex) !== phrases(m.exfr)) alerte(l.id, `phrase et traduction n'ont pas la même longueur : ${m.ex} | ${m.exfr}`);
       });
       motsParVille[v.id] += mots.length;
       l.etapes.forEach((e) => verifierEtape(e, l.id));

@@ -29,4 +29,5 @@ window.ENTREES = {
   fete: { image: ["manon", "emilie-cafe", "meghane", "kira"], entree: ["We're all here! Come in, it's party time!", "On est toutes là ! Entre, c'est la fête !"], mission: ["The party starts now. Come and meet everyone!", "La fête commence. Viens rencontrer tout le monde !"] },
   // Harbourton (B1)
   bureau: { image: "meghane", entree: ["Guess who's your team leader? Me!", "Devine qui est ta cheffe d'équipe ? Moi !"], mission: ["It's your first day. No pressure!", "C'est ton premier jour. Pas de pression !"] },
+  appels: { image: "emilie-banque", entree: ["Hold the line, please! Oh, it's you!", "Ne quittez pas ! Oh, c'est toi !"], mission: ["The phone's ringing. It's for you!", "Le téléphone sonne. C'est pour toi !"] },
 };
