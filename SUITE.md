@@ -39,7 +39,7 @@ Puis captures en 360 × 640 et 412 × 915, relecture de l'anglais, et envoi sur 
 - [x] 6 épisodes B1
 
 ### 5. B2 Brightwell
-- [ ] Le Cinéma
+- [x] Le Cinéma
 - [ ] Les Séries
 - [ ] Le Café-débat
 - [ ] Les Actualités
