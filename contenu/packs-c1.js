@@ -620,4 +620,104 @@ defective | défectueux | The cable is defective. | Le câble est défectueux.
 fertilizer | engrais | Tomatoes need fertilizer. | Les tomates ont besoin d'engrais.
 charcoal | charbon de bois | Buy charcoal for the barbecue. | Achète du charbon pour le barbecue.
 wrath | courroux | Fear my wrath! | Crains ma colère !` },
+{ titre: "Précision absolue", icone: "abc", mots: `significance | portée, importance | I didn't see the significance of it. | Je n'en ai pas vu la portée.
+radical | radical | It's a radical idea. | C'est une idée radicale.
+sufficient | suffisant | One example is sufficient. | Un exemple suffit.
+essential | essentiel | Water is essential. | L'eau est essentielle.
+partial | partiel | It's only a partial victory. | Ce n'est qu'une victoire partielle.
+definite | certain, net | It's a definite maybe. | C'est un « peut-être » ferme et définitif.
+consistent | constant, cohérent | Her results are consistent. | Ses résultats sont réguliers.
+exclusive | exclusif | It's an exclusive interview. | C'est une interview exclusive.
+vital | vital | Sleep is vital. | Le sommeil est vital.
+legitimate | légitime | It's a legitimate question. | C'est une question légitime.
+viable | viable | It isn't a viable solution. | Ce n'est pas une solution viable.
+borderline | limite | His jokes are borderline offensive. | Ses blagues sont à la limite de l'insulte.
+doubtful | douteux, incertain | It's doubtful that he'll come. | Il est peu probable qu'il vienne.
+credible | crédible | Her story is credible. | Son histoire est crédible.
+plausible | plausible | It's a plausible explanation. | C'est une explication plausible.
+relentless | implacable, incessant | The rain was relentless. | La pluie était incessante.
+futile | vain | Resistance is futile. | Toute résistance est inutile.
+generic | générique | I take the generic drug. | Je prends le générique.
+perpetual | perpétuel | He's in a perpetual bad mood. | Il est perpétuellement de mauvaise humeur.
+consecutive | consécutif | It's my tenth consecutive day. | C'est mon dixième jour d'affilée.` },
+{ titre: "Le vocabulaire des idées", icone: "bulle", mots: `hypocrisy | hypocrisie | I can't stand hypocrisy. | Je ne supporte pas l'hypocrisie.
+controversy | controverse | The film caused controversy. | Le film a fait polémique.
+consensus | consensus | There's no consensus on this. | Il n'y a pas de consensus là-dessus.
+implication | sous-entendu, conséquence | I understood the implication. | J'ai compris le sous-entendu.
+criterion | critère | Price isn't the only criterion. | Le prix n'est pas le seul critère.
+relevance | pertinence | I don't see the relevance. | Je ne vois pas le rapport.
+optimism | optimisme | I like your optimism. | J'aime ton optimisme.
+exhaustion | épuisement | He fainted from exhaustion. | Il s'est évanoui d'épuisement.
+humiliation | humiliation | What a humiliation! | Quelle humiliation !
+contempt | mépris | She looked at him with contempt. | Elle l'a regardé avec mépris.
+tyranny | tyrannie | It's the tyranny of the clock. | C'est la tyrannie de l'horloge.
+patriotism | patriotisme | Patriotism isn't nationalism. | Le patriotisme n'est pas le nationalisme.
+modesty | modestie | False modesty annoys me. | La fausse modestie m'agace.
+virtue | vertu | Patience is a virtue. | La patience est une vertu.
+vice | vice | Chocolate is my only vice. | Le chocolat est mon seul vice.
+probability | probabilité | What's the probability of rain? | Quelle est la probabilité de pluie ?
+feat | exploit | Climbing it is quite a feat. | L'escalader, c'est un exploit.
+rite | rite | It's a rite of passage. | C'est un rite de passage.
+fluke | coup de chance | My goal was a fluke. | Mon but, c'était un coup de chance.
+nuance | nuance | There's a nuance here. | Il y a une nuance ici.` },
+{ titre: "Agir avec style", icone: "action", mots: `strengthen | renforcer | Yoga can strengthen your back. | Le yoga peut renforcer ton dos.
+assess | évaluer | We need to assess the damage. | Il faut évaluer les dégâts.
+accommodate | loger, s'adapter à | We can accommodate six guests. | On peut loger six personnes.
+administer | administrer | Only a nurse can administer it. | Seule une infirmière peut l'administrer.
+sympathize | compatir | I sympathize, really. | Je compatis, vraiment.
+induce | provoquer | Stress can induce headaches. | Le stress peut provoquer des maux de tête.
+prescribe | prescrire | The doctor will prescribe something. | Le médecin va vous prescrire quelque chose.
+visualize | visualiser | Visualize the result. | Visualise le résultat.
+dictate | dicter | Don't let fear dictate your life. | Ne laisse pas la peur dicter ta vie.
+dodge | esquiver | He tried to dodge the question. | Il a essayé d'esquiver la question.
+yearn | aspirer, languir | I yearn for silence. | J'aspire au silence.
+redeem | racheter, échanger (bon) | You can redeem the voucher online. | Vous pouvez utiliser le bon en ligne.
+unleash | déchaîner | Don't unleash the monster! | Ne déchaîne pas le monstre !
+overdo | en faire trop | Don't overdo it. | N'en fais pas trop.
+tumble | dégringoler | Prices will tumble. | Les prix vont dégringoler.
+horrify | horrifier | The bill will horrify you. | La facture va t'horrifier.
+irritate | irriter | Little noises irritate me. | Les petits bruits m'irritent.
+inhale | inspirer | Inhale slowly. | Inspire lentement.
+accustom | habituer | Accustom your ear to the accent. | Habitue ton oreille à l'accent.
+degrade | dégrader | Heat can degrade the battery. | La chaleur peut dégrader la batterie.` },
+{ titre: "Mots rares et savoureux", icone: "etoile", mots: `wretched | misérable, maudit | This wretched printer again! | Encore cette maudite imprimante !
+squeaky | grinçant | The door is squeaky. | La porte grince.
+crude | grossier, brut | It was a crude joke. | C'était une blague grossière.
+hasty | hâtif | Don't make a hasty decision. | Ne prends pas de décision hâtive.
+treacherous | traître | The path is treacherous. | Le sentier est traître.
+sleazy | louche | It's a sleazy bar. | C'est un bar louche.
+shameful | honteux | It's a shameful waste. | C'est un gâchis honteux.
+hearty | copieux, chaleureux | We had a hearty breakfast. | On a pris un petit-déjeuner copieux.
+hateful | haineux | She got hateful messages. | Elle a reçu des messages haineux.
+erratic | irrégulier, imprévisible | The Wi-Fi is erratic. | Le Wi-Fi est capricieux.
+demented | cinglé | He laughed like a demented clown. | Il riait comme un clown cinglé.
+heinous | odieux (crime) | It was a heinous crime. | C'était un crime odieux.
+impeccable | impeccable | Her French is impeccable. | Son français est impeccable.
+flawless | sans défaut | It was a flawless performance. | C'était une prestation parfaite.
+grotesque | grotesque | The statue is grotesque. | La statue est grotesque.
+frail | frêle | My grandmother is frail. | Ma grand-mère est frêle.
+influential | influent | She's an influential journalist. | C'est une journaliste influente.
+youthful | jeune d'allure | He has a youthful face. | Il a un visage juvénile.
+ferocious | féroce | The dog looks ferocious. | Le chien a l'air féroce.
+wholesome | sain | It's a wholesome film for the family. | C'est un film sain pour toute la famille.` },
+{ titre: "Lieux, voyages et curiosités", icone: "monde", mots: `lagoon | lagon | We swam in the lagoon. | On a nagé dans le lagon.
+quarry | carrière (pierre) | It's an abandoned quarry. | C'est une carrière abandonnée.
+pasture | pâturage | The cows are in the pasture. | Les vaches sont au pâturage.
+bamboo | bambou | The house is made of bamboo. | La maison est en bambou.
+sailboat | voilier (US) | They live on a sailboat. | Ils vivent sur un voilier.
+airspace | espace aérien | The airspace is closed. | L'espace aérien est fermé.
+checkpoint | poste de contrôle | Stop at the checkpoint. | Arrêtez-vous au poste de contrôle.
+auditorium | auditorium | The auditorium was full. | L'auditorium était plein.
+rooftop | toit-terrasse | We had drinks on the rooftop. | On a pris un verre sur le toit.
+mirage | mirage | Is that a mirage? | C'est un mirage ?
+fossil | fossile | I found a fossil on the beach. | J'ai trouvé un fossile sur la plage.
+porcelain | porcelaine | It's a porcelain cup. | C'est une tasse en porcelaine.
+encyclopedia | encyclopédie | She's a walking encyclopedia. | C'est une encyclopédie vivante.
+clarinet | clarinette | He practises the clarinet. | Il travaille sa clarinette.
+hymn | cantique | They sang a hymn. | Ils ont chanté un cantique.
+quartet | quatuor | It's a jazz quartet. | C'est un quatuor de jazz.
+mascot | mascotte | The team's mascot is a goat. | La mascotte de l'équipe est une chèvre.
+catalog | catalogue (US) | Order it from the catalog. | Commande-le dans le catalogue.
+texture | texture | I don't like the texture. | Je n'aime pas la texture.
+timetable | horaires, emploi du temps | Check the timetable. | Vérifie les horaires.` },
 ];

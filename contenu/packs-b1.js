@@ -620,4 +620,84 @@ crystal | cristal | It's a crystal glass. | C'est un verre en cristal.
 stroll | flâner, balade | We took a stroll by the sea. | On a fait une balade au bord de la mer.
 stomp | taper du pied | Don't stomp on the floor! | Ne tape pas des pieds par terre !
 pillowcase | taie d'oreiller | The pillowcase is clean. | La taie d'oreiller est propre.` },
+{ titre: "Très courants, à ne pas rater", icone: "abc", mots: `social | social | He has no social life. | Il n'a pas de vie sociale.
+loss | perte | It's a big loss. | C'est une grande perte.
+particular | particulier | Nothing in particular. | Rien de particulier.
+period | période | It was a difficult period. | C'était une période difficile.
+image | image | It's bad for our image. | C'est mauvais pour notre image.
+conference | conférence | The conference is in Dublin. | La conférence est à Dublin.
+location | endroit, emplacement | The location is perfect. | L'emplacement est parfait.
+official | officiel | It's not official yet. | Ce n'est pas encore officiel.
+protection | protection | The cream gives good protection. | La crème protège bien.
+behavior | comportement (US) | His behavior was strange. | Son comportement était étrange.
+term | terme, trimestre | It's a technical term. | C'est un terme technique.
+mark | marque, note | I got a good mark. | J'ai eu une bonne note.
+plain | simple, uni | I like plain food. | J'aime la nourriture simple.
+chain | chaîne | The chain came off my bike. | La chaîne de mon vélo a sauté.
+competition | concours, concurrence | She won the competition. | Elle a gagné le concours.
+presence | présence | Your presence is important. | Ta présence est importante.
+century | siècle | It was built in the 12th century. | Il a été construit au XIIe siècle.
+successful | qui a réussi | She's a successful singer. | C'est une chanteuse à succès.
+checklist | liste de contrôle | Tick it on the checklist. | Coche-le sur la liste.
+craftsman | artisan | He's a real craftsman. | C'est un véritable artisan.` },
+{ titre: "Des noms pour tout dire", icone: "travail", mots: `contest | concours | I won a cooking contest. | J'ai gagné un concours de cuisine.
+fashion | mode | I don't follow fashion. | Je ne suis pas la mode.
+quality | qualité | The quality is excellent. | La qualité est excellente.
+title | titre | I forgot the title of the book. | J'ai oublié le titre du livre.
+division | division | They play in the first division. | Ils jouent en première division.
+standard | niveau, norme | The standard is high. | Le niveau est élevé.
+surface | surface | The surface is very smooth. | La surface est très lisse.
+role | rôle | It's a small role. | C'est un petit rôle.
+collection | collection | It's my stamp collection. | C'est ma collection de timbres.
+lack | manque | It's a lack of time. | C'est un manque de temps.
+kit | trousse, kit | Where's the first aid kit? | Où est la trousse de secours ?
+design | conception, design | I love the design. | J'adore le design.
+agreement | accord | We have an agreement. | On a un accord.
+comfort | confort, réconfort | I dress for comfort. | Je m'habille pour être à l'aise.
+trauma | traumatisme | He never got over the trauma. | Il ne s'est jamais remis de ce traumatisme.
+humor | humour (US) | He has no sense of humor. | Il n'a aucun sens de l'humour.
+procedure | procédure | It's the normal procedure. | C'est la procédure normale.
+solution | solution | There's always a solution. | Il y a toujours une solution.
+ceremony | cérémonie | The ceremony was short. | La cérémonie a été courte.
+lifespan | durée de vie | A dog's lifespan is short. | La vie d'un chien est courte.` },
+{ titre: "Quel adjectif ? (3)", icone: "couleur", mots: `specific | précis | Be more specific. | Sois plus précis.
+actual | réel, véritable | What's the actual cost? | Quel est le coût réel ?
+current | actuel | It's my current address. | C'est mon adresse actuelle.
+classic | classique | It's a classic mistake. | C'est une erreur classique.
+unknown | inconnu | The number is unknown. | Le numéro est inconnu.
+sore | douloureux | I've got sore feet. | J'ai mal aux pieds.
+noble | noble | It's a noble cause. | C'est une cause noble.
+unique | unique | Each piece is unique. | Chaque pièce est unique.
+complex | complexe | It's a complex problem. | C'est un problème complexe.
+fond | attaché à | I'm very fond of her. | Je l'aime beaucoup.
+critical | critique | The next hour is critical. | La prochaine heure est critique.
+tragic | tragique | It was a tragic mistake. | C'était une erreur tragique.
+permanent | permanent | It's a permanent job. | C'est un emploi permanent.
+upper | supérieur | It's on the upper floor. | C'est à l'étage supérieur.
+splendid | splendide | The weather was splendid. | Le temps était splendide.
+visual | visuel | I have a visual memory. | J'ai une mémoire visuelle.
+immediate | immédiat | We need immediate action. | Il faut agir immédiatement.
+instant | instantané | It's instant coffee. | C'est du café soluble.
+tense | tendu | You look tense. | Tu as l'air tendu.
+intense | intense | The heat was intense. | La chaleur était intense.` },
+{ titre: "De bouche à oreille", icone: "bulle", mots: `vision | vision | He has a clear vision of the future. | Il a une vision claire de l'avenir.
+identity | identité | Do you have proof of identity? | Vous avez une pièce d'identité ?
+activity | activité | It's a fun activity. | C'est une activité amusante.
+profile | profil | I like your profile picture. | J'aime ta photo de profil.
+production | production | Production has stopped. | La production s'est arrêtée.
+development | développement | It's a new development. | C'est du nouveau.
+existence | existence | He ignores my existence. | Il ignore mon existence.
+appearance | apparence | Appearance isn't everything. | L'apparence ne fait pas tout.
+core | cœur, noyau | It's the core of the problem. | C'est le cœur du problème.
+relation | rapport, relation | There's no relation between them. | Il n'y a aucun rapport entre eux.
+scale | échelle | On a scale of one to ten? | Sur une échelle de un à dix ?
+alternative | autre solution | We have no alternative. | On n'a pas d'autre solution.
+resource | ressource | Water is a precious resource. | L'eau est une ressource précieuse.
+discipline | discipline | It takes discipline. | Ça demande de la discipline.
+journal | journal intime, revue | I write in my journal. | J'écris dans mon journal.
+reunion | réunion, retrouvailles | It's a family reunion. | C'est une réunion de famille.
+proposal | proposition | I accept your proposal. | J'accepte ta proposition.
+tension | tension | You could feel the tension. | On sentait la tension.
+display | affichage, présentation | The display is broken. | L'écran ne marche plus.
+sequence | suite, séquence | The sequence is wrong. | L'ordre n'est pas bon.` },
 ];

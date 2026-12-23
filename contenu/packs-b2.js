@@ -660,4 +660,164 @@ gauge | jauge, évaluer | The gauge is on zero. | La jauge est à zéro.
 heap | tas | There's a heap of dirty clothes. | Il y a un tas de linge sale.
 emerge | émerger | The sun will emerge soon. | Le soleil va bientôt percer.
 hostess | hôtesse, maîtresse de maison | The perfect hostess never sits down. | L'hôtesse parfaite ne s'assoit jamais.` },
+{ titre: "Mots clés de l'actualité", icone: "argent", mots: `advance | avance, avancée | It's a great advance in medicine. | C'est une grande avancée en médecine.
+civil | civil | They fight for civil rights. | Ils se battent pour les droits civiques.
+status | statut | What's the status of the order? | Où en est la commande ?
+commission | commission | She works on commission. | Elle est payée à la commission.
+remote | éloigné, à distance | It's a remote village. | C'est un village isolé.
+entry | entrée, accès | No entry. | Entrée interdite.
+fraud | fraude | It's a case of fraud. | C'est une affaire de fraude.
+structure | structure | The structure is solid. | La structure est solide.
+transmission | transmission | We lost the transmission. | On a perdu la transmission.
+execution | exécution | The plan was good, the execution wasn't. | Le plan était bon, pas l'exécution.
+capacity | capacité | The room has a capacity of fifty. | La salle peut contenir cinquante personnes.
+institution | institution | This café is an institution. | Ce café est une institution.
+addition | ajout | He's a good addition to the team. | C'est une bonne recrue pour l'équipe.
+tobacco | tabac | They sell tobacco. | Ils vendent du tabac.
+sector | secteur | I work in the public sector. | Je travaille dans le secteur public.
+pursuit | poursuite, quête | It's the pursuit of happiness. | C'est la quête du bonheur.
+casualty | victime, blessé | There was only one casualty. | Il n'y a eu qu'un seul blessé.
+internal | interne | It's an internal problem. | C'est un problème interne.
+mutual | mutuel | The feeling is mutual. | C'est réciproque.
+brainchild | invention, idée (de quelqu'un) | The festival is her brainchild. | Le festival, c'est son idée.` },
+{ titre: "La tête et le cœur", icone: "gens", mots: `consciousness | conscience, connaissance | He lost consciousness. | Il a perdu connaissance.
+passage | passage | It's a passage from the Bible. | C'est un passage de la Bible.
+importance | importance | It's of no importance. | Ça n'a aucune importance.
+embrace | étreindre, accueillir | We must embrace change. | Il faut accueillir le changement.
+ego | ego | He has a huge ego. | Il a un ego énorme.
+gesture | geste | It was a kind gesture. | C'était un gentil geste.
+distract | distraire | Don't distract the driver. | Ne distrayez pas le conducteur.
+logical | logique | It's the logical choice. | C'est le choix logique.
+guidance | conseils, repères | I need some guidance. | J'ai besoin de conseils.
+regard | considérer | I regard him as a friend. | Je le considère comme un ami.
+ideal | idéal | It's the ideal place. | C'est l'endroit idéal.
+distress | détresse | The dog was in distress. | Le chien était en détresse.
+inspiration | inspiration | Where do you find inspiration? | Où trouves-tu l'inspiration ?
+confusion | confusion | There was some confusion. | Il y a eu un malentendu.
+satisfaction | satisfaction | He smiled with satisfaction. | Il a souri de satisfaction.
+intimate | intime | It was an intimate dinner. | C'était un dîner intime.
+tolerate | tolérer | I won't tolerate this. | Je ne tolérerai pas ça.
+attraction | attraction, attirance | It's the main attraction. | C'est l'attraction principale.
+conscious | conscient | Is she conscious? | Elle est consciente ?
+psychological | psychologique | The barrier is psychological. | La barrière est psychologique.` },
+{ titre: "Verbes à garder sous la main", icone: "action", mots: `assign | attribuer | They will assign you a seat. | On va vous attribuer une place.
+establish | établir | We need to establish the facts. | Il faut établir les faits.
+devote | consacrer | I devote an hour a day to English. | Je consacre une heure par jour à l'anglais.
+advertise | faire de la publicité | They advertise on the radio. | Ils font de la pub à la radio.
+suspend | suspendre | They can suspend your account. | Ils peuvent suspendre ton compte.
+rely | compter (sur) | You can rely on me. | Tu peux compter sur moi.
+oppose | s'opposer à | I oppose this project. | Je m'oppose à ce projet.
+classify | classer | How do you classify them? | Comment les classes-tu ?
+reject | rejeter | They might reject my offer. | Ils pourraient rejeter mon offre.
+pursue | poursuivre | She wants to pursue a career in art. | Elle veut faire carrière dans l'art.
+authorize | autoriser | I can't authorize that. | Je ne peux pas autoriser ça.
+entertain | divertir, recevoir | He knows how to entertain children. | Il sait divertir les enfants.
+eliminate | éliminer | Let's eliminate the errors. | Éliminons les erreurs.
+occupy | occuper | They occupy the whole floor. | Ils occupent tout l'étage.
+resent | en vouloir de | I resent that remark. | Je n'apprécie pas cette remarque.
+satisfy | satisfaire | You can't satisfy everyone. | On ne peut pas satisfaire tout le monde.
+promote | promouvoir | They want to promote her. | Ils veulent lui donner une promotion.
+demonstrate | démontrer | Let me demonstrate. | Laissez-moi vous montrer.
+select | sélectionner | Select a language. | Sélectionnez une langue.
+condemn | condamner (critiquer) | They condemn the attack. | Ils condamnent l'attaque.` },
+{ titre: "Vocabulaire du technicien", icone: "techno", mots: `internet | internet | The internet is slow today. | Internet est lent aujourd'hui.
+monitor | écran, surveiller | My monitor is blank. | Mon écran est tout noir.
+setup | installation, configuration | The setup takes ten minutes. | L'installation prend dix minutes.
+hack | pirater, astuce | Someone tried to hack my account. | On a essayé de pirater mon compte.
+disk | disque (dur) | The disk is full. | Le disque est plein.
+click | cliquer | Click here to continue. | Clique ici pour continuer.
+tech | techno, technicien (familier) | He works in tech. | Il travaille dans la tech.
+static | parasites ; statique | I can only hear static. | Je n'entends que des parasites.
+audio | audio | The audio is out of sync. | Le son est décalé.
+instrument | instrument | It's a precise instrument. | C'est un instrument précis.
+method | méthode | It's an old method. | C'est une vieille méthode.
+overhead | au-dessus de la tête | The cables run overhead. | Les câbles passent au-dessus.
+mode | mode | Switch to silent mode. | Passe en mode silencieux.
+override | passer outre | I can override the system. | Je peux forcer le système.
+virtual | virtuel | It's a virtual meeting. | C'est une réunion virtuelle.
+demo | démonstration | The demo crashed. | La démo a planté.
+mainframe | gros ordinateur central | The bank still uses a mainframe. | La banque utilise encore un gros ordinateur central.
+gateway | passerelle | The gateway doesn't answer. | La passerelle ne répond pas.
+hardcore | pur et dur | He's a hardcore gamer. | C'est un joueur pur et dur.
+log | journal, bûche | Check the server log. | Regarde le journal du serveur.` },
+{ titre: "Enquête et suspense", icone: "loi", mots: `fingertip | bout du doigt | I burned my fingertip. | Je me suis brûlé le bout du doigt.
+investigator | enquêteur | The investigator took notes. | L'enquêteur prenait des notes.
+explosive | explosif | It's an explosive situation. | C'est une situation explosive.
+riot | émeute | The match ended in a riot. | Le match a fini en émeute.
+raid | descente, raid | The police raid started at dawn. | La descente de police a commencé à l'aube.
+ambush | embuscade | It was an ambush. | C'était une embuscade.
+assassin | assassin | The assassin escaped. | L'assassin s'est échappé.
+dynamite | dynamite | They used dynamite. | Ils ont utilisé de la dynamite.
+shotgun | fusil de chasse | The farmer has a shotgun. | Le fermier a un fusil de chasse.
+ammunition | munitions | They ran out of ammunition. | Ils n'avaient plus de munitions.
+crook | escroc | The mayor is a crook. | Le maire est un escroc.
+bounty | prime | There's a bounty on his head. | Sa tête est mise à prix.
+obsession | obsession | It became an obsession. | C'est devenu une obsession.
+fallout | retombées | We're still dealing with the fallout. | On gère encore les retombées.
+seizure | crise (convulsions), saisie | She had a seizure. | Elle a fait une crise.
+menace | menace, danger | He's a menace on the road. | C'est un danger public au volant.
+payback | revanche | It's payback time! | C'est l'heure de la revanche !
+breach | faille, brèche | It's a security breach. | C'est une faille de sécurité.
+cuff | menotter ; manchette | Cuff him! | Menottez-le !
+lookout | guet | Be on the lookout for a blue van. | Guettez une camionnette bleue.` },
+{ titre: "Le marché et la table", icone: "repas", mots: `pie | tarte, tourte | I made an apple pie. | J'ai fait une tarte aux pommes.
+berry | baie | Pick each berry carefully. | Cueille chaque baie avec soin.
+plum | prune | The plum is sweet. | La prune est sucrée.
+mango | mangue | The mango isn't ripe. | La mangue n'est pas mûre.
+cocoa | cacao | I'd like a hot cocoa. | Je voudrais un chocolat chaud.
+ketchup | ketchup | He puts ketchup on everything. | Il met du ketchup partout.
+cheeseburger | cheeseburger | A cheeseburger and fries. | Un cheeseburger et des frites.
+oat | avoine | I drink oat milk. | Je bois du lait d'avoine.
+cider | cidre | Brittany is famous for its cider. | La Bretagne est connue pour son cidre.
+rum | rhum | There's rum in the cake. | Il y a du rhum dans le gâteau.
+chili | piment, chili | The chili burns my mouth. | Le piment me brûle la bouche.
+crop | culture, récolte | Wheat is the main crop. | Le blé est la culture principale.
+foam | mousse | I love the foam on my coffee. | J'adore la mousse sur mon café.
+herb | herbe aromatique | Basil is my favourite herb. | Le basilic est mon herbe préférée.
+turnip | navet | Peel the turnip. | Épluche le navet.
+dumpling | ravioli, boulette de pâte | I burnt the last dumpling. | J'ai brûlé le dernier ravioli.
+casserole | ragoût, gratin | It's a chicken casserole. | C'est un plat de poulet au four.
+salami | salami | One salami pizza. | Une pizza au salami.
+chickpea | pois chiche | There's one chickpea left. | Il reste un pois chiche.
+artichoke | artichaut | I love a good artichoke. | J'adore un bon artichaut.` },
+{ titre: "Un peu de tout (3)", icone: "etoile", mots: `section | rayon, partie | It's in the fruit section. | C'est au rayon fruits.
+birth | naissance | What's your date of birth? | Quelle est ta date de naissance ?
+reputation | réputation | The hotel has a bad reputation. | L'hôtel a mauvaise réputation.
+intelligence | intelligence | It takes some intelligence. | Il faut un peu d'intelligence.
+ability | capacité | He has the ability to win. | Il a la capacité de gagner.
+net | filet | The ball hit the net. | La balle a touché le filet.
+angle | angle | Try another angle. | Essaie un autre angle.
+slight | léger | I have a slight headache. | J'ai un léger mal de tête.
+delicate | délicat | It's a delicate subject. | C'est un sujet délicat.
+various | divers | There are various reasons. | Il y a diverses raisons.
+illusion | illusion | It's an optical illusion. | C'est une illusion d'optique.
+depth | profondeur | What's the depth of the lake? | Quelle est la profondeur du lac ?
+demonstration | manifestation, démonstration | The demonstration was peaceful. | La manifestation était pacifique.
+industrial | industriel | It's an industrial zone. | C'est une zone industrielle.
+logic | logique | I don't follow your logic. | Je ne suis pas ta logique.
+humiliate | humilier | Don't humiliate him. | Ne l'humilie pas.
+innocence | innocence | He proved his innocence. | Il a prouvé son innocence.
+insure | assurer (contrat) | I must insure my bike. | Je dois assurer mon vélo.
+fascinate | fasciner | Trains fascinate him. | Les trains le fascinent.
+accompany | accompagner | I'll accompany you. | Je t'accompagne.` },
+{ titre: "Un peu de tout (4)", icone: "etoile", mots: `overload | surcharge | It's a power overload. | C'est une surcharge électrique.
+index | index | Look in the index. | Regarde dans l'index.
+unidentified | non identifié | It's an unidentified object. | C'est un objet non identifié.
+abduct | enlever | Did aliens abduct you? | Des extraterrestres t'ont enlevé ?
+burrito | burrito | The burrito was huge. | Le burrito était énorme.
+sesame | sésame | It's a sesame bagel. | C'est un bagel au sésame.
+collective | collectif | It was a collective effort. | C'était un effort collectif.
+rational | rationnel | Let's be rational. | Soyons rationnels.
+contrast | contraste | The contrast is striking. | Le contraste est saisissant.
+enlighten | éclairer | Please enlighten me. | Éclaire ma lanterne.
+simmer | mijoter | Let it simmer for an hour. | Laisse mijoter une heure.
+hover | planer, rôder | Don't hover over me! | Ne reste pas sur mon dos !
+scrawny | tout maigre | A scrawny cat came to the door. | Un chat tout maigre est venu à la porte.
+fussy | pointilleux, difficile | I'm not fussy about food. | Je ne suis pas difficile pour manger.
+ludicrous | grotesque, absurde | The price is ludicrous. | Le prix est délirant.
+taxpayer | contribuable | The taxpayer pays in the end. | C'est le contribuable qui paie à la fin.
+gondola | gondole | We took a gondola in Venice. | On a pris une gondole à Venise.
+souk | souk | We got lost in the souk. | On s'est perdus dans le souk.
+hammock | hamac | He's asleep in the hammock. | Il dort dans le hamac.
+kiosk | kiosque | Buy a map at the kiosk. | Achète un plan au kiosque.` },
 ];

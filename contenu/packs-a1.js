@@ -281,4 +281,44 @@ ma'am | madame (US) | Yes, ma'am. | Oui, madame.
 nope | non (familier) | Are you hungry? — Nope. | Tu as faim ? — Nan.
 yum | miam | Yum, a cake! | Miam, un gâteau !
 beg your pardon | je vous demande pardon | I beg your pardon? | Je vous demande pardon ?` },
+{ titre: "Encore des mots très courants", icone: "abc", mots: `down | en bas, vers le bas | Sit down, please. | Assieds-toi, s'il te plaît.
+little | petit | I have a little dog. | J'ai un petit chien.
+into | dans (en entrant) | Come into the house. | Entre dans la maison.
+through | à travers | We walk through the park. | On traverse le parc.
+many | beaucoup de | I have many friends. | J'ai beaucoup d'amis.
+else | d'autre | What else? | Quoi d'autre ?
+lot | beaucoup | I like it a lot. | J'aime beaucoup ça.
+hard | dur, difficile | English isn't hard. | L'anglais, ce n'est pas dur.
+anyone | quelqu'un | Is anyone here? | Il y a quelqu'un ?
+word | mot | It's a new word. | C'est un nouveau mot.
+side | côté | It's on this side. | C'est de ce côté.
+front | avant, devant | The front door is open. | La porte de devant est ouverte.
+ahead | devant, tout droit | Go ahead! | Vas-y !
+sort | sorte, genre | It's a sort of soup. | C'est une sorte de soupe.
+across | de l'autre côté | The bank is across the street. | La banque est de l'autre côté de la rue.
+list | liste | I have a list. | J'ai une liste.
+example | exemple | Give me an example. | Donne-moi un exemple.
+someplace | quelque part (US) | Let's go someplace warm. | Allons quelque part où il fait chaud.
+anyplace | n'importe où (US) | Sit anyplace. | Assieds-toi n'importe où.
+hooray | hourra | Hooray, it's Friday! | Hourra, c'est vendredi !` },
+{ titre: "Autour de moi", icone: "gens", mots: `doctor | médecin | My doctor is nice. | Mon médecin est gentil.
+dream | rêve | It was a dream. | C'était un rêve.
+game | jeu | It's my favourite game. | C'est mon jeu préféré.
+tree | arbre | The tree is very tall. | L'arbre est très grand.
+gift | cadeau | It's a gift for you. | C'est un cadeau pour toi.
+ship | navire | The ship is in the port. | Le navire est dans le port.
+club | club | It's a book club. | C'est un club de lecture.
+prince | prince | The prince is on a horse. | Le prince est sur un cheval.
+bug | insecte (US) ; bogue | There's a bug in my tea! | Il y a un insecte dans mon thé !
+bell | cloche, sonnette | Ring the bell. | Sonne à la porte.
+pot | pot, casserole | The pot is hot. | La casserole est chaude.
+super | super | It's a super idea! | C'est une super idée !
+quick | rapide | It's a quick lunch. | C'est un déjeuner rapide.
+scary | qui fait peur | The film is scary. | Le film fait peur.
+daddy | papa | Daddy, come here! | Papa, viens ici !
+kitty | minou | Here, kitty! | Viens, minou !
+knight | chevalier | The knight has a red horse. | Le chevalier a un cheval rouge.
+snowball | boule de neige | Throw the snowball! | Lance la boule de neige !
+crayon | crayon de couleur (cire) | The crayon is green. | Le crayon est vert.
+teddy bear | ours en peluche | The baby loves his teddy bear. | Le bébé adore son ours en peluche.` },
 ];

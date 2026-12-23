@@ -480,4 +480,43 @@ grave | tombe | The grave is open! | La tombe est ouverte !
 moon | lune | The moon is full tonight. | La lune est pleine ce soir.
 eternal | éternel | It's eternal love. | C'est l'amour éternel.
 crystal ball | boule de cristal | I don't have a crystal ball. | Je n'ai pas de boule de cristal.` },
+{ titre: "Des mots qu'on entend partout", icone: "abc", mots: `control | contrôle | Everything is under control. | Tout est sous contrôle.
+attention | attention | Pay attention! | Fais attention !
+choice | choix | You have no choice. | Tu n'as pas le choix.
+sell | vendre | I want to sell my car. | Je veux vendre ma voiture.
+middle | milieu | He stood in the middle. | Il était au milieu.
+interest | intérêt | She shows no interest. | Elle ne montre aucun intérêt.
+pleasure | plaisir | With pleasure! | Avec plaisir !
+entire | entier | I ate the entire cake. | J'ai mangé le gâteau entier.
+age | âge | We're the same age. | On a le même âge.
+respect | respect | Show some respect! | Un peu de respect !
+public | public | It's a public garden. | C'est un jardin public.
+action | action | It's an action film. | C'est un film d'action.
+decision | décision | It's your decision. | C'est ta décision.
+drug | drogue, médicament | It's a new drug. | C'est un nouveau médicament.
+beauty | beauté | What a beauty! | Quelle beauté !
+trick | tour, ruse | I know a card trick. | Je connais un tour de cartes.
+pool | piscine | The pool is cold. | La piscine est froide.
+main | principal | This is the main road. | C'est la route principale.
+mail | courrier | You have mail. | Tu as du courrier.` },
+{ titre: "Petits gestes, petites actions", icone: "action", mots: `blow | souffler | Blow out the candles! | Souffle les bougies !
+bless | bénir | Bless you! | À tes souhaits !
+include | comprendre, inclure | Does it include breakfast? | Le petit-déjeuner est compris ?
+bust | casser (familier) | Don't bust the lock! | Ne casse pas la serrure !
+connect | connecter | I can't connect to the Wi-Fi. | Je n'arrive pas à me connecter au Wi-Fi.
+strip | bande | Cut a strip of paper. | Coupe une bande de papier.
+seal | phoque ; sceller | The seal eats fish. | Le phoque mange du poisson.
+shave | se raser | I shave every morning. | Je me rase tous les matins.
+flow | couler | Let the water flow. | Laisse couler l'eau.
+operate | faire marcher, opérer | Can you operate this machine? | Tu sais faire marcher cette machine ?
+stink | puer | Your shoes stink! | Tes chaussures puent !
+relieve | soulager | It will relieve the pain. | Ça va soulager la douleur.
+scrub | frotter, récurer | Scrub the bath. | Frotte la baignoire.
+weep | pleurer (soutenu) | Don't weep for me. | Ne pleure pas pour moi.
+divide | diviser | Divide the cake into six. | Coupe le gâteau en six.
+engage | s'engager, engager | Try to engage with people. | Essaie d'aller vers les gens.
+bathe | se baigner | We bathe in the lake. | On se baigne dans le lac.
+snatch | arracher | Don't snatch my phone! | Ne m'arrache pas mon téléphone !
+peck | picorer ; petit baiser | She gave me a peck on the cheek. | Elle m'a fait un petit bisou sur la joue.
+hiccup | hoquet | I have a hiccup! | J'ai le hoquet !` },
 ];
