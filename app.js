@@ -402,9 +402,11 @@
   // Les règles (fautes typiques de francophones) sont dans contenu/ecrit.js, les mots courants dans contenu/dico.js.
   const droit = (t) => t.replace(/[’‘`´]/g, "'").replace(/[“”]/g, '"');
   const compterMots = (t) => (t.match(/[A-Za-zÀ-ÿ0-9][\wÀ-ÿ'’-]*/g) || []).length;
-  let dico = null, dicoLecons = null, dicoRare = null;
+  let dico = null, dicoLecons = null, dicoRare = null, dicoTaille = "";
   function chargerDico() {
-    if (dico) return;
+    const taille = `${Object.keys(villesPretes).length}/${Q.filter((q) => q.lecons.some((l) => l.etapes)).length}/${Object.keys(D.cartes).length}`;
+    if (dico && taille === dicoTaille) return; // une autre ville s'est chargée depuis : ses mots comptent aussi
+    dicoTaille = taille;
     dicoLecons = new Set(); // les mots vus dans l'appli passent en premier dans les suggestions
     const voir = (t) => (String(t).toLowerCase().match(/[a-z]+/g) || []).forEach((m) => dicoLecons.add(m));
     Q.forEach((q) => q.lecons.forEach((l) => (l.etapes || []).forEach((e) => {
@@ -413,6 +415,7 @@
       if (e.type === "lecture") voir(e.en);
       if (e.type === "redaction") voir(e.modele);
     })));
+    Object.values(D.cartes).forEach((c) => { voir(c.en); voir(c.ex || ""); }); // et ceux du carnet (packs, histoires, vidéos)
     dicoRare = new Set((window.DICO_RARE || "").split(" ")); // reconnus, mais jamais proposés
     dico = new Set([...`${window.DICO || ""} ${window.DICO_PLUS || ""}`.split(" "), ...dicoLecons]);
   }

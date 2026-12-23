@@ -25,7 +25,11 @@
 - Vague 1 (faite) : 3 quartiers A1 (Café, Gare, Boutique), dans `contenu/quartiers.js`.
 - Vague 2 (faite) : toute la ville A1 : 8 quartiers, 40 leçons, 8 missions, 614 mots, test de niveau A1. Contenu compact dans `contenu/a1-*.js`.
 - Vague 3 (faite) : toute la ville A2 : 7 quartiers, 42 leçons, 7 missions, 840 mots (1 454 en tout), 21 petits textes à écrire, test de niveau A2. Contenu dans `contenu/a2-*.js` (voix des figurants dans `a2-base.js`).
-- Vagues suivantes : vague 4 = B1 (Harbourton), vague 5 = B2, etc. Grosses vagues : une ville entière à chaque fois.
+- Vague 4 (faite) : B1 Harbourton, 6 quartiers, 48 leçons, 1 056 mots. Vague 5 (faite) : B2 Brightwell, 6 quartiers, 48 leçons, 1 095 mots. Vague 6 (faite) : C1 Studio City, 5 quartiers, 40 leçons, 900 mots, puis le boss final et le test C1.
+- En tout : 33 quartiers, 218 leçons, 5 tests, 65 chapitres, 22 épisodes, le boss, 154 packs. **8 040 mots** : 4 505 dans les leçons, 455 dans les histoires, 3 080 dans les packs (compte donné par `outils/construire.mjs`, additionner les trois lignes).
+- **Histoires** (onglet, `histoires.js`) : « Level One », le roman (plan complet dans `ROMAN.md`, textes dans `contenu/roman-*.js`, un chapitre par jour), et « The Night Desk », la série à écouter (`contenu/serie-*.js`). Mots à toucher : traductions dans `contenu/lexique.js` (fabriqué ; compléter `outils/lexique-manuel.txt`). Boss final : `contenu/c1-studio.js`, épisode long sans texte, 70 % pour gagner.
+- **Packs de mots** (Révision, `packs.js`, `contenu/packs-*.js`) : 20 mots par thème, ouverts avec la ville du même niveau. Aucun mot déjà pris ailleurs, pas de variantes (work, works = 1).
+- **Mes séries** (`videos.js`) : une vidéo du téléphone avec ses sous-titres .srt ou .vtt. Rien n'est envoyé. Traductions : lexique + `contenu/dico-fr.js` (fabriqué).
 - **Vocabulaire : objectif 8 000 mots** (familles de mots). Repères : A1 ≈ 600, A2 ≈ 1 500, B1 ≈ 2 500, B2 ≈ 4 000, C1 ≈ 8 000. Ordre de fréquence : les 2 000 mots les plus courants d'abord.
 - **15 à 20 nouveaux mots par leçon, toujours dans une phrase** (jamais un mot isolé) : chaque mot a sa phrase d'exemple et sa traduction. Pas de doublon d'un mot entre deux leçons (le carnet est indexé par le mot anglais).
 - Grammaire expliquée simplement en français, avec une progression qui suit le CECRL, pas seulement « devine ».
@@ -97,6 +101,8 @@ Photos : `img/guides/emilie.jpg`, `manon.jpg`, `meghane.jpg`, `kira.jpg` (photos
 - Tout reste dans le téléphone (localStorage, clé `anglais`). Changement d'appareil : Réglages › Sauvegarde (fichier JSON).
 - Rappel du soir (20 h à 22 h, seulement si rien n'a été fait) : Réglages › Rappel du soir donne un code à mettre dans le secret GitHub `RAPPEL` ; `.github/workflows/rappel.yml` réveille le téléphone, `sw.js` décide d'afficher ou non.
 - Hébergé sur GitHub Pages (`.nojekyll` à la racine).
+- Contenu chargé ville par ville (`fichiers` dans `contenu/villes.js`). `contenu/sommaire.js`, `sommaire-histoires.js`, `lexique.js`, `dico-fr.js` et la liste de `sw.js` sont fabriqués par `node outils/construire.mjs --version` : ne pas les modifier à la main. Cette commande contrôle aussi tout le contenu.
+- Contrôles : `outils/jouer.mjs` (joue tout), `hors-ligne.mjs`, `rappel-test.mjs`, `videos-test.mjs`, `captures.mjs`. Mode d'emploi en tête de chaque fichier et dans `SUITE.md`.
 - Ajouter un quartier : une entrée dans `window.QUARTIERS_A1` (ou le fichier de sa ville), son id dans `quartiers` de la ville (`contenu/villes.js`) et le retirer de `prevus`, un bâtiment (`BATIMENTS`), un décor (`DECORS`) et un sol dégagé (`SOLS`) dans `dessins.js`, sa ligne dans `contenu/entrees.js`. Nouveau fichier de contenu : l'ajouter dans `index.html` ET dans `FICHIERS` de `sw.js`.
 
 ## Façon de travailler

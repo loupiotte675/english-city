@@ -67,4 +67,4 @@ Puis captures en 360 × 640 et 412 × 915, relecture de l'anglais, et envoi sur 
 - [x] Lecteur vidéo local avec sous-titres
 
 ### Fin
-- [ ] CLAUDE.md, README.md et SUITE.md à jour, bilan
+- [x] CLAUDE.md, README.md et SUITE.md à jour, bilan
