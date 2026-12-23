@@ -9,7 +9,7 @@ Apprendre l'anglais en explorant une ville, quartier par quartier, de A1 à C1. 
 - **Mes séries** : regarder une vidéo de son téléphone avec ses sous-titres (.srt, .vtt), ralentir, répéter une phrase, garder un mot. Rien n'est envoyé.
 - **Mode flemme** : 1 minute suffit pour garder sa chaîne. Pas de culpabilité si on rate un jour.
 - **Défi de la semaine** : un nouveau défi chaque semaine.
-- **Audio** : voix anglaise du téléphone, à écouter et réécouter (bouton lent).
+- **Audio** : de vraies voix enregistrées (Kokoro, niveau A1), la voix anglaise du téléphone en secours, à écouter et réécouter (bouton lent).
 - **Écrire** : des petits textes dès A2, corrigés dans le téléphone avec l'explication de chaque faute repérée.
 - **Parler** : des phrases à dire au micro, corrigées mot par mot (Chrome, avec internet), ou à l'écrit quand on ne peut pas parler.
 

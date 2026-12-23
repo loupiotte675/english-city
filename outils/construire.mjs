@@ -118,6 +118,20 @@ fs.writeFileSync(path.join(RACINE, "contenu/sommaire.js"), `// Fabriqué par out
 const suite = existe("outils/suite.mjs") ? await import("./suite.mjs") : null;
 const bilan = suite ? suite.controler({ window, charger, lire, existe, faute, alerte, vus, cle, plein, RACINE, G, VOIX, V, verifierEtape }) : {};
 
+// ───────────── Les voix : chaque texte dit à voix haute a son enregistrement (outils/voix.mjs) ─────────────
+const { textesDe } = await import("./voix-textes.mjs");
+for (const v of V) {
+  const f = `contenu/voix-${v.id.toLowerCase()}.js`; if (!existe(f)) continue; charger(f);
+  const { paquets } = window.VOIX_ENREGISTREES[v.id], la = new Set(); let octets = 0;
+  Object.entries(paquets).forEach(([nom, p]) => {
+    const t = Object.entries(p.sons).reduce((a, [voix, l]) => a + l.split("\n").reduce((b, x) => { const k = x.lastIndexOf("|"); la.add(`${voix}|${x.slice(0, k)}`); return b + +x.slice(k + 1); }, 0), 0);
+    if (!existe(`voix/${p.fichier}`) || fs.statSync(path.join(RACINE, "voix", p.fichier)).size !== p.octets || t !== p.octets) faute(f, `fichier de sons absent ou abîmé : ${nom}`); octets += p.octets;
+  });
+  const manque = textesDe(v.id).textes.filter((t) => !la.has(`${t.voix}|${t.cle}`));
+  if (manque.length) faute("voix", `${manque.length} phrase(s) ${v.id} sans enregistrement (node outils/voix.mjs ${v.id}) : ${manque.slice(0, 5).map((t) => t.texte).join(" / ")}`);
+  bilan[`voix ${v.id}`] = `${la.size} phrases, ${(octets / 1e6).toFixed(1)} Mo`;
+}
+
 // ───────────── Le service worker : tous les fichiers de l'appli ─────────────
 const parcourir = (d) => fs.readdirSync(path.join(RACINE, d), { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? parcourir(`${d}/${f.name}`) : [`${d}/${f.name}`]));
 const fichiers = ["./", "index.html", "style.css", ...fs.readdirSync(RACINE).filter((f) => /\.js$/.test(f) && f !== "sw.js").sort(), ...parcourir("contenu").sort(), "manifest.webmanifest", ...parcourir("polices").sort(), ...parcourir("icones").sort(), ...parcourir("img/guides/entier").sort()];

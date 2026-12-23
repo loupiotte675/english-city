@@ -3,11 +3,12 @@
 //   node outils/jouer.mjs bureau appels   seulement ces quartiers
 //   node outils/jouer.mjs B1              seulement cette ville (avec son test, ses chapitres et ses épisodes)
 //   node outils/jouer.mjs roman-A1 serie-B1   seulement ces histoires
+//   node outils/jouer.mjs A1 --son        pareil avec le son : signale chaque texte dit à voix haute, ou à toucher, qui n'a pas d'enregistrement
 // Vérifie : fin atteinte, 100 % possible, aucune erreur, rien ne dépasse de l'écran (360 px).
 import { createRequire } from "node:module";
 import { serveur } from "./serveur.mjs";
 const { chromium } = createRequire(import.meta.url)("playwright");
-const filtre = process.argv.slice(2);
+const son = process.argv.includes("--son"), filtre = process.argv.slice(2).filter((x) => x !== "--son"), dits = new Set();
 const { url, fermer } = await serveur();
 const nav = await chromium.launch();
 const soucis = []; let n = 0, liste = null;
@@ -21,17 +22,25 @@ await page.addInitScript(() => {
   const vrai = window.setTimeout; window.setTimeout = (f, ms, ...a) => vrai(f, ms > 1500 ? ms : (ms || 0) / 30, ...a); // les pauses passent vite
   localStorage.setItem("anglais", JSON.stringify({ reglages: { muet: true, sons: false } }));
 });
+if (son) await page.exposeFunction("__dit", (x) => dits.add(x));
 await page.goto(url); await page.waitForSelector(".ville");
 // Tout est ouvert : on fait comme si tout était déjà réussi.
-await page.evaluate(() => {
-  const D = { roman: { debut: "2020-01-01", lus: Object.fromEntries(window.INFO_HISTOIRES.roman.map((c, i) => [i + 1, "2020-01-01"])), taille: 19 }, serie: { vus: Object.fromEntries(window.INFO_HISTOIRES.serie.map((c, i) => [i + 1, "2020-01-01"])) }, lecons: {}, missions: {}, tests: {}, jours: ["2026-01-01"], reglages: { muet: true, sons: false }, vu: {} };
+await page.evaluate((muet) => {
+  const D = { roman: { debut: "2020-01-01", lus: Object.fromEntries(window.INFO_HISTOIRES.roman.map((c, i) => [i + 1, "2020-01-01"])), taille: 19 }, serie: { vus: Object.fromEntries(window.INFO_HISTOIRES.serie.map((c, i) => [i + 1, "2020-01-01"])) }, lecons: {}, missions: {}, tests: {}, jours: ["2026-01-01"], reglages: { muet, sons: false }, vu: {} };
   window.__contenu.forEach((q) => { q.lecons.forEach((l) => { D.lecons[l.id] = { score: 100 }; }); D.missions[q.id] = {}; });
   window.VILLES.forEach((v) => { D.tests[v.id] = { score: 80 }; });
   sessionStorage.setItem("tout", JSON.stringify(D));
-});
+}, !son);
 await page.addInitScript(() => { const t = sessionStorage.getItem("tout"); if (t) localStorage.setItem("anglais", t); });
 await page.reload(); await page.waitForSelector(".ville");
-await page.evaluate(() => {
+if (son) await page.evaluate(async () => { // chaque phrase est « dite » d'un coup, et notée si elle n'a pas d'enregistrement
+  await window.SONS.pret; const vus = new Set();
+  window.__noter = (texte, voix) => { const k = `${voix}|${texte}`; if (vus.has(k)) return; vus.add(k); window.__dit(`${window.SONS.connaitVoix(texte, voix) ? "bon" : window.SONS.connait(texte) ? "autre" : "RIEN"}|${k}`); };
+  window.SONS.jouer = (texte, voix, o) => { window.__noter(texte, voix); setTimeout(() => { o.debut(); setTimeout(o.fin); }); };
+  const voir = (el) => { if (el.nodeType === 1) [el, ...el.querySelectorAll("[data-dire]")].forEach((x) => { if (x.dataset.dire) window.__noter(x.dataset.dire, x.dataset.guide || "kira"); }); };
+  new MutationObserver((l) => l.forEach((m) => m.addedNodes.forEach(voir))).observe(document.body, { childList: true, subtree: true });
+});
+await page.evaluate((son) => {
   const $ = (s) => document.querySelector(s), dort = (ms) => new Promise((r) => { const c = new MessageChannel(); if (ms) return setTimeout(r, ms * 30); c.port1.onmessage = r; c.port2.postMessage(0); });
   const attendre = async (s, quoi) => { for (let i = 0; i < 600; i++) { const e = typeof s === "string" ? $(s) : s(); if (e) return e; await dort(5); } throw new Error("rien trouvé : " + quoi + " " + s); };
   const ecrire = (el, t) => { el.value = t; el.dispatchEvent(new Event("input", { bubbles: true })); };
@@ -42,7 +51,8 @@ await page.evaluate(() => {
     const saisir = async (t) => { ecrire(await attendre("#saisie"), t); (await attendre("#verifier")).click(); };
     if (e.type === "qcm" || e.type === "ecoute") $(`.choix-b[data-i="${e.bonne}"]`).click();
     else if (e.type === "ecrire" || e.type === "trou") await saisir(e.reponses[0]);
-    else if (e.type === "dictee" || e.type === "parler") { (await attendre("#cacher")).click(); await saisir(e.en); }
+    else if (son && e.type === "dictee") await saisir(e.en);
+    else if (e.type === "dictee" || e.type === "parler") { if (son && $("#autre")) $("#autre").click(); (await attendre("#cacher")).click(); await saisir(e.en); }
     else if (e.type === "ordre") { for (const m of e.mots) [...document.querySelectorAll(".reserve .tuile:not(.prise)")].find((t) => t.textContent === m).click(); $("#verifier").click(); }
     else if (e.type === "paires") e.paires.forEach((p, i) => { $(`.paire[data-cote=en][data-i="${i}"]`).click(); $(`.paire[data-cote=fr][data-i="${i}"]`).click(); });
     else if (e.type === "redaction") { ecrire($("#texte"), e.modele); $("#corriger").click(); const f = [...document.querySelectorAll(".fautes li")].map((x) => x.textContent); if (f.length) throw new Error(`fausse alerte sur le modèle « ${e.titre} » : ${f.join(" / ")}`); (await attendre("#ok")).click(); return; }
@@ -78,7 +88,7 @@ await page.evaluate(() => {
     }
     await attendre(".fin, .scene-fin", "fin de mission"); return large.slice();
   };
-});
+}, son);
 await page.evaluate(() => {
   window.__test = async (niveau) => {
     await window.__chargerVille(niveau); document.querySelector("#app").innerHTML = ""; window.__serie = null; location.hash = `#/test/${niveau}`;
@@ -96,6 +106,10 @@ await page.evaluate(() => { // les histoires : un chapitre ou un épisode du dé
     const bouton = await attendre(type === "roman" ? "#pr-fin" : "#ep-suite"); if (document.documentElement.scrollWidth > innerWidth + 1) large.push(`${type} ${n}`);
     const mots = document.querySelectorAll(".m"); if (mots.length < 50) throw new Error("pas de mots à toucher"); mots[20].click(); await attendre(".mot-panneau .mp-fr");
     if (type === "roman" && !document.querySelector(".m.neuf")) throw new Error("aucun mot nouveau souligné");
+    if (window.__noter && type === "roman") { // tout le chapitre écouté, puis chaque mot touché
+      document.querySelector("#mp-fermer").click(); const b = document.querySelector("#pr-jouer"); b.click(); await attendre(".lu-la"); while (/Pause/.test(b.textContent)) await new Promise((r) => setTimeout(r, 100));
+      document.querySelectorAll(".m").forEach((m) => window.__noter(m.textContent, "theo"));
+    }
     bouton.click(); while (!window.__serie) await new Promise((r) => setTimeout(r, 50));
     for (const e of window.__serie) await window.__etape(e, `${type} ${n}`);
     if (type === "episode") (await attendre('.page-serie[data-etape="3"] #ep-suite')).click();
@@ -126,5 +140,10 @@ await contexte.close();
 await Promise.all(Array.from({ length: 4 }, onglet));
 await nav.close(); fermer();
 console.log(`${n} leçons, missions et tests joués jusqu'au bout.`);
+if (son) {
+  const par = (k) => [...dits].filter((x) => x.startsWith(k)).map((x) => x.slice(k.length + 1)), rien = par("RIEN"), autre = par("autre");
+  console.log(`${dits.size} textes à voix haute : ${par("bon").length} avec leur voix, ${autre.length} dits par une autre voix enregistrée, ${rien.length} sans enregistrement.`);
+  if (autre.length) console.log("  autre voix, par exemple :", autre.slice(0, 5).join(" · ")); rien.forEach((x) => soucis.push(`sans enregistrement : ${x}`));
+}
 if (soucis.length) { console.error(`${soucis.length} souci(s) :`); [...new Set(soucis)].slice(0, 40).forEach((s) => console.error("  ✗", s)); process.exit(1); }
 console.log("Aucun souci.");

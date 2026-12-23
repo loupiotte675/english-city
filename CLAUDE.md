@@ -41,7 +41,7 @@
 - Simulateur de situations : vraies conversations à choix et à écrire (commander, réserver, se plaindre, appeler un support…) : ce sont les missions.
 - Chaque notion est expliquée simplement en français, comme à un enfant de 11 ans, avec un exemple de la vie courante.
 - Je trouve les réponses moi-même (écrire, dictée, remettre dans l'ordre, compléter) au lieu de recopier.
-- Audio : voix de synthèse anglaise du téléphone (speechSynthesis), toujours réécoutable, avec un bouton « lent ».
+- Audio : de vraies voix enregistrées (A1 fait, voir « Les voix »), la synthèse du téléphone (speechSynthesis) en secours. Toujours réécoutable, avec un bouton « lent ».
 - **Mode silencieux** (haut-parleur à l'accueil, dans les leçons et missions, et Réglages) : je ne peux pas toujours parler ni écouter. Tout doit rester faisable sans son ni micro : tout nouvel exercice d'écoute ou de parole a sa version à lire ou à écrire (`muet()` dans app.js ; `muet: { consigne, texte }` sur une étape si le texte seul donnerait la réponse).
 - Révision du vocabulaire façon Anki, mais en jeu (répétition espacée, boîtes 0 à 7, intervalles 0-1-2-4-8-16-32-64 jours). Les mots d'une leçon entrent dans le carnet quand on la termine. Plus un mot est connu, plus l'exercice demande de le produire soi-même.
 - Les exercices ratés reviennent une fois à la fin de la leçon.
@@ -70,6 +70,16 @@ Photos : `img/guides/emilie.jpg`, `manon.jpg`, `meghane.jpg`, `kira.jpg` (photos
 - Où : à l'entrée d'un quartier (bulle en anglais avec la traduction, bouton « Entrer », une seule fois par quartier et par jour, un appui pour passer), au début et à la fin d'une mission. Jamais dans les exercices : là, le rond avec le visage.
 - La bulle ne touche jamais ses cheveux, ses pieds sont sur le sol, rien derrière ses jambes (`SOLS` dans `dessins.js` : objets sur les côtés seulement). Ombre douce, légère respiration, petit rebond à l'arrivée, rien de plus : pas de clignement sur ces images. Beau en 360 × 640 comme en 412 × 915.
 - Crédit : « images créées par IA, ne représentent personne » ; pour Kira : « images fournies par le propriétaire de l'appli » (`credits.js`). Toutes les images sont là.
+
+## Les voix
+- Enregistrées avec **Kokoro** (kokoro-onnx, vitesse 0,95), une voix par personnage, **toujours la même** : Émilie bf_emma, Manon bf_isabella, Méghane af_heart, Kira bf_alice, Tom bm_george. Les figurants ont une voix différente des guides, homme ou femme selon le personnage ; accents irlandais et australien : une voix britannique. Liste complète : `KOKORO` dans `outils/voix.mjs`.
+- **Nouveau texte ou texte modifié dans une ville enregistrée : lancer `node outils/voix.mjs A1`** (n'enregistre que ce qui a changé), puis `construire.mjs`, qui refuse s'il manque un son. Installation de Kokoro : en tête de `outils/voix.mjs`. Le modèle ne va jamais dans le dépôt.
+- Le texte affiché ne change jamais pour la voix : les corrections de prononciation (« Emily » pour Émilie, « Megan » pour Méghane, live, close, £…) sont dans `aDire` et `SONS` de `outils/voix.mjs`.
+- `outils/voix-textes.mjs` trouve tout ce qui se dit à voix haute. Nouvel endroit où l'appli parle : l'ajouter là, et passer par `prononcer`, `dire` ou `direSuite` (app.js), jamais par speechSynthesis en direct.
+- Sons : Opus mono 24 kbit/s, même volume, un fichier par quartier, par chapitre et par groupe de packs dans `voix/`, index dans `contenu/voix-a1.js` (fabriqués, ne pas modifier à la main). `voix.js` les choisit et les joue : la bonne voix, sinon la même phrase par une autre, sinon le téléphone. Un dialogue ou un chapitre pas enregistré en entier (A2 et plus) reste tout entier à la voix du téléphone.
+- Cache à part, `anglais-voix`, gardé d'une version à l'autre : le quartier en cours d'abord, le reste en arrière-plan.
+- Nouvelle ville : `node outils/voix.mjs A2`, ajouter `"a2"` dans `NIVEAUX` de `voix.js`, et les figurants dans `KOKORO`.
+- Contrôles : `node outils/jouer.mjs A1 --son` (aucun texte sans son) et `node outils/voix-test.mjs` (écoute réelle, avec et sans internet).
 
 ## La motivation
 - Mode flemme : 1 minute (4 cartes, ou 3 mots si le carnet est vide), et la journée compte.
@@ -103,7 +113,7 @@ Photos : `img/guides/emilie.jpg`, `manon.jpg`, `meghane.jpg`, `kira.jpg` (photos
 - Rappel du soir (20 h à 22 h, seulement si rien n'a été fait) : Réglages › Rappel du soir donne un code à mettre dans le secret GitHub `RAPPEL` ; `.github/workflows/rappel.yml` réveille le téléphone, `sw.js` décide d'afficher ou non.
 - Hébergé sur GitHub Pages (`.nojekyll` à la racine).
 - Contenu chargé ville par ville (`fichiers` dans `contenu/villes.js`). `contenu/sommaire.js`, `sommaire-histoires.js`, `lexique.js`, `dico-fr.js` et la liste de `sw.js` sont fabriqués par `node outils/construire.mjs --version` : ne pas les modifier à la main. Cette commande contrôle aussi tout le contenu.
-- Contrôles : `outils/jouer.mjs` (joue tout), `hors-ligne.mjs`, `rappel-test.mjs`, `videos-test.mjs`, `captures.mjs`. Mode d'emploi en tête de chaque fichier et dans `SUITE.md`.
+- Contrôles : `outils/jouer.mjs` (joue tout), `voix-test.mjs`, `hors-ligne.mjs`, `rappel-test.mjs`, `videos-test.mjs`, `captures.mjs`. Mode d'emploi en tête de chaque fichier et dans `SUITE.md`.
 - Ajouter un quartier : une entrée dans `window.QUARTIERS_A1` (ou le fichier de sa ville), son id dans `quartiers` de la ville (`contenu/villes.js`) et le retirer de `prevus`, un bâtiment (`BATIMENTS`), un décor (`DECORS`) et un sol dégagé (`SOLS`) dans `dessins.js`, sa ligne dans `contenu/entrees.js`. Nouveau fichier de contenu : l'ajouter dans `index.html` ET dans `FICHIERS` de `sw.js`.
 
 ## Façon de travailler

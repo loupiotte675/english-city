@@ -4,6 +4,7 @@
 window.HISTOIRES = (A) => {
   "use strict";
   const { $, $$, esc, G, VOIX, ICONE, iso, ecart, route, bip, muet } = A;
+  const { enPhrases, couperChapitre } = window.TEXTES_VOIX;
   const francais = (t) => esc(t).replace(/ ([!?:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0"); // jamais un « ? » tout seul à la ligne
   const app = $("#app"), INFO = window.INFO_HISTOIRES || { roman: [], serie: [] };
   const NIVEAUX = ["A1", "A2", "B1", "B2", "C1"];
@@ -102,7 +103,6 @@ window.HISTOIRES = (A) => {
     for (const m of texte.matchAll(re)) { s += mot(texte.slice(i, m.index)) + `<span class="m neuf">${esc(m[0])}</span>`; i = m.index + m[0].length; }
     return s + mot(texte.slice(i));
   }
-  const enPhrases = (t) => t.split(/(?<=[.!?…](?:["”]|\s?»)?)\s+(?!»)/);
   const ranger = (m, ex, exfr) => { // un mot touché rejoint le carnet, avec la phrase où on l'a trouvé
     const D = A.D(); if (D.cartes[m.en]) return false;
     D.cartes[m.en] = { en: m.en, fr: m.fr, ex: m.ex || ex || "", exfr: m.exfr || exfr || "", q: "", boite: 0, prochaine: iso(), vues: 0, ok: 0 }; A.sauver(); return true;
@@ -136,20 +136,24 @@ window.HISTOIRES = (A) => {
   let enLecture = null;
   function lecteurVoix(morceaux, { vitesse = 1, change, fini, debut = 0 }) {
     let i = Math.max(0, Math.min(debut, morceaux.length - 1)), joue = false, jeton = 0, lent = false;
-    const dire = () => {
-      if (!A.synth || muet()) return; const t = ++jeton; A.synth.cancel();
-      const m = morceaux[i], u = A.enonce(m.texte, m.voix, false, A.D().reglages.vitesse * (m.allure || vitesse) * (lent ? 0.68 : 1));
-      u.onend = () => { if (t !== jeton || !joue) return; if (i < morceaux.length - 1) { i++; change(i, true); dire(); } else { joue = false; i = 0; change(-1, false); if (fini) fini(); } };
-      u.onerror = (ev) => { if (t === jeton && joue && ev.error !== "interrupted" && ev.error !== "canceled") { joue = false; change(i, false); } };
-      A.synth.speak(u);
+    const dire = async () => {
+      if (muet()) return; const t = ++jeton; A.taire(); await window.SONS.pret; if (t !== jeton || !joue) return;
+      const m = morceaux[i], telephone = A.auTelephone(morceaux), arrete = () => { if (t === jeton && joue) { joue = false; change(i, false); } };
+      A.prononcer(m.texte, m.voix, { vitesse: A.D().reglages.vitesse * (m.allure || vitesse) * (lent ? 0.68 : 1), telephone,
+        fin: () => {
+          if (t !== jeton || !joue) return;
+          if (i >= morceaux.length - 1) { joue = false; i = 0; change(-1, false); if (fini) fini(); return; }
+          setTimeout(() => { if (t !== jeton || !joue) return; i++; change(i, true); if (t === jeton && joue) dire(); }, telephone ? 0 : A.PAUSE);
+        },
+        coupe: arrete, remplace: arrete });
     };
     const L = {
-      jouer(k) { if (!A.synth) return A.toast("Pas de voix sur ce téléphone. Installe « Synthèse vocale Google » dans le Play Store."); if (k !== undefined) i = k; joue = true; change(i, true); dire(); },
-      pause() { joue = false; jeton++; if (A.synth) A.synth.cancel(); change(i, false); },
+      jouer(k) { if (A.sansVoix()) return; if (k !== undefined) i = k; joue = true; change(i, true); dire(); },
+      pause() { joue = false; jeton++; A.taire(); change(i, false); },
       bascule() { if (joue) L.pause(); else L.jouer(); },
       reculer(n = 1) { i = Math.max(0, i - n); if (joue) L.jouer(i); else change(i, false); },
       lent(x) { lent = x; if (joue) dire(); },
-      arret() { joue = false; jeton++; if (A.synth) A.synth.cancel(); enLecture = null; },
+      arret() { joue = false; jeton++; A.taire(); enLecture = null; },
       get enCours() { return joue; }, get position() { return i; },
     };
     if (enLecture) enLecture.arret(); enLecture = L; return L;
@@ -174,11 +178,6 @@ window.HISTOIRES = (A) => {
   }
 
   // ───────────── Écran : un chapitre ─────────────
-  // Le texte brut : paragraphes séparés par une ligne vide, « = » pour la traduction, « > » pour l'écran vert.
-  const couperChapitre = (t) => t.trim().replace(/"([^"\n]*)"/g, "“$1”").split(/\n\s*\n/).map((bloc) => {
-    const l = bloc.split("\n").map((x) => x.trim()).filter(Boolean), en = l.filter((x) => x[0] !== "="), fr = l.filter((x) => x[0] === "=").map((x) => x.slice(1).trim()).join(" ");
-    const ecran = en.every((x) => x[0] === ">"); return { ecran, en: ecran ? en.map((x) => x.slice(1).trim()) : [en.join(" ")], fr };
-  });
   const chapitre = (n) => { const c = INFO.roman[n - 1]; return c && { ...(window.ROMAN[c.niveau][n - 1 - INFO.roman.findIndex((x) => x.niveau === c.niveau)]), niveau: c.niveau, min: c.min }; };
   function ecranChapitre(num) {
     const n = +num, r = roman(), info = INFO.roman[n - 1];

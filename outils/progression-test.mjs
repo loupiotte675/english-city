@@ -118,7 +118,7 @@ const partir = async (d) => { const c = await nouveau(), p = await ouvrir(c); aw
     ok(`${k} : l'écoute continue à la même réplique (${la} → ${apres})`, la > 3 && l > 0 && apres >= la && apres < la + 8);
   }
   await aller(p, "#/"); ok("l'accueil propose de reprendre le boss", tout && /Reprendre/.test(await p.textContent(".cs-tag")));
-  await aller(p, "#/roman/1"); await p.click("#pr-jouer"); await p.waitForTimeout(700); await p.click("#pr-jouer"); await p.waitForTimeout(400); const s1 = (await suivi(p, "roman/1")).ecoute; p = await rouvrir(c, p, "#/roman/1");
+  await aller(p, "#/roman/1"); await p.click("#pr-jouer"); await p.waitForFunction(() => { const x = JSON.parse(localStorage.getItem("anglais-encours") || "{}"); return JSON.stringify(x).match(/"ecoute":([3-9])/); }, null, { timeout: 30000 }); await p.click("#pr-jouer"); /* de vraies voix, à leur vraie vitesse */ await p.waitForTimeout(400); const s1 = (await suivi(p, "roman/1")).ecoute; p = await rouvrir(c, p, "#/roman/1");
   ok("le chapitre écouté propose « Reprendre l'écoute »", s1 > 2 && /Reprendre l'écoute/.test(await p.textContent("#pr-jouer"))); await p.click("#pr-jouer"); await p.waitForTimeout(150); const s2 = (await suivi(p, "roman/1")).ecoute; ok(`et repart de la même phrase (${s1} → ${s2})`, s2 >= s1 && s2 < s1 + 8);
   await c.close();
 }

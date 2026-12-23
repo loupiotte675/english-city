@@ -1,19 +1,22 @@
 // Hors ligne : tout le code, les polices et les images sont mis en cache à l'installation.
 // Change VERSION à chaque mise à jour de l'appli pour que le téléphone la récupère.
-const VERSION = "anglais-v53";
+const VERSION = "anglais-v54";
 const ETAT = "anglais-etat"; // dernier jour pratiqué, écrit par l'appli pour le rappel du soir
+const VOIX = "anglais-voix"; // les voix enregistrées (voix.js les range elle-même) : gardées d'une version à l'autre
 const FICHIERS = [ // liste écrite par outils/construire.mjs
   "./",
   "index.html",
   "style.css",
   "app.js",
   "credits.js",
+  "decoupe.js",
   "dessins.js",
   "histoires.js",
   "lecons.js",
   "packs.js",
   "progression.js",
   "videos.js",
+  "voix.js",
   "contenu/a1-base.js",
   "contenu/a1-quartiers-1.js",
   "contenu/a1-quartiers-2.js",
@@ -71,6 +74,7 @@ const FICHIERS = [ // liste écrite par outils/construire.mjs
   "contenu/sommaire-histoires.js",
   "contenu/sommaire.js",
   "contenu/villes.js",
+  "contenu/voix-a1.js",
   "manifest.webmanifest",
   "polices/fredoka.woff2",
   "polices/nunito.woff2",
@@ -101,7 +105,7 @@ self.addEventListener("install", (e) => {
 // ne supprimer que les anciens caches de cette appli, ceux en « anglais- ».
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys()
-    .then((cles) => Promise.all(cles.filter((k) => k.startsWith("anglais-") && k !== VERSION && k !== ETAT).map((k) => caches.delete(k))))
+    .then((cles) => Promise.all(cles.filter((k) => k.startsWith("anglais-") && k !== VERSION && k !== ETAT && k !== VOIX).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -109,7 +113,8 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((r) => r || fetch(e.request).then((rep) => {
-    if (rep.ok && new URL(e.request.url).origin === location.origin) { const copie = rep.clone(); caches.open(VERSION).then((c) => c.put(e.request, copie)); }
+    const u = new URL(e.request.url);
+    if (rep.ok && u.origin === location.origin && !u.pathname.includes("/voix/")) { const copie = rep.clone(); caches.open(VERSION).then((c) => c.put(e.request, copie)); }
     return rep;
   })));
 });

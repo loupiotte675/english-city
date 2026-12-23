@@ -144,7 +144,7 @@
   const consigneLue = (c) => c.replace(/^Écoute et écris.*/, "Lis, retiens, puis écris de mémoire").replace(/^Écoute/, "Lis").replace(" entends-tu", " est-ce");
   function basculerMuet() {
     D.reglages.muet = !muet(); sauver();
-    if (muet() && synth) { synth.cancel(); parle(null); }
+    if (muet()) taire();
     couperMicro(); if (!muet()) oralEcrit = false;
     document.body.classList.toggle("muet", muet());
     $$(".bouton-muet").forEach((b) => { b.outerHTML = boutonSon(); });
@@ -153,7 +153,8 @@
   }
   document.body.classList.toggle("muet", muet());
 
-  // ───────────── Voix anglaise (synthèse du téléphone) ─────────────
+  // ───────────── Voix anglaise : les enregistrements (voix.js), et la synthèse du téléphone en secours ─────────────
+  const SONS = window.SONS, { anglais, phrasesLecture } = window.TEXTES_VOIX;
   const synth = window.speechSynthesis;
   let voixListe = [];
   const chargerVoix = () => { if (synth) voixListe = synth.getVoices().filter((v) => /^en[-_]/i.test(v.lang)); };
@@ -165,13 +166,26 @@
       || voixListe.find((v) => v.lang.toLowerCase().replace("_", "-") === l)
       || voixListe.find((v) => /google/i.test(v.name)) || voixListe[0];
   }
+  const sansVoix = () => { if (synth || !SONS.vide) return false; toast("Pas de voix sur ce téléphone. Installe « Synthèse vocale Google » dans le Play Store."); return true; };
+  let parole = 0; // change à chaque nouvelle phrase : ce qui était prévu après l'ancienne est oublié
+  let remplacee = null; // prévient une lecture en cours (roman, série) qu'une autre phrase a pris sa place
+  function taire() { parole++; const r = remplacee; remplacee = null; SONS.taire(); if (synth) synth.cancel(); parle(null); if (r) r(); }
+  // Dit une phrase : l'enregistrement s'il existe, sinon la voix du téléphone. telephone : ne pas chercher d'enregistrement.
+  // fin : la phrase est dite. coupe : elle a été arrêtée de l'extérieur (un appel, une autre appli).
+  // remplace : une autre phrase, ou un silence, a pris sa place.
+  function prononcer(texte, guide, { lent, vitesse, telephone, debut, fin, coupe, remplace = null } = {}) {
+    taire(); remplacee = remplace; const t = parole, encore = (f) => () => { if (t === parole) f(); };
+    const commence = encore(() => { parle(guide); if (debut) debut(); }), finit = encore(() => { parle(null); if (fin) fin(); }), arrete = encore(() => { parle(null); if (coupe) coupe(); });
+    const secours = encore(() => {
+      if (!synth) { sansVoix(); return arrete(); }
+      const u = enonce(texte, guide, lent, vitesse); u.onstart = commence; u.onend = finit; u.onerror = arrete; synth.speak(u);
+    });
+    if (telephone) secours(); else SONS.jouer(texte, guide, { rythme: (lent ? 0.6 : vitesse || D.reglages.vitesse) / 0.9, debut: commence, fin: finit, coupe: arrete, secours }); // 0.9 : la vitesse « Normale »
+    return t;
+  }
   function dire(texte, guide, lent) {
-    if (muet()) return;
-    if (!synth) { toast("Pas de voix sur ce téléphone. Installe « Synthèse vocale Google » dans le Play Store."); return; }
-    synth.cancel();
-    const u = enonce(texte, guide, lent);
-    u.onstart = () => parle(guide); u.onend = u.onerror = () => parle(null);
-    synth.speak(u);
+    if (muet() || sansVoix()) return;
+    prononcer(texte, guide, { lent });
     statsSemaine().ecoutes++; sauver();
   }
   // La guide qui parle s'anime (son cadre pulse) tant que sa voix joue.
@@ -187,16 +201,20 @@
     return u;
   }
   // Un dialogue entier, réplique après réplique, chacune avec sa voix.
-  function direSuite(lignes, { lent, vitesse, auDebut, aLaFin } = {}) {
-    if (muet()) return;
-    if (!synth) { toast("Pas de voix sur ce téléphone. Installe « Synthèse vocale Google » dans le Play Store."); return; }
-    synth.cancel();
-    lignes.forEach(({ texte, voix }, i) => {
-      const u = enonce(texte, voix, lent, vitesse);
-      u.onstart = () => { parle(voix); if (auDebut) auDebut(i); };
-      if (i === lignes.length - 1) u.onend = () => { parle(null); if (aLaFin) aLaFin(); };
-      synth.speak(u);
-    });
+  const PAUSE = 260; // la respiration entre deux répliques
+  // Une conversation ou un chapitre pas encore enregistré en entier : tout à la voix du téléphone, pour qu'un personnage ne change pas de voix en route.
+  const auTelephone = (lignes) => lignes.some((l) => !SONS.connait(l.texte));
+  async function direSuite(lignes, { lent, vitesse, auDebut, aLaFin } = {}) {
+    if (muet() || sansVoix()) return;
+    taire(); let t = parole; await SONS.pret; if (t !== parole) return;
+    const telephone = auTelephone(lignes);
+    const suivante = (i) => {
+      const { texte, voix } = lignes[i];
+      t = prononcer(texte, voix, { lent, vitesse, telephone, debut: () => { if (auDebut) auDebut(i); }, coupe: () => { if (aLaFin) aLaFin(); }, fin: () => {
+        if (i === lignes.length - 1) { if (aLaFin) aLaFin(); } else setTimeout(() => { if (t === parole) suivante(i + 1); }, telephone ? 0 : PAUSE);
+      } });
+    };
+    suivante(0);
     statsSemaine().ecoutes += lignes.length; sauver();
   }
 
@@ -213,7 +231,7 @@
   }
   // fin({ textes, erreur }) est appelée une seule fois ; textes = ce que le téléphone a cru entendre, du plus au moins probable.
   function ecouterMoi({ lang, debut, enDirect, fin }) {
-    couperMicro(); if (synth) synth.cancel(); parle(null);
+    couperMicro(); taire();
     const r = new Reco(); let textes = [], erreur = "";
     r.lang = lang; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
     const finir = () => { if (micro !== r) return; couperMicro(); fin({ textes, erreur }); };
@@ -340,7 +358,7 @@
     const sc = $(".scene");
     sc.addEventListener("click", (e) => { // un appui n'importe où suffit pour passer, sauf sur la bulle (réécouter) et le haut-parleur
       if (e.target.closest(".scene-bulle, [data-muet]")) return;
-      e.stopPropagation(); bip("tap"); if (synth) synth.cancel(); parle(null); rejouer = null; suite(); window.scrollTo(0, 0);
+      e.stopPropagation(); bip("tap"); taire(); rejouer = null; suite(); window.scrollTo(0, 0);
     });
     rejouer = () => dire(en, q.guide);
     setTimeout(() => { if (sc.isConnected) dire(en, q.guide); }, 450);
@@ -520,7 +538,7 @@
   const routes = [];
   const route = (re, f, besoins) => routes.push([re, f, besoins]);
   function naviguer() {
-    if (synth) synth.cancel();
+    taire();
     couperMicro();
     rejouer = null;
     $$(".confettis, .toast").forEach((x) => x.remove());
@@ -829,7 +847,7 @@
         <div class="lecteur-corps"></div>
         <div class="lecteur-bas"></div>
       </div>`;
-    if (reprise) $("#recommencer").onclick = () => { bip("tap"); if (synth) synth.cancel(); enCours.oublier(cle); if (serie.recommencer) serie.recommencer(); else jouerSerie(serie); };
+    if (reprise) $("#recommencer").onclick = () => { bip("tap"); taire(); enCours.oublier(cle); if (serie.recommencer) serie.recommencer(); else jouerSerie(serie); };
     let corps = $(".lecteur-corps");
     const bas = $(".lecteur-bas"), barre = $(".barre i");
 
@@ -904,14 +922,14 @@
       $("#dlg-fr", corps).onclick = () => ol.classList.toggle("avec-fr");
       setTimeout(() => jouer(false), 500);
       bas.innerHTML = `<button class="gros-bouton" id="ok">${muet() ? "J'ai lu" : "J'ai écouté"} : aux questions !</button>`;
-      $("#ok").onclick = () => { bip("tap"); if (synth) synth.cancel(); termine(true); };
+      $("#ok").onclick = () => { bip("tap"); taire(); termine(true); };
     },
     // Petit texte à lire : chaque phrase s'écoute, traduction à la demande.
     lecture({ e, guide, corps, bas, termine }) {
-      const phrases = e.en.match(/[^.!?]+[.!?]+/g) || [e.en];
+      const phrases = phrasesLecture(e.en);
       corps.innerHTML = `${ligneGuide(guide, muet() ? "À toi de lire ! Prends ton temps." : "À toi de lire ! Touche une phrase pour l'entendre si besoin.")}
         <article class="lecture"><span class="pastille douce">Lecture</span><h3>${esc(e.titre)}</h3>
-          <p class="lec-en">${phrases.map((p) => `<button class="lec-phrase" data-dire="${esc(p.trim())}" data-guide="${guide}">${esc(p.trim())}</button>`).join(" ")}</p>
+          <p class="lec-en">${phrases.map((p) => `<button class="lec-phrase" data-dire="${esc(p)}" data-guide="${guide}">${esc(p)}</button>`).join(" ")}</p>
           <p class="lec-fr" hidden>${esc(e.fr)}</p>
           <button class="indice" id="lec-fr">Voir la traduction</button></article>`;
       $("#lec-fr", corps).onclick = (ev) => { $(".lec-fr", corps).hidden = false; ev.currentTarget.remove(); };
@@ -966,7 +984,7 @@
           <button class="indice" id="red-modele">Voir un texte d'exemple</button>
         </section>`;
         $("#red-modele", retour).onclick = (ev) => {
-          ev.currentTarget.outerHTML = `<div class="red-modele"><p class="lec-en">${e.modele.match(/[^.!?]+[.!?]+|[^.!?]+$/g).map((p) => `<button class="lec-phrase" data-dire="${esc(p.trim())}" data-guide="${guide}">${esc(p.trim())}</button>`).join(" ")}</p><p class="lec-fr">${esc(e.modeleFr)}</p></div>`;
+          ev.currentTarget.outerHTML = `<div class="red-modele"><p class="lec-en">${phrasesLecture(e.modele).map((p) => `<button class="lec-phrase" data-dire="${esc(p)}" data-guide="${guide}">${esc(p)}</button>`).join(" ")}</p><p class="lec-fr">${esc(e.modeleFr)}</p></div>`;
         };
         bas.innerHTML = `${!e.noter && (!ok || fautes.length) ? `<button class="gros-bouton discret" id="ameliorer">Améliorer mon texte</button>` : ""}<button class="gros-bouton" id="ok">Continuer</button>`;
         $("#ameliorer")?.addEventListener("click", () => { bip("tap"); boutonCorriger(); zone.focus({ preventScroll: true }); zone.scrollIntoView({ block: "center", behavior: reduit ? "auto" : "smooth" }); });
@@ -1151,7 +1169,7 @@
       const ok = +b.dataset.i === e.bonne;
       b.classList.add(ok ? "juste" : "faux");
       if (!ok) $(`.choix-b[data-i="${e.bonne}"]`, corps).classList.add("juste");
-      feuille(bas, { ok, guide, muet: e.type === "ecoute" || !/^[a-z0-9 ,.!?'’-]+$/i.test(bonneTexte) || /^\d/.test(bonneTexte), bonne: ok ? "" : bonneTexte, explication: [apres, e.aide].filter(Boolean).join("<br>"), suite: () => termine(ok) });
+      feuille(bas, { ok, guide, muet: e.type === "ecoute" || !anglais(bonneTexte, e.choix), bonne: ok ? "" : bonneTexte, explication: [apres, e.aide].filter(Boolean).join("<br>"), suite: () => termine(ok) });
     });
   }
   function saisieVerifiee({ guide, corps, bas, termine, reponses, ecrit }) {
@@ -1181,7 +1199,7 @@
           <div class="scene-bilan n${guidesDe(q).length}">${enEntier(q)}<div class="bilan">${lignes.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div></div>
           <a class="gros-bouton" href="${retour}">Continuer</a>
         </div>`;
-      setTimeout(() => dire(cri, guide), 500);
+      setTimeout(() => { if ($(".fin, .scene-fin")) dire(cri, guide); }, 500);
       return;
     }
     app.innerHTML = `
@@ -1192,7 +1210,7 @@
         <div class="fin-stats">${lignes.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div>
         <a class="gros-bouton blanc" href="${retour}">Continuer</a>
       </div>`;
-    setTimeout(() => { reagir(true); dire(cri, guide); }, 500);
+    setTimeout(() => { if ($(".fin, .scene-fin")) { reagir(true); dire(cri, guide); } }, 500); // déjà parti ailleurs : on se tait
   }
 
   // ───────────── Mission : une vraie conversation ─────────────
@@ -1247,7 +1265,7 @@
         if (type === "conseil") return conseil(a);
         const t = document.createElement("div"); t.className = "msg guide-msg"; t.innerHTML = dansBulle(a, b, c, `<span>${esc(a)}</span>`); fil.appendChild(t); messages.push([type, a, b, c]);
       });
-      $("#recommencer").onclick = () => { bip("tap"); if (synth) synth.cancel(); enCours.oublier(cle); jouerMission(q); };
+      $("#recommencer").onclick = () => { bip("tap"); taire(); enCours.oublier(cle); jouerMission(q); };
     }
     async function suite() {
       if (!fil.isConnected) return; // on a quitté pendant que la guide parlait : la mission reprendra ici
@@ -1540,9 +1558,9 @@
       <header class="entete" style="--c:#2d7fd1"><div><h1>Réglages</h1><p>Tout reste dans ton téléphone.</p></div></header>
       <section class="carte-blanche">
         <h2>La voix anglaise</h2>
-        <p class="aide-texte">C'est la synthèse vocale de ton téléphone. Elle marche aussi hors ligne si la voix anglaise est téléchargée (Paramètres Android › Synthèse vocale).</p>
+        <p class="aide-texte">Au niveau A1, ce sont de vraies voix enregistrées, même hors ligne. Ailleurs, ou s'il en manque une, la synthèse vocale de ton téléphone prend le relais.</p>
         <div class="segment">${[["0.7", "Lente"], ["0.9", "Normale"], ["1.05", "Rapide"]].map(([v, t]) => `<button data-vitesse="${v}" class="${String(D.reglages.vitesse) === v ? "oui" : ""}">${t}</button>`).join("")}</div>
-        <label class="etiquette" for="voix">Voix</label>
+        <label class="etiquette" for="voix">Voix de secours</label>
         <select id="voix" class="champ"><option value="">Automatique (anglaise)</option>${voixListe.map((v) => `<option ${D.reglages.voix === v.name ? "selected" : ""}>${esc(v.name)}</option>`).join("")}</select>
         <button class="gros-bouton secondaire" data-dire="Hello! Nice to meet you. Welcome to the city." data-guide="kira">${ICONE.son} Tester la voix</button>
       </section>
@@ -1571,7 +1589,7 @@
     $$("[data-vitesse]").forEach((b) => (b.onclick = () => { D.reglages.vitesse = +b.dataset.vitesse; sauver(); ecranPlus(); }));
     $$("[data-silence]").forEach((b) => (b.onclick = () => { if ((b.dataset.silence === "1") !== muet()) { basculerMuet(); ecranPlus(); } }));
     $$("[data-sons]").forEach((b) => (b.onclick = () => { D.reglages.sons = b.dataset.sons === "1"; sauver(); ecranPlus(); }));
-    $("#voix").onchange = (e) => { D.reglages.voix = e.target.value; sauver(); };
+    $("#voix").onchange = (e) => { D.reglages.voix = e.target.value; sauver(); if (!muet() && !sansVoix()) prononcer("Hello! Nice to meet you. Welcome to the city.", "kira", { telephone: true }); }; // on entend la voix choisie
     $("#sauver").onclick = () => {
       const blob = new Blob([JSON.stringify({ appli: "anglais", date: iso(), donnees: D })], { type: "application/json" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `anglais-sauvegarde-${iso()}.json`; a.click();
@@ -1661,7 +1679,7 @@
   route(/^\/plus$/, ecranPlus);
   route(/^\/credits$/, ecranCredits);
   // Les grandes parties à part (histoires.js…) : elles reçoivent les outils de l'appli et ajoutent leurs écrans.
-  const OUTILS = { D: () => D, $, $$, esc, G, VOIX, VILLES, ICONE, iso, ajout, ecart, sauver, pratique, statsSemaine, villeOuverte, ajouterMots, plein, ongletActif: (n) => ongletActif(n), route, fichier, bip, toast, muet, boutonSon, synth, enonce, dire, parle, melange, guideBulle, animerBulles, decorLieu, jouerSerie, ecranFin, enCours, enTrain, bandeReprise, empreinte: P.empreinte, villeCourante, testReussi, rejouer: (f) => { rejouer = f; }, confettis, ronds };
+  const OUTILS = { D: () => D, $, $$, esc, G, VOIX, VILLES, ICONE, iso, ajout, ecart, sauver, pratique, statsSemaine, villeOuverte, ajouterMots, plein, ongletActif: (n) => ongletActif(n), route, fichier, bip, toast, muet, boutonSon, dire, prononcer, taire, sansVoix, auTelephone, PAUSE, melange, guideBulle, animerBulles, decorLieu, jouerSerie, ecranFin, enCours, enTrain, bandeReprise, empreinte: P.empreinte, villeCourante, testReussi, rejouer: (f) => { rejouer = f; }, confettis, ronds };
   histoires = window.HISTOIRES(OUTILS);
   packs = window.PACKS_DE_MOTS(OUTILS);
   window.VIDEOS(OUTILS);
@@ -1671,6 +1689,10 @@
   naviguer();
   // La ville en cours se prépare en coulisses : la première leçon s'ouvre sans attendre.
   setTimeout(() => chargerVille(villeCourante()).catch(() => {}), 1200);
+  // Les voix se rangent dans le téléphone : d'abord le quartier en cours, puis tout le reste.
+  const preparerVoix = () => { const s = prochaineEtape(); SONS.toutPreparer([...(s ? [s.q.id] : []), "commun"]); };
+  setTimeout(preparerVoix, 2500);
+  window.addEventListener("online", preparerVoix);
 
   // Mise à jour quand on revient sur l'appli un autre jour (vraie date du téléphone).
   let jourAffiche = iso();
@@ -1678,7 +1700,7 @@
   const actualiser = () => { if (!document.body.classList.contains("plein-ecran")) naviguer(); }; // jamais au milieu d'un exercice
   // L'appli est ouverte ailleurs (deux onglets, ou l'appli installée et Chrome) : les deux restent à jour.
   window.addEventListener("storage", (e) => { if (e.key === CLE || e.key === null) suivreAilleurs(); });
-  document.addEventListener("visibilitychange", () => { if (document.hidden) { if (copieAFaire) copier(); } else suivreAilleurs(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { if (copieAFaire) copier(); } else { suivreAilleurs(); preparerVoix(); } });
   // Au démarrage, la copie de secours rend ce qui manquerait (place pleine ou vidée par le navigateur).
   P.lireCopie().then((t) => {
     const x = comprendre(t); if (!x) return;
