@@ -128,7 +128,7 @@ fs.writeFileSync(path.join(RACINE, "sw.js"), sw);
 (lire("index.html").match(/src="([^"]+\.js)"/g) || []).forEach((s) => { const f = s.slice(5, -1); if (!fichiers.includes(f)) faute("index.html", `fichier absent : ${f}`); });
 
 alertes.slice(0, 60).forEach((a) => console.log("  attention ·", a));
-console.log(`\n${sommaire.length} quartiers, ${sommaire.reduce((a, q) => a + q.lecons.length, 0)} leçons, ${vus.size} mots dans les leçons (${Object.entries(motsParVille).map(([k, n]) => `${k} ${n}`).join(", ")})`);
+console.log(`\n${sommaire.length} quartiers, ${sommaire.reduce((a, q) => a + q.lecons.length, 0)} leçons, ${Object.values(motsParVille).reduce((a, n) => a + n, 0)} mots dans les leçons (${Object.entries(motsParVille).map(([k, n]) => `${k} ${n}`).join(", ")})`);
 Object.entries(bilan).forEach(([k, n]) => console.log(`${k} : ${typeof n === "object" ? JSON.stringify(n) : n}`));
 console.log(`sw.js : ${sw.match(/anglais-v\d+/)[0]}, ${fichiers.length} fichiers`);
 if (erreurs.length) { console.error(`\n${erreurs.length} erreur(s) :`); erreurs.slice(0, 80).forEach((e) => console.error("  ✗", e)); process.exit(1); }

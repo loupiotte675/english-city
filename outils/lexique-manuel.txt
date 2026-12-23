@@ -525,3 +525,4 @@ undone = undone | défait
 twin = twin | jumeau
 proper = proper | vrai, correct
 difficulty = difficulty | difficulté
+belongs, belong = belong to | appartenir à

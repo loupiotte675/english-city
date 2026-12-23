@@ -102,12 +102,21 @@ await page.evaluate(() => { // les histoires : un chapitre ou un épisode du dé
     await attendre(".fin"); const score = document.querySelector(".fin-stats b").textContent; if (score !== "100 %") throw new Error(`score ${score}`); return large;
   };
 });
+await page.evaluate(() => { // les packs de mots
+  window.__pack = async (id) => {
+    document.querySelector("#app").innerHTML = ""; window.__serie = null; location.hash = `#/pack/${id}`; while (!window.__serie || !document.querySelector(".lecteur-corps")) await new Promise((r) => setTimeout(r, 30));
+    for (const e of window.__serie) await window.__etape(e, `pack ${id}`);
+    while (!document.querySelector(".fin")) await new Promise((r) => setTimeout(r, 30)); const s = document.querySelector(".fin-stats").innerText; if (!/^100 %/.test(s) || !/\+20/.test(s)) throw new Error(`fin : ${s}`); return [];
+  };
+});
 const tous = await page.evaluate(() => window.__contenu.map((q) => ({ id: q.id, ville: q.ville, lecons: q.lecons.map((l) => l.id) }))); const histoires = await page.evaluate(() => ["roman", "serie"].flatMap((k) => ["A1", "A2", "B1", "B2", "C1"].map((v) => ({ id: `${k}-${v}`, ville: v, type: k === "roman" ? "roman" : "episode", ns: window.INFO_HISTOIRES[k].map((c, i) => (c.niveau === v ? i + 1 : 0)).filter(Boolean) })).filter((x) => x.ns.length)));
-const essais = await page.evaluate(() => window.VILLES.filter((v) => (v.quartiers || []).length && !(v.prevus || []).length).map((v) => v.id)); liste ||= [...tous, ...essais.map((v) => ({ id: `test-${v}`, ville: v, test: v })), ...histoires];
+const packs = await page.evaluate(() => ["A1", "A2", "B1", "B2", "C1"].map((v) => ({ id: `packs-${v}`, ville: v, packs: window.INFO_HISTOIRES.packs.filter((p) => p.niveau === v).map((p, i) => `${v}-${i + 1}`) })));
+const essais = await page.evaluate(() => window.VILLES.filter((v) => (v.quartiers || []).length && !(v.prevus || []).length).map((v) => v.id)); liste ||= [...tous, ...essais.map((v) => ({ id: `test-${v}`, ville: v, test: v })), ...histoires, ...packs];
 const essai = async (nom, f) => { ou = nom; try { const large = await f(); if (large.length) soucis.push(`${nom} : dépasse de l'écran (${large.slice(0, 3).join(", ")})`); n++; } catch (e) { soucis.push(`${nom} : ${e.message.split("\n")[0]}`); } };
 for (let q; (q = liste.shift());) {
   if (filtre.length && !filtre.includes(q.id) && !filtre.includes(q.ville)) continue;
   if (q.ns) { for (const n of q.ns) await essai(`${q.type} ${n}`, () => page.evaluate(([t, n]) => window.__histoire(t, n), [q.type, n])); continue; }
+  if (q.packs) { for (const p of q.packs) await essai(`pack ${p}`, () => page.evaluate((id) => window.__pack(id), p)); continue; }
   if (q.test) { await essai(`test ${q.test}`, () => page.evaluate((v) => window.__test(v), q.test)); continue; }
   for (const l of q.lecons) await essai(l, () => page.evaluate((id) => window.__lecon(id), l));
   await essai(`mission ${q.id}`, () => page.evaluate((id) => window.__mission(id), q.id));

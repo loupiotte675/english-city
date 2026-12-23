@@ -974,3 +974,33 @@ select.champ { font-size: 17px; margin-bottom: 14px; }
 .lien-clair { padding: 12px; color: #fff; font-weight: 800; font-size: 18px; }
 @media (prefers-reduced-motion: reduce) { .gen-guides li { animation: none; } }
 @media (max-height: 700px) { .page-serie[data-etape="1"] .poste { margin: 10px 18px; padding: 12px 18px; } .page-serie[data-etape="1"] h1 { font-size: 28px; } .page-serie[data-etape="1"] .poste-lieu { margin-top: 4px; } .page-serie[data-etape="1"] .poste-qui { margin-bottom: 6px; } }
+
+/* ───────────── Packs de mots ───────────── */
+.packs-porte { margin: 18px 16px 0; padding: 18px; border-radius: 24px; background: color-mix(in srgb, var(--c) 13%, #fff); }
+.packs-porte h2 { margin: 0; font-size: 22px; }
+.packs-porte p { margin: 2px 0 12px; font-size: 17px; color: var(--encre-douce); }
+.pack-suite { display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 10px 16px 10px 12px; border-radius: 20px; background: var(--c); color: #fff; box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 72%, #000); }
+.pack-suite:active { transform: translateY(4px); box-shadow: 0 1px 0 color-mix(in srgb, var(--c) 72%, #000); }
+.pack-suite span { flex: 1; min-width: 0; }
+.pack-suite b { display: block; font: 600 20px/1.2 var(--titre); }
+.pack-suite small { font-size: 15px; opacity: .95; }
+.pack-suite > svg { width: 26px; height: 26px; flex: none; }
+.pack-suite i, .pack i { flex: none; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 16px; background: rgba(255, 255, 255, .22); }
+.pack-suite i svg, .pack i svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.lien-packs { display: grid; place-items: center; min-height: 48px; margin: 8px 0 -8px; font-weight: 800; font-size: 17px; color: color-mix(in srgb, var(--c) 78%, #000); text-decoration: underline; text-underline-offset: 4px; }
+.packs { padding: 46px 16px 24px; display: grid; gap: 26px; }
+.packs-niveau h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+.packs-niveau h2 b { min-width: 52px; padding: 4px 10px; text-align: center; border-radius: 12px; background: var(--c); color: #fff; font-size: 20px; }
+.packs-niveau h2 span { font: 700 17px var(--texte); color: var(--encre-douce); }
+.packs-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pack { position: relative; display: grid; gap: 10px; align-content: space-between; min-height: 132px; padding: 14px; border-radius: 22px; background: #fff; color: var(--encre); box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 30%, #fff), var(--ombre); }
+.pack:active { transform: translateY(3px); }
+.pack i { background: color-mix(in srgb, var(--c) 16%, #fff); color: color-mix(in srgb, var(--c) 82%, #000); }
+.pack b { font: 600 18px/1.2 var(--titre); overflow-wrap: anywhere; hyphens: auto; }
+.pack.fait { background: color-mix(in srgb, var(--c) 10%, #fff); }
+.pack.fait em { position: absolute; top: 14px; right: 14px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--vert); color: #fff; }
+.pack.fait em svg { width: 18px; height: 18px; stroke-width: 3.4; }
+.pack.suivant { background: var(--c); color: #fff; box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 72%, #000); }
+.pack.suivant i { background: rgba(255, 255, 255, .22); color: #fff; }
+.packs-clos { display: flex; align-items: center; gap: 12px; margin: 0; padding: 14px 16px; border-radius: 18px; border: 2px dashed color-mix(in srgb, var(--c) 40%, #fff); font-size: 17px; color: var(--encre-douce); }
+.packs-clos svg { width: 26px; height: 26px; flex: none; color: var(--c); }

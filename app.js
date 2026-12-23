@@ -506,7 +506,7 @@
     });
   }
   // Ce qu'il faut charger avant d'ouvrir un écran : rien si c'est déjà là.
-  let navigation = 0, histoires = null;
+  let navigation = 0, histoires = null, packs = null;
   const ville = (id) => (id && !villePrete(id) ? () => chargerVille(id) : null);
   const fichier = (src, pret) => (pret() ? null : () => chargerScript(src));
   const correction = (id) => (id && id !== "A1" ? [fichier("contenu/ecrit.js", () => window.REGLES_ECRIT), fichier("contenu/dico.js", () => window.DICO)] : []); // pour les petits textes
@@ -1248,6 +1248,7 @@
         ${Reco && !muet() && phrasesOrales().length >= 3 ? `<a class="gros-bouton secondaire" href="#/parler">${ICONE.micro} Parler : 5 phrases</a>` : ""}
         ${!toutes.length ? `<a class="gros-bouton" href="#/">Aller à la première leçon</a>` : ""}
       </div>
+      ${packs.carte()}
       <section class="boites">
         <h2>Ton carnet : ${toutes.length} mot${toutes.length > 1 ? "s" : ""}</h2>
         <div class="boites-grille">
@@ -1593,8 +1594,9 @@
   route(/^\/plus$/, ecranPlus);
   route(/^\/credits$/, ecranCredits);
   // Les grandes parties à part (histoires.js…) : elles reçoivent les outils de l'appli et ajoutent leurs écrans.
-  const OUTILS = { D: () => D, $, $$, esc, G, VOIX, VILLES, ICONE, iso, ajout, ecart, sauver, pratique, statsSemaine, plein, ongletActif: (n) => ongletActif(n), route, fichier, bip, toast, muet, boutonSon, synth, enonce, dire, parle, melange, guideBulle, animerBulles, decorLieu, jouerSerie, ecranFin, villeCourante, testReussi, rejouer: (f) => { rejouer = f; }, confettis, ronds };
+  const OUTILS = { D: () => D, $, $$, esc, G, VOIX, VILLES, ICONE, iso, ajout, ecart, sauver, pratique, statsSemaine, villeOuverte, ajouterMots, plein, ongletActif: (n) => ongletActif(n), route, fichier, bip, toast, muet, boutonSon, synth, enonce, dire, parle, melange, guideBulle, animerBulles, decorLieu, jouerSerie, ecranFin, villeCourante, testReussi, rejouer: (f) => { rejouer = f; }, confettis, ronds };
   histoires = window.HISTOIRES(OUTILS);
+  packs = window.PACKS_DE_MOTS(OUTILS);
   route(/.*/, () => ecranVille());
   window.addEventListener("hashchange", naviguer);
   window.__ecrans = routes.slice(0, -1).map(([re]) => re); // pour les tests automatiques

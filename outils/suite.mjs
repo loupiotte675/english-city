@@ -58,6 +58,26 @@ export function controler({ window, charger, lire, existe, faute, alerte, vus, c
   if (vrais.length) faute("lexique", `${vrais.length} mot(s) sans traduction (outils/lexique-manuel.txt) : ${vrais.slice(0, 60).join(" ")}`);
   const ecrire = (f, t) => fs.writeFileSync(path.join(RACINE, f), `// Fabriqué par outils/construire.mjs : ne pas modifier à la main.\n${t}`);
   ecrire("contenu/lexique.js", `window.LEXIQUE = ${JSON.stringify(sortie.sort().join("\n"))};\n`);
+  // Les packs de mots : 20 mots chacun, aucun déjà vu ailleurs, et tous leurs exercices ont une bonne réponse.
+  info.packs = [];
+  NIVEAUX.forEach((niv) => {
+    const f = `contenu/packs-${niv.toLowerCase()}.js`; if (!existe(f)) return; charger(f);
+    window.PACKS[niv].forEach((p, i) => {
+      const ou = `pack ${niv} ${i + 1} (${p.titre})`, mots = window.LECONS.lireMots(p.mots); if (mots.length !== 20) faute(ou, `${mots.length} mots au lieu de 20`);
+      mots.forEach((m) => {
+        if (![m.en, m.fr, m.ex, m.exfr].every(plein)) return faute(ou, `mot incomplet : ${m.en}`);
+        const k = cle(m.en); if (vus.has(k)) return faute(ou, `mot en double : ${m.en} (déjà dans ${vus.get(k).ou || vus.get(k)})`);
+        vus.set(k, { ...m, ou, niveau: niv }); bilan.motsPacks++; bilan.parNiveau[niv] = (bilan.parNiveau[niv] || 0) + 1;
+        if (!window.LECONS.trouDans(m)) faute(ou, `« ${m.en} » n'est pas tel quel dans sa phrase`);
+      });
+      window.LECONS.pack(p, niv).forEach((e) => {
+        if (e.choix && (!plein(e.choix[e.bonne]) || new Set(e.choix).size !== e.choix.length || e.choix.length < 3)) faute(ou, `choix mal faits : ${e.en}`);
+        if (e.reponses && !e.reponses.every(plein)) faute(ou, "réponse vide");
+        if (e.type === "paires" && e.paires.length < 4) faute(ou, "moins de 4 paires");
+      });
+      info.packs.push({ niveau: niv, titre: p.titre, icone: p.icone }); bilan.packs++;
+    });
+  });
   ecrire("contenu/sommaire-histoires.js", `window.INFO_HISTOIRES = ${JSON.stringify(info)};\n`);
   bilan.lexique = sortie.length; return bilan;
 }
