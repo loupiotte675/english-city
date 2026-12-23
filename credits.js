@@ -8,4 +8,5 @@ window.CREDITS = {
   kira: { licence: "photo libre de droits" },
   // Les guides en entier (img/guides/entier/).
   entier: { nom: "Guides en entier", licence: "images créées par IA, ne représentent personne" },
+  entierKira: { nom: "Kira en entier", licence: "images fournies par le propriétaire de l'appli" },
 };

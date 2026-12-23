@@ -4,8 +4,8 @@
 //   1. la mettre dans img/guides/entier/ ;
 //   2. ajouter son nom dans ENTIERS_PRETES ci-dessous, et le fichier dans FICHIERS de sw.js.
 // Les quartiers l'utilisent alors tout seuls. Tant qu'elle manque, c'est le rond avec le visage qui s'affiche.
-window.ENTIERS_PRETES = ["manon", "manon-medecin", "emilie-banque"];
-// Attendues : "emilie-cafe", "meghane", "kira", "kira-coach".
+window.ENTIERS_PRETES = ["manon", "manon-medecin", "emilie-banque", "emilie-cafe", "meghane", "kira", "kira-fete"];
+// Attendue : "kira-coach" (la salle de sport).
 
 // quartier → image, phrase d'entrée [anglais, français], phrase de début de mission [anglais, français].
 // Plusieurs guides (quartier.guides) : une image par guide, dans le même ordre. Il les faut toutes pour les montrer debout.
@@ -26,7 +26,7 @@ window.ENTREES = {
   poste: { image: "emilie-banque", entree: ["Me again! I never stop, you know.", "Encore moi ! Je n'arrête jamais, tu sais."], mission: ["A parcel for your grandmother? I can help!", "Un colis pour ta grand-mère ? Je peux t'aider !"] },
   sport: { image: "kira-coach", entree: ["New shoes, same coach! Are you ready?", "Nouvelles baskets, même coach ! Tu es prêt ?"], mission: ["It's your first session. Easy, I promise!", "C'est ta première séance. Facile, promis !"] },
   aeroport: { image: "meghane", entree: ["It's me! Today, I'm your flight attendant.", "C'est moi ! Aujourd'hui, je suis ton hôtesse de l'air."], mission: ["Hurry up! We've got a plane to catch!", "Dépêche-toi ! On a un avion à prendre !"] },
-  fete: { image: ["manon", "emilie-cafe", "meghane", "kira"], entree: ["We're all here! Come in, it's party time!", "On est toutes là ! Entre, c'est la fête !"], mission: ["The party starts now. Come and meet everyone!", "La fête commence. Viens rencontrer tout le monde !"] },
+  fete: { image: ["manon", "emilie-cafe", "meghane", "kira-fete"], entree: ["We're all here! Come in, it's party time!", "On est toutes là ! Entre, c'est la fête !"], mission: ["The party starts now. Come and meet everyone!", "La fête commence. Viens rencontrer tout le monde !"] },
   // Harbourton (B1)
   bureau: { image: "meghane", entree: ["Guess who's your team leader? Me!", "Devine qui est ta cheffe d'équipe ? Moi !"], mission: ["It's your first day. No pressure!", "C'est ton premier jour. Pas de pression !"] },
   appels: { image: "emilie-banque", entree: ["Hold the line, please! Oh, it's you!", "Ne quittez pas ! Oh, c'est toi !"], mission: ["The phone's ringing. It's for you!", "Le téléphone sonne. C'est pour toi !"] },
@@ -34,13 +34,13 @@ window.ENTREES = {
   vacances: { image: "meghane", entree: ["Take off your shoes! We're on the beach!", "Enlève tes chaussures ! On est à la plage !"], mission: ["Tell me everything. I love stories!", "Raconte-moi tout. J'adore les histoires !"] },
   location: { image: "manon", entree: ["Welcome! Trains or cars, I'm always on time.", "Bienvenue ! En train ou en voiture, je suis toujours à l'heure."], mission: ["Let's find you the right car.", "On va te trouver la bonne voiture."] },
   infos: { image: "meghane", entree: ["Shh! We're live in ten seconds!", "Chut ! On est en direct dans dix secondes !"], mission: ["Don't panic. It's only live television.", "Pas de panique. Ce n'est que du direct."] },
-  cinema: { image: "emilie", entree: ["Popcorn? You can't watch a film without it!", "Du pop-corn ? On ne regarde pas un film sans ça !"], mission: ["Quick! The film starts in ten minutes!", "Vite ! Le film commence dans dix minutes !"] },
+  cinema: { image: "emilie-banque", entree: ["Popcorn? You can't watch a film without it!", "Du pop-corn ? On ne regarde pas un film sans ça !"], mission: ["Quick! The film starts in ten minutes!", "Vite ! Le film commence dans dix minutes !"] },
   series: { image: "meghane", entree: ["One more episode? You can't say no!", "Encore un épisode ? Tu ne peux pas dire non !"], mission: ["Hurry up! The finale starts at nine!", "Dépêche-toi ! Le dernier épisode commence à neuf heures !"] },
   debat: { image: "kira", entree: ["Coffee first, arguments later!", "D'abord le café, ensuite les arguments !"], mission: ["The room is full. It's your turn!", "La salle est pleine. C'est ton tour !"] },
-  actus: { image: "emilie", entree: ["Welcome to the newsroom! Can you spell?", "Bienvenue à la rédaction ! Tu sais écrire sans fautes ?"], mission: ["Eighteen minutes left, and no front page!", "Plus que dix-huit minutes, et pas de une !"] },
+  actus: { image: "emilie-banque", entree: ["Welcome to the newsroom! Can you spell?", "Bienvenue à la rédaction ! Tu sais écrire sans fautes ?"], mission: ["Eighteen minutes left, and no front page!", "Plus que dix-huit minutes, et pas de une !"] },
   entretien: { image: "manon", entree: ["Take a seat. I don't bite, I promise.", "Assieds-toi. Je ne mords pas, promis."], mission: ["Straighten your collar. It's your turn.", "Redresse ton col. C'est ton tour."] },
   labo: { image: "kira", entree: ["Welcome to my lab! Don't touch anything!", "Bienvenue dans mon labo ! Ne touche à rien !"], mission: ["Quick! The robot is singing again!", "Vite ! Le robot s'est remis à chanter !"] },
-  humour: { image: "emilie", entree: ["Two drinks minimum, and no crying!", "Deux boissons minimum, et on ne pleure pas !"], mission: ["The comedian is ill. It's you, tonight!", "L'humoriste est malade. Ce soir, c'est toi !"] },
+  humour: { image: "emilie-banque", entree: ["Two drinks minimum, and no crying!", "Deux boissons minimum, et on ne pleure pas !"], mission: ["The comedian is ill. It's you, tonight!", "L'humoriste est malade. Ce soir, c'est toi !"] },
   accents: { image: "kira", entree: ["All aboard! Mind your accent!", "En voiture ! Attention à ton accent !"], mission: ["I've lost my voice. You're the guide!", "J'ai perdu ma voix. C'est toi, le guide !"] },
   argot: { image: "meghane", entree: ["Yo! Leave your textbook at the door!", "Yo ! Laisse ton manuel à l'entrée !"], mission: ["Half friends, half investors. Good luck!", "Moitié potes, moitié investisseurs. Bonne chance !"] },
   bar: { image: "emilie-cafe", entree: ["What'll it be? It's on the house!", "Qu'est-ce que je te sers ? C'est la maison qui offre !"], mission: ["Hold the fort, I'll be right back!", "Garde la boutique, je reviens !"] },

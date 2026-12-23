@@ -793,7 +793,7 @@ select.champ { font-size: 17px; margin-bottom: 14px; }
 /* Dans la rue, les maisons sont posées sur le trottoir. */
 .degage.lieu-rue .dl-haut { top: auto; bottom: calc(clamp(412px, 100vw, 560px) * .364); }
 /* Quatre guides côte à côte */
-.debouts.n4 .debout { flex: 0 1 25%; display: flex; justify-content: center; align-items: flex-end; }
+.debouts.n4 .debout { flex: none; height: min(100%, 86vw, 560px); margin: 0 -1.6vw; } .debouts.n4 .debout img { max-width: none; } /* les quatre à la même taille, épaule contre épaule */
 /* Image pas encore arrivée : le rond avec le visage */
 .debouts.en-rond { align-items: center; }
 .portrait.taille-geant { --t: min(50vw, 34vh, 250px); }

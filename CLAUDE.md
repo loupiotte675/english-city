@@ -69,7 +69,7 @@ Photos : `img/guides/emilie.jpg`, `manon.jpg`, `meghane.jpg`, `kira.jpg` (photos
 - Images détourées (fond transparent, 1000 px de haut) dans `img/guides/entier/`. Liste « quartier → image », phrases et mode d'emploi dans `contenu/entrees.js`. Nouvelle image : le fichier, son nom dans `ENTIERS_PRETES`, et `FICHIERS` de `sw.js`. Tant qu'une image manque : le rond avec le visage, sans trou ni image cassée.
 - Où : à l'entrée d'un quartier (bulle en anglais avec la traduction, bouton « Entrer », une seule fois par quartier et par jour, un appui pour passer), au début et à la fin d'une mission. Jamais dans les exercices : là, le rond avec le visage.
 - La bulle ne touche jamais ses cheveux, ses pieds sont sur le sol, rien derrière ses jambes (`SOLS` dans `dessins.js` : objets sur les côtés seulement). Ombre douce, légère respiration, petit rebond à l'arrivée, rien de plus : pas de clignement sur ces images. Beau en 360 × 640 comme en 412 × 915.
-- Crédit : « images créées par IA, ne représentent personne ».
+- Crédit : « images créées par IA, ne représentent personne » ; pour Kira : « images fournies par le propriétaire de l'appli » (`credits.js`). Il manque seulement `kira-coach` (salle de sport).
 
 ## La motivation
 - Mode flemme : 1 minute (4 cartes, ou 3 mots si le carnet est vide), et la journée compte.
