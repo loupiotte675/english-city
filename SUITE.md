@@ -46,8 +46,8 @@ Puis captures en 360 × 640 et 412 × 915, relecture de l'anglais, et envoi sur 
 - [x] L'Entretien d'embauche
 - [x] Le Labo tech
 - [x] Test de niveau B2
-- [ ] 15 chapitres B2 du roman
-- [ ] 8 épisodes B2
+- [x] 15 chapitres B2 du roman
+- [x] 8 épisodes B2
 
 ### 6. C1 Studio City
 - [ ] Le Club de l'humour
