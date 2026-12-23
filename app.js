@@ -1558,7 +1558,7 @@
       <header class="entete" style="--c:#2d7fd1"><div><h1>Réglages</h1><p>Tout reste dans ton téléphone.</p></div></header>
       <section class="carte-blanche">
         <h2>La voix anglaise</h2>
-        <p class="aide-texte">Au niveau A1, ce sont de vraies voix enregistrées, même hors ligne. Ailleurs, ou s'il en manque une, la synthèse vocale de ton téléphone prend le relais.</p>
+        <p class="aide-texte">De vraies voix enregistrées, de A1 à C1. Celles de tes villes ouvertes se rangent dans le téléphone et marchent hors ligne. S'il en manque une, la synthèse vocale prend le relais.</p>
         <div class="segment">${[["0.7", "Lente"], ["0.9", "Normale"], ["1.05", "Rapide"]].map(([v, t]) => `<button data-vitesse="${v}" class="${String(D.reglages.vitesse) === v ? "oui" : ""}">${t}</button>`).join("")}</div>
         <label class="etiquette" for="voix">Voix de secours</label>
         <select id="voix" class="champ"><option value="">Automatique (anglaise)</option>${voixListe.map((v) => `<option ${D.reglages.voix === v.name ? "selected" : ""}>${esc(v.name)}</option>`).join("")}</select>
@@ -1689,8 +1689,8 @@
   naviguer();
   // La ville en cours se prépare en coulisses : la première leçon s'ouvre sans attendre.
   setTimeout(() => chargerVille(villeCourante()).catch(() => {}), 1200);
-  // Les voix se rangent dans le téléphone : d'abord le quartier en cours, puis tout le reste.
-  const preparerVoix = () => { const s = prochaineEtape(); SONS.toutPreparer([...(s ? [s.q.id] : []), "commun"]); };
+  // Les voix se rangent dans le téléphone : d'abord le quartier en cours, puis le reste des villes ouvertes.
+  const preparerVoix = () => { const s = prochaineEtape(); SONS.toutPreparer([...(s ? [s.q.id] : []), "commun"], VILLES.filter(villeOuverte).map((v) => v.id)); };
   setTimeout(preparerVoix, 2500);
   window.addEventListener("online", preparerVoix);
 

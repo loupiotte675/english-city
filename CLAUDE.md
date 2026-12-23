@@ -41,7 +41,7 @@
 - Simulateur de situations : vraies conversations à choix et à écrire (commander, réserver, se plaindre, appeler un support…) : ce sont les missions.
 - Chaque notion est expliquée simplement en français, comme à un enfant de 11 ans, avec un exemple de la vie courante.
 - Je trouve les réponses moi-même (écrire, dictée, remettre dans l'ordre, compléter) au lieu de recopier.
-- Audio : de vraies voix enregistrées (A1 fait, voir « Les voix »), la synthèse du téléphone (speechSynthesis) en secours. Toujours réécoutable, avec un bouton « lent ».
+- Audio : de vraies voix enregistrées, de A1 à C1 (voir « Les voix »), la synthèse du téléphone (speechSynthesis) en secours. Toujours réécoutable, avec un bouton « lent ».
 - **Mode silencieux** (haut-parleur à l'accueil, dans les leçons et missions, et Réglages) : je ne peux pas toujours parler ni écouter. Tout doit rester faisable sans son ni micro : tout nouvel exercice d'écoute ou de parole a sa version à lire ou à écrire (`muet()` dans app.js ; `muet: { consigne, texte }` sur une étape si le texte seul donnerait la réponse).
 - Révision du vocabulaire façon Anki, mais en jeu (répétition espacée, boîtes 0 à 7, intervalles 0-1-2-4-8-16-32-64 jours). Les mots d'une leçon entrent dans le carnet quand on la termine. Plus un mot est connu, plus l'exercice demande de le produire soi-même.
 - Les exercices ratés reviennent une fois à la fin de la leçon.
@@ -76,9 +76,12 @@ Photos : `img/guides/emilie.jpg`, `manon.jpg`, `meghane.jpg`, `kira.jpg` (photos
 - **Nouveau texte ou texte modifié dans une ville enregistrée : lancer `node outils/voix.mjs A1`** (n'enregistre que ce qui a changé), puis `construire.mjs`, qui refuse s'il manque un son. Installation de Kokoro : en tête de `outils/voix.mjs`. Le modèle ne va jamais dans le dépôt.
 - Le texte affiché ne change jamais pour la voix : les corrections de prononciation (« Emily » pour Émilie, « Megan » pour Méghane, live, close, £…) sont dans `aDire` et `SONS` de `outils/voix.mjs`.
 - `outils/voix-textes.mjs` trouve tout ce qui se dit à voix haute. Nouvel endroit où l'appli parle : l'ajouter là, et passer par `prononcer`, `dire` ou `direSuite` (app.js), jamais par speechSynthesis en direct.
-- Sons : Opus mono 24 kbit/s, même volume, un fichier par quartier, par chapitre et par groupe de packs dans `voix/`, index dans `contenu/voix-a1.js` (fabriqués, ne pas modifier à la main). `voix.js` les choisit et les joue : la bonne voix, sinon la même phrase par une autre, sinon le téléphone. Un dialogue ou un chapitre pas enregistré en entier (A2 et plus) reste tout entier à la voix du téléphone.
-- Cache à part, `anglais-voix`, gardé d'une version à l'autre : le quartier en cours d'abord, le reste en arrière-plan.
-- Nouvelle ville : `node outils/voix.mjs A2`, ajouter `"a2"` dans `NIVEAUX` de `voix.js`, et les figurants dans `KOKORO`.
+- Sons : Opus mono 24 kbit/s, même volume, un fichier par quartier, par chapitre et par groupe de packs dans `voix/`, index dans `contenu/voix-a1.js` (fabriqués, ne pas modifier à la main). `voix.js` les choisit et les joue : la bonne voix, sinon la même phrase par une autre, sinon le téléphone. Un dialogue ou un chapitre pas enregistré en entier reste tout entier à la voix du téléphone. Une réplique « … » est un silence.
+- Cache à part, `anglais-voix`, gardé d'une version à l'autre : le quartier en cours d'abord, puis le reste des villes ouvertes en arrière-plan. Tout fait 150 Mo : jamais les villes pas encore ouvertes.
+- Fait : A1 à C1, roman, série, boss et packs (29 800 phrases). Une phrase déjà dite par la même voix dans une ville d'avant n'est pas refaite.
+- Beaucoup de figurants sont un mélange de deux voix (« bf_lily:0.4+af_nova:0.6 ») : nouveau personnage, l'ajouter dans `KOKORO`, avec une voix bien différente des autres du même dialogue.
+- Mots à double prononciation (read au passé, live, close, used to…) : règles `SONS`, `LU` et `EN_DIRECT` dans `outils/voix.mjs`. À compléter pour chaque nouveau texte.
+- Toute une ville à refaire : c'est long (plusieurs heures sur un PC). `--liste` et `--reprendre` permettent de fabriquer les sons ailleurs.
 - Contrôles : `node outils/jouer.mjs A1 --son` (aucun texte sans son) et `node outils/voix-test.mjs` (écoute réelle, avec et sans internet).
 
 ## La motivation

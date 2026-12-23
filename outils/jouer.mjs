@@ -35,7 +35,7 @@ await page.addInitScript(() => { const t = sessionStorage.getItem("tout"); if (t
 await page.reload(); await page.waitForSelector(".ville");
 if (son) await page.evaluate(async () => { // chaque phrase est « dite » d'un coup, et notée si elle n'a pas d'enregistrement
   await window.SONS.pret; const vus = new Set();
-  window.__noter = (texte, voix) => { const k = `${voix}|${texte}`; if (vus.has(k)) return; vus.add(k); window.__dit(`${window.SONS.connaitVoix(texte, voix) ? "bon" : window.SONS.connait(texte) ? "autre" : "RIEN"}|${k}`); };
+  window.__noter = (texte, voix) => { if (!window.TEXTES_VOIX.cleVoix(texte)) return; const k = `${voix}|${texte}`; if (vus.has(k)) return; vus.add(k); window.__dit(`${window.SONS.connaitVoix(texte, voix) ? "bon" : window.SONS.connait(texte) ? "autre" : "RIEN"}|${k}`); };
   window.SONS.jouer = (texte, voix, o) => { window.__noter(texte, voix); setTimeout(() => { o.debut(); setTimeout(o.fin); }); };
   const voir = (el) => { if (el.nodeType === 1) [el, ...el.querySelectorAll("[data-dire]")].forEach((x) => { if (x.dataset.dire) window.__noter(x.dataset.dire, x.dataset.guide || "kira"); }); };
   new MutationObserver((l) => l.forEach((m) => m.addedNodes.forEach(voir))).observe(document.body, { childList: true, subtree: true });
@@ -104,7 +104,10 @@ await page.evaluate(() => { // les histoires : un chapitre ou un épisode du dé
   window.__histoire = async (type, n) => {
     const large = []; document.querySelector("#app").innerHTML = ""; window.__serie = null; location.hash = `#/${type}/${n}`;
     const bouton = await attendre(type === "roman" ? "#pr-fin" : "#ep-suite"); if (document.documentElement.scrollWidth > innerWidth + 1) large.push(`${type} ${n}`);
-    const mots = document.querySelectorAll(".m"); if (mots.length < 50) throw new Error("pas de mots à toucher"); mots[20].click(); await attendre(".mot-panneau .mp-fr");
+    const toucher = async () => { const mots = document.querySelectorAll(".m"); if (mots.length < 50) throw new Error("pas de mots à toucher"); mots[20].click(); await attendre(".mot-panneau .mp-fr"); };
+    const auSon = window.__noter && type === "episode"; // avec le son, la première écoute se fait sans texte : on l'écoute en entier
+    const ecouterTout = async () => { document.querySelector("#ep-jouer").click(); while (!/Fin de l'épisode/.test(document.querySelector(".poste-lieu").textContent)) await new Promise((r) => setTimeout(r, 50)); };
+    if (auSon) await ecouterTout(); else await toucher();
     if (type === "roman" && !document.querySelector(".m.neuf")) throw new Error("aucun mot nouveau souligné");
     if (window.__noter && type === "roman") { // tout le chapitre écouté, puis chaque mot touché
       document.querySelector("#mp-fermer").click(); const b = document.querySelector("#pr-jouer"); b.click(); await attendre(".lu-la"); while (/Pause/.test(b.textContent)) await new Promise((r) => setTimeout(r, 100));
@@ -112,7 +115,11 @@ await page.evaluate(() => { // les histoires : un chapitre ou un épisode du dé
     }
     bouton.click(); while (!window.__serie) await new Promise((r) => setTimeout(r, 50));
     for (const e of window.__serie) await window.__etape(e, `${type} ${n}`);
-    if (type === "episode") (await attendre('.page-serie[data-etape="3"] #ep-suite')).click();
+    if (type === "episode") {
+      const fini = await attendre('.page-serie[data-etape="3"] #ep-suite');
+      if (auSon) { await ecouterTout(); await toucher(); document.querySelectorAll(".ep-texte .m").forEach((m) => window.__noter(m.textContent, "kira")); }
+      fini.click();
+    }
     await attendre(".fin"); const score = document.querySelector(".fin-stats b").textContent; if (score !== "100 %") throw new Error(`score ${score}`); return large;
   };
 });

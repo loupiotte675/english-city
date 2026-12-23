@@ -120,16 +120,17 @@ const bilan = suite ? suite.controler({ window, charger, lire, existe, faute, al
 
 // ───────────── Les voix : chaque texte dit à voix haute a son enregistrement (outils/voix.mjs) ─────────────
 const { textesDe } = await import("./voix-textes.mjs");
+const la = new Set(); // une phrase déjà dite par la même voix dans une ville d'avant n'est pas refaite
 for (const v of V) {
   const f = `contenu/voix-${v.id.toLowerCase()}.js`; if (!existe(f)) continue; charger(f);
-  const { paquets } = window.VOIX_ENREGISTREES[v.id], la = new Set(); let octets = 0;
+  const { paquets } = window.VOIX_ENREGISTREES[v.id]; let octets = 0, n = 0;
   Object.entries(paquets).forEach(([nom, p]) => {
-    const t = Object.entries(p.sons).reduce((a, [voix, l]) => a + l.split("\n").reduce((b, x) => { const k = x.lastIndexOf("|"); la.add(`${voix}|${x.slice(0, k)}`); return b + +x.slice(k + 1); }, 0), 0);
+    const t = Object.entries(p.sons).reduce((a, [voix, l]) => a + l.split("\n").reduce((b, x) => { const k = x.lastIndexOf("|"); la.add(`${voix}|${x.slice(0, k)}`); n++; return b + +x.slice(k + 1); }, 0), 0);
     if (!existe(`voix/${p.fichier}`) || fs.statSync(path.join(RACINE, "voix", p.fichier)).size !== p.octets || t !== p.octets) faute(f, `fichier de sons absent ou abîmé : ${nom}`); octets += p.octets;
   });
   const manque = textesDe(v.id).textes.filter((t) => !la.has(`${t.voix}|${t.cle}`));
   if (manque.length) faute("voix", `${manque.length} phrase(s) ${v.id} sans enregistrement (node outils/voix.mjs ${v.id}) : ${manque.slice(0, 5).map((t) => t.texte).join(" / ")}`);
-  bilan[`voix ${v.id}`] = `${la.size} phrases, ${(octets / 1e6).toFixed(1)} Mo`;
+  bilan[`voix ${v.id}`] = `${n} phrases, ${(octets / 1e6).toFixed(1)} Mo`;
 }
 
 // ───────────── Le service worker : tous les fichiers de l'appli ─────────────

@@ -4,7 +4,7 @@ window.TEXTES_VOIX = (() => {
   // Deux écritures de la même phrase ont la même clé : « Tea », « tea » et « tea. » se disent pareil.
   const cleVoix = (t) => t.toLowerCase().replace(/[“”"«»]/g, "").replace(/[’‘]/g, "'").replace(/\s+/g, " ").replace(/[\s.…,;:]+$/, "").trim();
   const enPhrases = (t) => t.split(/(?<=[.!?…](?:["”]|\s?»)?)\s+(?!»)/);
-  const phrasesLecture = (t) => (t.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [t]).map((p) => p.trim()).filter(Boolean);
+  const phrasesLecture = (t) => (t.match(/(?:[^.!?]|\.(?=\d|m\.))+(?:[.!?]+[’'”"»]*|$)/g) || [t]).map((p) => p.trim()).filter(Boolean);
   // Un chapitre du roman : paragraphes séparés par une ligne vide, « = » pour la traduction, « > » pour l'écran vert.
   const couperChapitre = (t) => t.trim().replace(/"([^"\n]*)"/g, "“$1”").split(/\n\s*\n/).map((bloc) => {
     const l = bloc.split("\n").map((x) => x.trim()).filter(Boolean), en = l.filter((x) => x[0] !== "="), fr = l.filter((x) => x[0] === "=").map((x) => x.slice(1).trim()).join(" ");

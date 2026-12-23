@@ -30,15 +30,20 @@ def preparer(a):
     a[:m] *= np.linspace(0, 1, m); a[-m * 4:] *= np.linspace(1, 0, m * 4)
     return a
 
+def style(k, voix):
+    """Une voix, ou un mélange : « bf_emma:0.4+af_sky:0.6 »."""
+    parts = [x.split(":") for x in voix.split("+")]
+    return k.get_voice_style(voix) if len(parts) == 1 else sum(k.get_voice_style(v) * float(n) for v, n in parts).astype(np.float32)
+
 def principal(modele, fichier):
     o = ort.SessionOptions(); o.intra_op_num_threads = 1; o.inter_op_num_threads = 1
     k = Kokoro.from_session(ort.InferenceSession(f"{modele}/kokoro-v1.0.onnx", o, providers=["CPUExecutionProvider"]), f"{modele}/voices-v1.0.bin")
     for x in json.load(open(fichier, encoding="utf-8")):
-        langue = "en-gb" if x["voix"][0] == "b" else "en-us"
+        langue = "en-us" if x["voix"][0] == "a" else "en-gb"
         p = k.tokenizer.phonemize(x["texte"], langue)
         for motif, mieux in x["sons"]:
             p = re.sub(motif, mieux, p)
-        a, _ = k.create(p, voice=x["voix"], speed=x["vitesse"], lang=langue, is_phonemes=True, trim=False)
+        a, _ = k.create(p, voice=style(k, x["voix"]), speed=x["vitesse"], lang=langue, is_phonemes=True, trim=False)
         a = preparer(np.asarray(a).reshape(-1))
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(HZ), "-ac", "1", "-i", "-", "-c:a", "libopus", "-b:a", "24k", "-vbr", "on",
                         "-application", "voip", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", "-f", "ogg", x["sortie"]], input=a.tobytes(), check=True)

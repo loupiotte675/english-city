@@ -1,20 +1,21 @@
 // Les vraies voix : des enregistrements (Kokoro) rangés par quartier dans voix/, avec la voix du téléphone en secours.
-// Les sons sont fabriqués par outils/voix.mjs ; l'index contenu/voix-a1.js dit où se trouve chaque phrase.
+// Les sons sont fabriqués par outils/voix.mjs ; les index contenu/voix-*.js disent où se trouve chaque phrase.
 
 // ───────────── Trouver et jouer un enregistrement ─────────────
 window.SONS = (() => {
   "use strict";
   const { cleVoix } = window.TEXTES_VOIX;
-  const NIVEAUX = ["a1"]; // les villes déjà enregistrées (outils/voix.mjs)
+  const NIVEAUX = ["a1", "a2", "b1", "b2", "c1"]; // les villes déjà enregistrées (outils/voix.mjs)
   const CACHE = "anglais-voix"; // à part, pour rester d'une version à l'autre ; sw.js le garde aussi
   const ATTENTE = 5000; // un paquet qui met plus longtemps à arriver : on parle autrement, il servira la prochaine fois
+  const SILENCE = 900; // la durée d'une réplique muette (« … »)
   const paquets = {}, index = new Map(), genres = {}; // index : phrase → [{ voix, paquet, de, a }]
   const enMain = new Map(), enRoute = new Map(), dansLeTel = new Set();
 
-  function lire({ genres: g, paquets: p }) {
+  function lire({ genres: g, paquets: p }, niveau) {
     Object.assign(genres, g);
     Object.entries(p).forEach(([nom, { fichier, octets, sons }]) => {
-      paquets[nom] = { fichier, octets }; let ou = 0;
+      paquets[nom] = { fichier, octets, niveau }; let ou = 0;
       Object.entries(sons).forEach(([voix, liste]) => liste.split("\n").forEach((l) => {
         const k = l.lastIndexOf("|"), cle = l.slice(0, k), n = +l.slice(k + 1);
         if (!index.has(cle)) index.set(cle, []); index.get(cle).push({ voix, paquet: nom, de: ou, a: (ou += n) });
@@ -22,7 +23,9 @@ window.SONS = (() => {
     });
   }
   const script = (src) => new Promise((oui, non) => { const s = document.createElement("script"); s.src = src; s.onload = oui; s.onerror = non; document.head.appendChild(s); });
-  const pret = Promise.all(NIVEAUX.map((n) => script(`contenu/voix-${n}.js`).then(() => lire(window.VOIX_ENREGISTREES[n.toUpperCase()])).catch(() => {}))).then(ranger).catch(() => {});
+  // Tous les index arrivent ensemble, mais ils se lisent dans l'ordre des villes : à égalité, c'est le son de la ville la plus ancienne (déjà dans le téléphone) qui sert.
+  const pret = Promise.all(NIVEAUX.map((n) => script(`contenu/voix-${n}.js`).then(() => n.toUpperCase(), () => null)))
+    .then((prets) => prets.forEach((n) => { const x = n && window.VOIX_ENREGISTREES[n]; if (x) { lire(x, n); delete window.VOIX_ENREGISTREES[n]; } })).then(ranger).catch(() => {});
 
   // ───── Le cache des sons ─────
   const adresse = (nom) => `voix/${paquets[nom].fichier}`;
@@ -49,12 +52,13 @@ window.SONS = (() => {
     enRoute.set(nom, p); const fini = () => enRoute.delete(nom); p.then(fini, fini); return p;
   }
   // Tout télécharger, un paquet après l'autre, les premiers d'abord. Sans réseau : on reprendra plus tard.
-  let ordre = [], enCours = false;
-  async function toutPreparer(dAbord = []) {
-    await pret; ordre = dAbord; if (enCours) return; enCours = true;
+  // villes : seulement celles qui sont ouvertes. Les sons des autres (une trentaine de Mo par ville) attendront qu'on y arrive ; d'ici là, un son demandé arrive par internet.
+  let ordre = [], villes = null, enCours = false;
+  async function toutPreparer(dAbord = [], ouvertes = null) {
+    await pret; ordre = dAbord; villes = ouvertes; if (enCours) return; enCours = true;
     try {
       for (;;) {
-        const manque = Object.keys(paquets).filter((n) => !dansLeTel.has(n) && !enMain.has(n)), eco = (navigator.connection || {}).saveData;
+        const manque = Object.keys(paquets).filter((n) => !dansLeTel.has(n) && !enMain.has(n) && (!villes || villes.includes(paquets[n].niveau))), eco = (navigator.connection || {}).saveData;
         const nom = ordre.find((n) => manque.includes(n)) || (eco ? null : manque[0]); // économiseur de données : seulement le quartier en cours
         if (!nom || !navigator.onLine) break; await chercher(nom);
         if (dansLeTel.has(nom)) enMain.delete(nom); // rangé : inutile de le garder aussi en mémoire
@@ -83,7 +87,9 @@ window.SONS = (() => {
   // rythme : 1 = tel qu'enregistré. Le navigateur étire le son sans changer la hauteur de la voix.
   // coupe : un appel ou une autre appli a arrêté le son. secours : pas d'enregistrement, à la voix du téléphone de parler.
   async function jouer(texte, voix, { rythme = 1, debut, fin, coupe, secours }) {
-    taire(); const t = tour, b = await son(texte, voix); if (t !== tour) return;
+    taire(); const t = tour;
+    if (!cleVoix(texte)) { debut(); return void setTimeout(() => { if (t === tour) fin(); }, SILENCE); } // « … » : le personnage se tait, on laisse un blanc
+    const b = await son(texte, voix); if (t !== tour) return;
     if (!b) return secours();
     url = URL.createObjectURL(b); let commence = false;
     audio.src = url; audio.preservesPitch = audio.webkitPreservesPitch = true; audio.defaultPlaybackRate = audio.playbackRate = Math.min(2, Math.max(0.4, rythme));
@@ -93,5 +99,5 @@ window.SONS = (() => {
     audio.onerror = () => { if (t === tour) { taire(); secours(); } };
     audio.play().catch((e) => { if (t !== tour) return; taire(); if (e.name === "NotAllowedError") coupe(); else secours(); }); // pas encore touché l'écran : silence, comme avant
   }
-  return { pret, jouer, taire, toutPreparer, chercher, connait: (texte) => index.has(cleVoix(texte)), connaitVoix: (texte, voix) => choix(texte, voix).some((x) => x.voix === voix), get vide() { return !index.size; }, get etat() { return { paquets, dansLeTel }; } };
+  return { pret, jouer, taire, toutPreparer, chercher, connait: (texte) => !cleVoix(texte) || index.has(cleVoix(texte)), connaitVoix: (texte, voix) => choix(texte, voix).some((x) => x.voix === voix), get vide() { return !index.size; }, get etat() { return { paquets, dansLeTel }; } };
 })();
