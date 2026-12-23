@@ -1597,6 +1597,7 @@
   const OUTILS = { D: () => D, $, $$, esc, G, VOIX, VILLES, ICONE, iso, ajout, ecart, sauver, pratique, statsSemaine, villeOuverte, ajouterMots, plein, ongletActif: (n) => ongletActif(n), route, fichier, bip, toast, muet, boutonSon, synth, enonce, dire, parle, melange, guideBulle, animerBulles, decorLieu, jouerSerie, ecranFin, villeCourante, testReussi, rejouer: (f) => { rejouer = f; }, confettis, ronds };
   histoires = window.HISTOIRES(OUTILS);
   packs = window.PACKS_DE_MOTS(OUTILS);
+  window.VIDEOS(OUTILS);
   route(/.*/, () => ecranVille());
   window.addEventListener("hashchange", naviguer);
   window.__ecrans = routes.slice(0, -1).map(([re]) => re); // pour les tests automatiques

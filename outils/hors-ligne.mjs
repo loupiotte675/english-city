@@ -20,7 +20,7 @@ const etat = await page.evaluate(async () => {
   const r = {}; for (const v of window.VILLES.filter((x) => x.fichiers)) { try { await window.__chargerVille(v.id); r[v.id] = true; } catch (e) { r[v.id] = false; } } return r;
 });
 ok(`les villes s'ouvrent hors ligne (${Object.keys(etat).join(", ")})`, Object.values(etat).every(Boolean));
-for (const [h, s] of [["#/lecon/cafe-3", ".lecteur, .scene"], ["#/revision", ".boites"], ["#/progres", ".tuiles-stats"], ["#/plus", "#carte-rappel"], ["#/histoires", ".histoires"], ["#/roman", ".roman"], ["#/serie", ".serie"], ["#/packs", ".packs"], ["#/videos", ".videos"]]) {
+for (const [h, s] of [["#/lecon/cafe-3", ".lecteur, .scene"], ["#/revision", ".boites"], ["#/progres", ".tuiles-stats"], ["#/plus", "#carte-rappel"], ["#/histoires", ".histoires"], ["#/roman", ".roman"], ["#/serie", ".serie"], ["#/packs", "#/videos", ".packs"], ["#/videos", ".videos"]]) {
   if (!(await page.evaluate((x) => window.__ecrans.some((r) => r.test(x)), h.slice(1)))) continue;
   await page.evaluate((x) => { location.hash = x; }, h);
   ok(`${h} s'ouvre hors ligne`, await page.waitForSelector(s, { timeout: 5000 }).then(() => true, () => false));

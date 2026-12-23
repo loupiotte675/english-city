@@ -86,9 +86,10 @@ window.HISTOIRES = (A) => {
   // ───────────── Les mots à toucher ─────────────
   const cle = (s) => s.toLowerCase().replace(/[’‘]/g, "'").trim();
   const echap = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  let lexique = null;
+  let lexique = null, tailleLex = 0;
   function traduire(forme) {
-    if (!lexique) { lexique = new Map(); (window.LEXIQUE || "").split("\n").forEach((l) => { const [f, en, fr] = l.split("|"); if (f) lexique.set(f, { en: en || f, fr }); }); }
+    const taille = (window.LEXIQUE || "").length + (window.DICO_FR || "").length;
+    if (!lexique || taille !== tailleLex) { tailleLex = taille; lexique = new Map(); [window.LEXIQUE, window.DICO_FR].filter(Boolean).join("\n").split("\n").forEach((l) => { const [f, en, fr] = l.split("|"); if (f) lexique.set(f, { en: en || f, fr }); }); }
     return lexique.get(cle(forme)) || lexique.get(cle(forme).replace(/'s$/, "")) || null;
   }
   // Chaque mot devient un bouton discret. Les mots nouveaux (ceux du chapitre) sont soulignés, même en plusieurs mots.
@@ -112,13 +113,15 @@ window.HISTOIRES = (A) => {
     const p = el.closest("[data-en]"), en = enPhrases(p ? p.dataset.en : ""), fr = enPhrases(p ? p.dataset.fr || "" : "");
     const k = en.findIndex((x) => new RegExp(`(?<![A-Za-z'])${echap(forme)}(?![A-Za-z'])`).test(x)), court = k >= 0 && en[k].length <= 110;
     const ex = court ? en[k].replace(/[“”"]/g, "") : "", exfr = court && en.length === fr.length ? fr[k].replace(/«\s*|\s*»/g, "") : "";
+    const libre = p && p.dataset.fr === undefined; // dans une vidéo : pas de traduction du paragraphe, on peut écrire la sienne
     const nomPropre = m && /^\(un nom propre\)/.test(m.fr), garde = m && !nomPropre && !/^\(|forme courte/.test(m.fr), deja = m && A.D().cartes[m.en];
     const b = document.createElement("div"); b.className = "mot-panneau"; b.setAttribute("role", "dialog");
     b.innerHTML = `<div class="mp-tete">${muet() ? "" : `<button class="gros-son petit" data-dire="${esc(forme)}" data-guide="${voix}" aria-label="Écouter le mot">${ICONE.son}</button>`}<div><b>${esc(forme)}</b>${m && cle(m.en) !== cle(forme) ? `<small>vient de « ${esc(m.en)} »</small>` : ""}</div><button class="bouton-rond petit" id="mp-fermer" aria-label="Fermer">${ICONE.fermer}</button></div>
-      <p class="mp-fr">${m ? esc(nomPropre ? "C'est un nom propre." : m.fr) : "Je n'ai pas ce mot. Regarde la traduction du paragraphe."}</p>
-      ${garde ? `<button class="gros-bouton ${deja ? "secondaire" : "vert"}" id="mp-garder" ${deja ? "disabled" : ""}>${deja ? "Déjà dans ton carnet" : `${IC.plus} Ajouter au carnet`}</button>` : ""}`;
+      <p class="mp-fr">${m ? esc(nomPropre ? "C'est un nom propre." : m.fr) : libre ? "Je n'ai pas ce mot. Tu sais ce qu'il veut dire ? Écris-le pour le garder." : "Je n'ai pas ce mot. Regarde la traduction du paragraphe."}</p>
+      ${garde ? `<button class="gros-bouton ${deja ? "secondaire" : "vert"}" id="mp-garder" ${deja ? "disabled" : ""}>${deja ? "Déjà dans ton carnet" : `${IC.plus} Ajouter au carnet`}</button>` : !m && libre ? `<form class="mp-libre"><input class="saisie" id="mp-sens" autocomplete="off" placeholder="En français…" aria-label="Traduction en français"><button class="gros-bouton vert">Garder</button></form>` : ""}`;
     document.body.appendChild(b);
     $("#mp-fermer").onclick = fermerMot;
+    const f = $(".mp-libre"); if (f) f.onsubmit = (ev) => { ev.preventDefault(); const sens = $("#mp-sens").value.trim(); if (!sens) return $("#mp-sens").focus(); const mot = cle(forme); ranger({ en: mot, fr: sens }, ex, ""); bip("ok"); f.outerHTML = `<p class="mp-garde">« ${esc(mot)} » est dans ton carnet.</p>`; };
     const g = $("#mp-garder"); if (g && !deja) g.onclick = () => { ranger(m, ex, exfr); bip("ok"); g.textContent = "Ajouté à ton carnet"; g.disabled = true; g.className = "gros-bouton secondaire"; };
     A.dire(forme, voix);
   }

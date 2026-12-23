@@ -79,5 +79,9 @@ export function controler({ window, charger, lire, existe, faute, alerte, vus, c
     });
   });
   ecrire("contenu/sommaire-histoires.js", `window.INFO_HISTOIRES = ${JSON.stringify(info)};\n`);
+  // Pour « Mes séries » : toutes les formes courantes que l'appli sait traduire, en plus du lexique (chargé seulement avec le lecteur vidéo).
+  const tout = fabriquer({ manuel: lire("outils/lexique-manuel.txt"), irreguliers: lire("outils/irreguliers.txt"), mots: [...vus.values()] }).trouver, deja = new Set(sortie.map((l) => l.split("|")[0])), plus = [];
+  new Set([...`${window.DICO} ${window.DICO_RARE || ""}`.toLowerCase().split(/\s+/), ...[...vus.keys()].filter((k) => !k.includes(" "))]).forEach((f) => { if (!f || deja.has(f)) return; const m = tout(f); if (m) plus.push(`${f}|${cle(m.en) === f ? "" : m.en}|${m.fr}`); });
+  ecrire("contenu/dico-fr.js", `window.DICO_FR = ${JSON.stringify(plus.sort().join("\n"))};\n`); bilan.dicoVideos = plus.length + sortie.length;
   bilan.lexique = sortie.length; return bilan;
 }
