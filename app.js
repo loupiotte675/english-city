@@ -428,7 +428,7 @@
     return mieux;
   }
   // Renvoie les fautes repérées : { debut, fin, mieux, pourquoi }, dans l'ordre du texte.
-  function relire(brut) {
+  function relire(brut, familier) { // familier : gonna, wanna, dude… sont permis
     const t = droit(brut), fautes = [];
     const libre = (a, b) => !fautes.some((f) => a < f.fin && b > f.debut);
     const noter = (debut, fin, mieux, pourquoi) => { if (libre(debut, fin) && mieux !== t.slice(debut, fin)) fautes.push({ debut, fin, mieux, pourquoi }); };
@@ -445,6 +445,7 @@
     for (const m of t.matchAll(/[A-Za-zÀ-ÿ]+(?:'[a-z]+)?/g)) {
       const mot = m[0], bas = mot.toLowerCase(), piege = (window.MOTS_PIEGES || {})[bas.normalize("NFD").replace(/[\u0300-\u036f]/g, "")];
       const debutPhrase = !t.slice(0, m.index).split(/[.!?\n]/).pop().trim();
+      if (familier && /^(gonna|wanna|gotta|kinda|dunno|omg|lol|brb|tbh|idk|nvm|bro|bestie|yo|sup|hey|ugh|yep|nope|yikes|oops|dope|legit|sketchy|meh)$/.test(bas)) continue;
       if (piege && !/^(Ami|Mais)$/.test(mot)) { noter(m.index, m.index + mot.length, piege, "Orthographe à revoir : c'est l'écriture anglaise de ce mot."); continue; }
       const nom = /^\p{Lu}/u.test(mot);
       if (mot.includes("'") || mot.length < 3 || (nom && (!debutPhrase || mot.length < 5)) || /^(caf|fianc|clich)é/i.test(mot) || Object.values({ ...G, ...VOIX }).some((g) => g.nom === mot)) continue; // les noms propres passent
@@ -894,7 +895,7 @@
       $("#red-aide", corps)?.addEventListener("click", (ev) => { $$(".red-points small", corps).forEach((x) => { x.hidden = false; }); ev.currentTarget.remove(); });
       function corriger() {
         clearTimeout(attente); zone.blur();
-        const t = zone.value.trim(), n = norm(t), fautes = relire(t);
+        const t = zone.value.trim(), n = norm(t), fautes = relire(t, e.familier);
         const trouves = e.points.map(([, re, , brut]) => new RegExp(re, "i").test(n) && (!brut || t.includes(brut)));
         points.forEach((li, i) => { li.className = trouves[i] ? "oui" : "non"; $("small", li).hidden = trouves[i]; });
         const manque = trouves.filter((x) => !x).length, court = compterMots(t) < e.mots, ok = !manque && !court;

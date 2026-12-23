@@ -41,4 +41,6 @@ window.ENTREES = {
   entretien: { image: "manon", entree: ["Take a seat. I don't bite, I promise.", "Assieds-toi. Je ne mords pas, promis."], mission: ["Straighten your collar. It's your turn.", "Redresse ton col. C'est ton tour."] },
   labo: { image: "kira", entree: ["Welcome to my lab! Don't touch anything!", "Bienvenue dans mon labo ! Ne touche à rien !"], mission: ["Quick! The robot is singing again!", "Vite ! Le robot s'est remis à chanter !"] },
   humour: { image: "emilie", entree: ["Two drinks minimum, and no crying!", "Deux boissons minimum, et on ne pleure pas !"], mission: ["The comedian is ill. It's you, tonight!", "L'humoriste est malade. Ce soir, c'est toi !"] },
+  accents: { image: "kira", entree: ["All aboard! Mind your accent!", "En voiture ! Attention à ton accent !"], mission: ["I've lost my voice. You're the guide!", "J'ai perdu ma voix. C'est toi, le guide !"] },
+  argot: { image: "meghane", entree: ["Yo! Leave your textbook at the door!", "Yo ! Laisse ton manuel à l'entrée !"], mission: ["Half friends, half investors. Good luck!", "Moitié potes, moitié investisseurs. Bonne chance !"] },
 };

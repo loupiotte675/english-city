@@ -82,6 +82,7 @@ window.VOIX = {
   // Studio City (C1) : le tour du monde des accents
   nate: { nom: "Nate", voix: { lang: "en-AU", pitch: 0.75 } },
   dex: { nom: "Dex", voix: { lang: "en-US", pitch: 0.82 } },
+  hank: { nom: "Hank", voix: { lang: "en-US", pitch: 0.66 } },
   bella: { nom: "Bella", voix: { lang: "en-US", pitch: 1.18 } },
   hamish: { nom: "Hamish", voix: { lang: "en-GB", pitch: 0.66 } },
   fiona: { nom: "Fiona", voix: { lang: "en-GB", pitch: 1.08 } },
