@@ -498,7 +498,8 @@ beauty | beauté | What a beauty! | Quelle beauté !
 trick | tour, ruse | I know a card trick. | Je connais un tour de cartes.
 pool | piscine | The pool is cold. | La piscine est froide.
 main | principal | This is the main road. | C'est la route principale.
-mail | courrier | You have mail. | Tu as du courrier.` },
+mail | courrier | You have mail. | Tu as du courrier.
+lukewarm | tiède | My tea is lukewarm. | Mon thé est tiède.` },
 { titre: "Petits gestes, petites actions", icone: "action", mots: `blow | souffler | Blow out the candles! | Souffle les bougies !
 bless | bénir | Bless you! | À tes souhaits !
 include | comprendre, inclure | Does it include breakfast? | Le petit-déjeuner est compris ?
