@@ -40,4 +40,5 @@ window.ENTREES = {
   actus: { image: "emilie", entree: ["Welcome to the newsroom! Can you spell?", "Bienvenue à la rédaction ! Tu sais écrire sans fautes ?"], mission: ["Eighteen minutes left, and no front page!", "Plus que dix-huit minutes, et pas de une !"] },
   entretien: { image: "manon", entree: ["Take a seat. I don't bite, I promise.", "Assieds-toi. Je ne mords pas, promis."], mission: ["Straighten your collar. It's your turn.", "Redresse ton col. C'est ton tour."] },
   labo: { image: "kira", entree: ["Welcome to my lab! Don't touch anything!", "Bienvenue dans mon labo ! Ne touche à rien !"], mission: ["Quick! The robot is singing again!", "Vite ! Le robot s'est remis à chanter !"] },
+  humour: { image: "emilie", entree: ["Two drinks minimum, and no crying!", "Deux boissons minimum, et on ne pleure pas !"], mission: ["The comedian is ill. It's you, tonight!", "L'humoriste est malade. Ce soir, c'est toi !"] },
 };

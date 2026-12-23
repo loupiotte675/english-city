@@ -13,8 +13,8 @@ window.VILLES = [
   { id: "B2", nom: "Brightwell", sousTitre: "La ville des écrans et des débats", couleur: "#e2557a", mots: 4000,
     quartiers: ["cinema", "series", "debat", "actus", "entretien", "labo"], fichiers: ["contenu/outils-contenu.js", "contenu/b2-cinema.js", "contenu/b2-series.js", "contenu/b2-debat.js", "contenu/b2-actus.js", "contenu/b2-entretien.js", "contenu/b2-labo.js", "contenu/b2-test.js"] },
   { id: "C1", nom: "Studio City", sousTitre: "Comprendre comme un natif", couleur: "#4a3aa8", mots: 8000, vague: 6,
+    quartiers: ["humour"], fichiers: ["contenu/outils-contenu.js", "contenu/c1-humour.js"],
     prevus: [
-      { nom: "Le Club de l'humour", situation: "Blagues, ironie, sous-entendus", dessin: "humour", couleur: "#f2994a" },
       { nom: "Le Tour des accents", situation: "UK, US, Australie, Écosse, Irlande…", dessin: "accents", couleur: "#0097b2" },
       { nom: "La Rue de l'argot", situation: "Argot et langage familier", dessin: "argot", couleur: "#e2557a" },
       { nom: "Le Bar des expressions", situation: "Expressions idiomatiques", dessin: "bar", couleur: "#d35400" },

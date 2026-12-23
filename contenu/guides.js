@@ -79,6 +79,17 @@ window.VOIX = {
   iris: { nom: "Iris", voix: { lang: "en-AU", pitch: 1.05 } },
   repondeur: { nom: "Voicemail", voix: { lang: "en-GB", pitch: 0.9 } },
   tourisme: { nom: "Tourist office", voix: { lang: "en-IE", pitch: 1.0 } },
+  // Studio City (C1) : le tour du monde des accents
+  nate: { nom: "Nate", voix: { lang: "en-AU", pitch: 0.75 } },
+  dex: { nom: "Dex", voix: { lang: "en-US", pitch: 0.82 } },
+  bella: { nom: "Bella", voix: { lang: "en-US", pitch: 1.18 } },
+  hamish: { nom: "Hamish", voix: { lang: "en-GB", pitch: 0.66 } },
+  fiona: { nom: "Fiona", voix: { lang: "en-GB", pitch: 1.08 } },
+  sinead: { nom: "Sinéad", voix: { lang: "en-IE", pitch: 1.12 } },
+  dev: { nom: "Dev", voix: { lang: "en-IN", pitch: 0.85 } },
+  anjali: { nom: "Anjali", voix: { lang: "en-IN", pitch: 1.1 } },
+  tunde: { nom: "Tunde", voix: { lang: "en-NG", pitch: 0.8 } },
+  sheila: { nom: "Sheila", voix: { lang: "en-AU", pitch: 1.15 } },
 };
 
 window.DEFIS = [

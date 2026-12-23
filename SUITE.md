@@ -50,7 +50,7 @@ Puis captures en 360 × 640 et 412 × 915, relecture de l'anglais, et envoi sur 
 - [x] 8 épisodes B2
 
 ### 6. C1 Studio City
-- [ ] Le Club de l'humour
+- [x] Le Club de l'humour
 - [ ] Le Tour des accents
 - [ ] La Rue de l'argot
 - [ ] Le Bar des expressions

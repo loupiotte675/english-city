@@ -75,7 +75,10 @@
     if (a) suite.splice(milieu, 0, exo(a));
     return suite;
   }
+  // En C1, les consignes passent en anglais.
+  const EN_ANGLAIS = { "Écoute. Ça veut dire quoi ?": "Listen. What does it mean?", "Complète la phrase": "Fill in the gap", "Écris en anglais": "Write it in English", "Relie chaque mot à sa traduction": "Match the words and their meanings", "Remets les mots dans l'ordre": "Put the words in the right order", "Écoute et écris la phrase": "Listen and write down the sentence" };
+  const consignes = (q, etapes) => (q.niveau === "C1" ? etapes.map((e) => (EN_ANGLAIS[e.consigne] ? { ...e, consigne: EN_ANGLAIS[e.consigne] } : e)) : etapes);
   // Toutes les leçons d'un quartier, prêtes à jouer.
-  const preparer = (q) => [...q.lecons, ...((window.LECONS_PLUS || {})[q.id] || [])].map((l) => (l.etapes ? l : construireLecon(l))).map((l) => ({ ...l, etapes: ajouterOral(l.etapes) }));
+  const preparer = (q) => [...q.lecons, ...((window.LECONS_PLUS || {})[q.id] || [])].map((l) => (l.etapes ? l : construireLecon(l))).map((l) => ({ ...l, etapes: ajouterOral(consignes(q, l.etapes)) }));
   window.LECONS = { preparer, trouDans, lireMots };
 })();
