@@ -67,6 +67,8 @@ window.VOIX = {
   hale: { nom: "Inspector Hale", voix: { lang: "en-GB", pitch: 0.9 } },
   vane: { nom: "Councillor Vane", voix: { lang: "en-GB", pitch: 0.76 } },
   pike: { nom: "Mrs Pike", voix: { lang: "en-GB", pitch: 1.25 } },
+  maggie: { nom: "Maggie", voix: { lang: "en-IE", pitch: 1.12 } },
+  jamie: { nom: "Jamie", voix: { lang: "en-GB", pitch: 1.6 } },
   appel: { nom: "Someone on the phone", voix: { lang: "en-GB", pitch: 0.95 } },
   // Harbourton (B1) et la suite
   owen: { nom: "Owen", voix: { lang: "en-GB", pitch: 0.72 } },

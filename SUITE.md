@@ -58,7 +58,7 @@ Puis captures en 360 × 640 et 412 × 915, relecture de l'anglais, et envoi sur 
 - [x] Le Studio TV : boss final
 - [x] Test de niveau C1
 - [ ] 15 chapitres C1 du roman
-- [ ] 8 épisodes C1
+- [x] 8 épisodes C1
 
 ### 7. 8 000 mots
 - [ ] Packs de mots par thème dans Révision

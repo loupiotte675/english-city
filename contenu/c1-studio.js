@@ -151,7 +151,10 @@ F | You've gone grey. | Tu as les cheveux gris.
 E | You've gone deaf. I was shouting for hours. | Tu es devenu sourd. J'ai crié pendant des heures.
 F | I buried your coat. | J'ai enterré ton manteau.
 E | So I heard. I'll be needing it back. It's freezing. | C'est ce qu'on m'a dit. Je vais devoir le récupérer. On gèle.
-F | …Take mine. Take mine, you idiot. | …Prends le mien. Prends le mien, imbécile.` },
+F | …Take mine. Take mine, you idiot. | …Prends le mien. Prends le mien, imbécile.
+E | Did I miss the soup? | J'ai raté la soupe ?
+F | It's burnt. | Elle a brûlé.
+E | Good. I like it burnt. | Tant mieux. Je l'aime brûlée.` },
           { lieu: "The Night Desk. Five fifty-eight in the morning. | Le Night Desk. Cinq heures cinquante-huit du matin.", lignes: `
 S | Two minutes. Then I'm supposed to pull the plug. I've got an email about it and everything. | Deux minutes. Après, je suis censé tout débrancher. J'ai même reçu un e-mail là-dessus.
 G | Signed by whom? | Signé par qui ?
