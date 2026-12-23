@@ -14,7 +14,7 @@ jobs:
         if: matrix.lot > 3
         with: { name: "sons-${{ matrix.lot }}", run-id: 51350786409, github-token: "${{ github.token }}" }
       - run: |
-          pip install -q faster-whisper kokoro-onnx
+          pip install -q faster-whisper kokoro-onnx soundfile
           if [ -f sons-${{ matrix.lot }}.tar ]; then tar xf sons-${{ matrix.lot }}.tar; else
             sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; mkdir modele sons
             for f in kokoro-v1.0.onnx voices-v1.0.bin; do curl -fsSL --retry 5 -o modele/$f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done
@@ -25,7 +25,10 @@ jobs:
             for i in 0 1 2 3; do python voix.py modele t$i.json > o$i.txt & p[$i]=$!; done; for q in "${p[@]}"; do wait $q; done
             tar cf sons-${{ matrix.lot }}.tar sons
           fi
-          python ecoute.py ${{ matrix.lot }}
       - run: |
-          mkdir r; mv sons-${{ matrix.lot }}.tar ecoute-${{ matrix.lot }}.json r/; cd r; git init -q -b sons-${{ matrix.lot }}; git config user.name x; git config user.email x@x; git add -A; git commit -qm sons
+          mkdir r; cp sons-${{ matrix.lot }}.tar r/; cd r; git init -q -b sons-${{ matrix.lot }}; git config user.name x; git config user.email x@x; git add -A; git commit -qm sons
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" sons-${{ matrix.lot }}
+      - run: |
+          python ecoute.py ${{ matrix.lot }}
+          cd r; cp ../ecoute-${{ matrix.lot }}.json .; git add -A; git commit -qm ecoute
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" sons-${{ matrix.lot }}
