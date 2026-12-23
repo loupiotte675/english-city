@@ -1077,3 +1077,5 @@ select.champ { font-size: 17px; margin-bottom: 14px; }
 .reprise button { min-height: 48px; padding: 0 14px; border: 0; border-radius: 14px; background: color-mix(in srgb, var(--c) 16%, #fff); color: color-mix(in srgb, var(--c) 60%, #1d1a3a); font: inherit; }
 .reprise button:active { transform: translateY(2px); }
 .ecran-mission .reprise { margin-top: 12px; }
+.page-roman .reprise, .page-serie .reprise { --c: #8a4fd8; color: #2a2433; }
+.reprise.flotte { position: fixed; left: 0; right: 0; top: calc(66px + env(safe-area-inset-top)); width: calc(100% - 28px); max-width: 620px; margin: 0 auto; box-shadow: 0 6px 20px rgba(20, 14, 50, .28); }

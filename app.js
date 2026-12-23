@@ -603,7 +603,7 @@
     if (suite) {
       const mission = suite.type === "mission", titre = mission ? suite.q.mission.titre.replace(/^(Mission|Boss final) : /, "") : suite.l.titre;
       dock = { href: mission ? `#/mission/${suite.q.id}` : `#/lecon/${suite.l.id}`, c: suite.q.couleur, tag: suite.q.boss ? "Boss final · 8 min" : mission ? "Mission du quartier" : "Prochaine leçon · 5 min", titre: titre[0].toUpperCase() + titre.slice(1), lieu: suite.q.nom };
-      const part = enTrain(dock.href.slice(2)); if (part) dock.tag = `Reprendre · ${part} % fait`;
+      const part = enTrain(`${dock.href.slice(2)}/q`) || enTrain(dock.href.slice(2)); if (part) dock.tag = `Reprendre · ${part} % fait`;
     } else {
       const aTester = VILLES.find((v) => villeFinie(v) && !testReussi(v));
       if (aTester) dock = { href: `#/test/${aTester.id}`, c: "#1fa37e", tag: "Fin de la ville · 10 min", titre: `Test de niveau ${aTester.id}`, lieu: `Gare centrale de ${aTester.nom}` };
@@ -762,7 +762,7 @@
         }).join("")}
         <li><a class="lecon-ligne mission ${D.missions[q.id] ? "faite" : ""} ${missionOuverte(q) ? "" : "fermee"}" ${missionOuverte(q) ? `href="#/mission/${q.id}"` : `aria-disabled="true"`} style="--c:${q.couleur};--d:.2s">
           <span class="ll-num">${D.missions[q.id] ? ICONE.ok : missionOuverte(q) ? ICONE.etoile : ICONE.cadenas}</span>
-          <span class="ll-texte"><b>${esc(q.mission.titre)}</b><small>${missionOuverte(q) ? q.boss ? "Un épisode de 8 minutes, puis 15 questions" : enTrain(`mission/${q.id}`) ? `En cours · ${enTrain(`mission/${q.id}`)} %` : "Une vraie conversation avec " + nomsDe(q) : `Après les ${q.lecons.length} leçons`}</small></span>
+          <span class="ll-texte"><b>${esc(q.mission.titre)}</b><small>${missionOuverte(q) ? enTrain(`mission/${q.id}`) || enTrain(`mission/${q.id}/q`) ? `En cours · ${enTrain(`mission/${q.id}/q`) || enTrain(`mission/${q.id}`)} %` : q.boss ? "Un épisode de 8 minutes, puis 15 questions" : "Une vraie conversation avec " + nomsDe(q) : `Après les ${q.lecons.length} leçons`}</small></span>
           ${missionOuverte(q) ? `<span class="ll-go">${ICONE.jouer}</span>` : ""}
         </a></li>
         ${q.boss && D.vu.boss !== undefined ? `<li><a class="lecon-ligne" href="#/boss-texte" style="--c:${q.couleur}"><span class="ll-num">${ICONE.son}</span><span class="ll-texte"><b>Réécouter avec le texte</b><small>Touche un mot pour le comprendre</small></span><span class="ll-go">${ICONE.jouer}</span></a></li>` : ""}
@@ -1661,7 +1661,7 @@
   route(/^\/plus$/, ecranPlus);
   route(/^\/credits$/, ecranCredits);
   // Les grandes parties à part (histoires.js…) : elles reçoivent les outils de l'appli et ajoutent leurs écrans.
-  const OUTILS = { D: () => D, $, $$, esc, G, VOIX, VILLES, ICONE, iso, ajout, ecart, sauver, pratique, statsSemaine, villeOuverte, ajouterMots, plein, ongletActif: (n) => ongletActif(n), route, fichier, bip, toast, muet, boutonSon, synth, enonce, dire, parle, melange, guideBulle, animerBulles, decorLieu, jouerSerie, ecranFin, villeCourante, testReussi, rejouer: (f) => { rejouer = f; }, confettis, ronds };
+  const OUTILS = { D: () => D, $, $$, esc, G, VOIX, VILLES, ICONE, iso, ajout, ecart, sauver, pratique, statsSemaine, villeOuverte, ajouterMots, plein, ongletActif: (n) => ongletActif(n), route, fichier, bip, toast, muet, boutonSon, synth, enonce, dire, parle, melange, guideBulle, animerBulles, decorLieu, jouerSerie, ecranFin, enCours, enTrain, bandeReprise, empreinte: P.empreinte, villeCourante, testReussi, rejouer: (f) => { rejouer = f; }, confettis, ronds };
   histoires = window.HISTOIRES(OUTILS);
   packs = window.PACKS_DE_MOTS(OUTILS);
   window.VIDEOS(OUTILS);
