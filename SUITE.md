@@ -54,7 +54,7 @@ Puis captures en 360 × 640 et 412 × 915, relecture de l'anglais, et envoi sur 
 - [x] Le Tour des accents
 - [x] La Rue de l'argot
 - [x] Le Bar des expressions
-- [ ] La Radio
+- [x] La Radio
 - [ ] Le Studio TV : boss final
 - [ ] Test de niveau C1
 - [ ] 15 chapitres C1 du roman
