@@ -4,8 +4,8 @@
 //   1. la mettre dans img/guides/entier/ ;
 //   2. ajouter son nom dans ENTIERS_PRETES ci-dessous, et le fichier dans FICHIERS de sw.js.
 // Les quartiers l'utilisent alors tout seuls. Tant qu'elle manque, c'est le rond avec le visage qui s'affiche.
-window.ENTIERS_PRETES = ["manon", "manon-medecin", "emilie-banque", "emilie-cafe", "meghane", "kira", "kira-fete"];
-// Attendue : "kira-coach" (la salle de sport).
+window.ENTIERS_PRETES = ["manon", "manon-medecin", "emilie-banque", "emilie-cafe", "meghane", "kira", "kira-fete", "kira-coach"];
+// Toutes les images attendues sont là.
 
 // quartier → image, phrase d'entrée [anglais, français], phrase de début de mission [anglais, français].
 // Plusieurs guides (quartier.guides) : une image par guide, dans le même ordre. Il les faut toutes pour les montrer debout.

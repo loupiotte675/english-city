@@ -16,8 +16,7 @@ Puis captures en 360 × 640 et 412 × 915, relecture de l'anglais, et envoi sur 
 - [x] Contenu chargé ville par ville (`VILLES[].fichiers`, `contenu/sommaire.js`), hors ligne vérifié
 - [x] Rappel du soir : départ tous les quarts d'heure, attend la bonne minute, un seul envoi par soir
 - [x] Parade aux 60 jours : `.github/workflows/vivant.yml`
-- [x] Images en entier : emilie-cafe, meghane, kira, et kira-fete pour la fête
-- [ ] Image en entier : kira-coach (salle de sport ; en attendant, le rond avec le visage)
+- [x] Images en entier : toutes installées (emilie-cafe, meghane, kira, kira-fete pour la fête, kira-coach pour la salle de sport)
 
 ### 2. B1 Harbourton (≈ 1 050 mots)
 - [x] Le Bureau

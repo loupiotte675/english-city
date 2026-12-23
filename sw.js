@@ -1,6 +1,6 @@
 // Hors ligne : tout le code, les polices et les images sont mis en cache à l'installation.
 // Change VERSION à chaque mise à jour de l'appli pour que le téléphone la récupère.
-const VERSION = "anglais-v50";
+const VERSION = "anglais-v51";
 const ETAT = "anglais-etat"; // dernier jour pratiqué, écrit par l'appli pour le rappel du soir
 const FICHIERS = [ // liste écrite par outils/construire.mjs
   "./",
@@ -79,6 +79,7 @@ const FICHIERS = [ // liste écrite par outils/construire.mjs
   "icones/icone-maskable-512.png",
   "img/guides/entier/emilie-banque.webp",
   "img/guides/entier/emilie-cafe.webp",
+  "img/guides/entier/kira-coach.webp",
   "img/guides/entier/kira-fete.webp",
   "img/guides/entier/kira.webp",
   "img/guides/entier/manon-medecin.webp",
