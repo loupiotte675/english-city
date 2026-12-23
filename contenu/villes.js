@@ -12,11 +12,8 @@ window.VILLES = [
     quartiers: ["bureau", "appels", "garage", "vacances", "location", "infos"], fichiers: ["contenu/outils-contenu.js", "contenu/b1-bureau.js", "contenu/b1-appels.js", "contenu/b1-garage.js", "contenu/b1-plage.js", "contenu/b1-location.js", "contenu/b1-infos.js", "contenu/b1-test.js"] },
   { id: "B2", nom: "Brightwell", sousTitre: "La ville des écrans et des débats", couleur: "#e2557a", mots: 4000,
     quartiers: ["cinema", "series", "debat", "actus", "entretien", "labo"], fichiers: ["contenu/outils-contenu.js", "contenu/b2-cinema.js", "contenu/b2-series.js", "contenu/b2-debat.js", "contenu/b2-actus.js", "contenu/b2-entretien.js", "contenu/b2-labo.js", "contenu/b2-test.js"] },
-  { id: "C1", nom: "Studio City", sousTitre: "Comprendre comme un natif", couleur: "#4a3aa8", mots: 8000, vague: 6,
-    quartiers: ["humour", "accents", "argot", "bar", "podcast"], fichiers: ["contenu/outils-contenu.js", "contenu/c1-humour.js", "contenu/c1-accents.js", "contenu/c1-argot.js", "contenu/c1-bar.js", "contenu/c1-podcast.js"],
-    prevus: [
-      { nom: "Le Studio TV", situation: "Boss final : un épisode sans sous-titres", dessin: "studio", couleur: "#4a3aa8", boss: true },
-    ] },
+  { id: "C1", nom: "Studio City", sousTitre: "Comprendre comme un natif", couleur: "#4a3aa8", mots: 8000,
+    quartiers: ["humour", "accents", "argot", "bar", "podcast", "studio"], fichiers: ["contenu/outils-contenu.js", "contenu/c1-humour.js", "contenu/c1-accents.js", "contenu/c1-argot.js", "contenu/c1-bar.js", "contenu/c1-podcast.js", "contenu/c1-studio.js", "contenu/c1-test.js"] },
 ];
 
 // Test de niveau de fin de ville : questions de grammaire écrites à la main (le reste est tiré des leçons).

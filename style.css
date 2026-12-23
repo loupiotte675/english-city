@@ -953,3 +953,24 @@ select.champ { font-size: 17px; margin-bottom: 14px; }
 .page-serie[data-etape="3"] .poste-boutons { gap: 12px; }
 .page-serie[data-etape="3"] .gros-son { width: 58px; height: 58px; border-radius: 20px; }
 .page-serie[data-etape="3"] .gros-son svg { width: 28px; height: 28px; }
+
+/* Le générique de fin du boss final */
+.generique { position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: calc(34px + env(safe-area-inset-top)) 20px calc(34px + env(safe-area-inset-bottom)); background: radial-gradient(circle at 50% 0, #3b2f8f, #14103a 55%, #0a0820); color: #f4f1ff; text-align: center; overflow: hidden; }
+.generique .etoiles { position: absolute; inset: 0; background: radial-gradient(circle, #fff 0 1px, transparent 1.6px) 0 0 / 74px 88px, radial-gradient(circle, #ffd166 0 1px, transparent 1.6px) 31px 47px / 118px 132px; opacity: .35; }
+.generique > * { position: relative; }
+.generique > small { color: #ffd166; font-weight: 800; font-size: 16px; }
+.generique h1 { margin: 0; font-size: 60px; line-height: 1; }
+.gen-note { margin: 0 0 8px; font-size: 19px; } .gen-note b { color: #ffd166; }
+.gen-guides { list-style: none; margin: 0; padding: 0; width: 100%; max-width: 480px; display: grid; gap: 14px; }
+.gen-guides li { display: flex; align-items: center; gap: 12px; animation: monte .6s calc(.25s + var(--i) * .35s) both; }
+.gen-guides li:nth-child(even) { flex-direction: row-reverse; }
+.gen-guides button { flex: 1; min-width: 0; padding: 12px 16px; border: 0; border-radius: 20px; background: rgba(255, 255, 255, .1); color: inherit; text-align: left; font: inherit; }
+.gen-guides button:active { background: rgba(255, 255, 255, .2); }
+.gen-guides small { font: 600 15px var(--titre); color: color-mix(in srgb, var(--g) 55%, #fff); }
+.gen-guides b { display: block; font: 600 19px/1.25 var(--titre); } .gen-guides span { font-size: 16px; color: #cbc4f0; }
+.gen-roles { margin: 14px 0; width: 100%; max-width: 380px; font-size: 18px; } .gen-roles div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; }
+.gen-roles dt { font-weight: 800; text-align: left; } .gen-roles dd { text-align: right; } .gen-roles dd { margin: 0; color: #cbc4f0; } .gen-roles .toi { margin-top: 8px; padding-top: 12px; border-top: 2px solid rgba(255, 209, 102, .4); font-size: 22px; } .gen-roles .toi dd { color: #ffd166; font-weight: 800; }
+.generique .gros-bouton { background: #ffd166; color: #2a1650; box-shadow: 0 5px 0 #c9942a; max-width: 480px; }
+.lien-clair { padding: 12px; color: #fff; font-weight: 800; font-size: 18px; }
+@media (prefers-reduced-motion: reduce) { .gen-guides li { animation: none; } }
+@media (max-height: 700px) { .page-serie[data-etape="1"] .poste { margin: 10px 18px; padding: 12px 18px; } .page-serie[data-etape="1"] h1 { font-size: 28px; } .page-serie[data-etape="1"] .poste-lieu { margin-top: 4px; } .page-serie[data-etape="1"] .poste-qui { margin-bottom: 6px; } }

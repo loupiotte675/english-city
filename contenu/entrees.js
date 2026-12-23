@@ -45,4 +45,5 @@ window.ENTREES = {
   argot: { image: "meghane", entree: ["Yo! Leave your textbook at the door!", "Yo ! Laisse ton manuel à l'entrée !"], mission: ["Half friends, half investors. Good luck!", "Moitié potes, moitié investisseurs. Bonne chance !"] },
   bar: { image: "emilie-cafe", entree: ["What'll it be? It's on the house!", "Qu'est-ce que je te sers ? C'est la maison qui offre !"], mission: ["Hold the fort, I'll be right back!", "Garde la boutique, je reviens !"] },
   podcast: { image: "manon", entree: ["Quiet, please. We're live in ten seconds!", "Silence, s'il te plaît. Direct dans dix secondes !"], mission: ["I've lost my voice. You're the host tonight!", "Je n'ai plus de voix. C'est toi qui présentes ce soir !"] },
+  studio: { image: ["emilie-cafe", "manon", "meghane", "kira"], entree: ["This is the Studio. Turn off the subtitles!", "C'est le Studio. Éteins les sous-titres !"], mission: ["Close your eyes. Just listen.", "Ferme les yeux. Écoute, c'est tout."] },
 };

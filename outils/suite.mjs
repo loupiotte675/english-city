@@ -42,6 +42,14 @@ export function controler({ window, charger, lire, existe, faute, alerte, vus, c
     }
   });
 
+  // Le boss final : même format qu'un épisode, avec trois parties de questions et le générique.
+  const studio = (window.QUARTIERS_C1 || []).find((q) => q.boss); if (studio) {
+    const e = studio.mission.episode, v = Object.fromEntries(e.voix.split(",").map((x) => x.trim().split("="))); let mots = 0;
+    e.scenes.forEach((s) => { textes.push(s.lieu.split("|")[0]); lignes(s.lignes).forEach((l) => { const x = l.split("|").map((y) => y.trim()); if (x.length !== 3 || !x.every(plein) || !(G[v[x[0]]] || VOIX[v[x[0]]])) return faute("boss", `réplique incomplète : ${l}`); textes.push(x[1]); mots += x[1].split(/\s+/).length; }); });
+    e.parties.forEach(([g, en, fr, qs]) => { if (!G[g] || !plein(en) || !plein(fr)) faute("boss", `partie incomplète : ${en}`); verifierQuestions(qs, "boss", 5); });
+    if (e.generique.length !== 4 || !e.generique.every(([g, en, fr]) => G[g] && plein(en) && plein(fr))) faute("boss", "générique incomplet"); bilan.motsBoss = mots;
+  }
+
   // Le lexique : la traduction de chaque mot du roman et de la série.
   const { trouver } = fabriquer({ manuel: lire("outils/lexique-manuel.txt"), irreguliers: lire("outils/irreguliers.txt"), mots: [...vus.values()] });
   const sortie = [], manque = new Set();

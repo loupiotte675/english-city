@@ -569,8 +569,8 @@
     const texteGuide = ferme && jouables.length ? `Voici ${V.nom}, la ville du niveau ${V.id}. Le train part de ${VILLES[vIdx - 1].nom} : termine ses missions, réussis le test ${VILLES[vIdx - 1].id}, et tu arrives ici !` : ferme ? `${V.nom} (niveau ${V.id}) arrive avec la vague ${V.vague || ""}. Voici les quartiers prévus : pour l'instant, on explore ${VILLES[0].nom} !` : msg;
     let dock; // la prochaine étape, toujours sous le pouce
     if (suite) {
-      const mission = suite.type === "mission", titre = mission ? suite.q.mission.titre.replace("Mission : ", "") : suite.l.titre;
-      dock = { href: mission ? `#/mission/${suite.q.id}` : `#/lecon/${suite.l.id}`, c: suite.q.couleur, tag: mission ? "Mission du quartier" : "Prochaine leçon · 5 min", titre: titre[0].toUpperCase() + titre.slice(1), lieu: suite.q.nom };
+      const mission = suite.type === "mission", titre = mission ? suite.q.mission.titre.replace(/^(Mission|Boss final) : /, "") : suite.l.titre;
+      dock = { href: mission ? `#/mission/${suite.q.id}` : `#/lecon/${suite.l.id}`, c: suite.q.couleur, tag: suite.q.boss ? "Boss final · 8 min" : mission ? "Mission du quartier" : "Prochaine leçon · 5 min", titre: titre[0].toUpperCase() + titre.slice(1), lieu: suite.q.nom };
     } else {
       const aTester = VILLES.find((v) => villeFinie(v) && !testReussi(v));
       if (aTester) dock = { href: `#/test/${aTester.id}`, c: "#1fa37e", tag: "Fin de la ville · 10 min", titre: `Test de niveau ${aTester.id}`, lieu: `Gare centrale de ${aTester.nom}` };
@@ -713,11 +713,11 @@
       <section class="quartier-tete ciel-${m.cle}">
         <div class="ciel-deco" aria-hidden="true"><div class="nuage n1"></div><div class="nuage n2"></div></div>
         <a class="bouton-rond retour" href="#/" aria-label="Retour à la ville">${ICONE.retour}</a>
-        <span class="qt-compte">${nbFaites(q)} / ${q.lecons.length} leçons</span>
+        <span class="qt-compte">${q.boss ? "Boss final" : `${nbFaites(q)} / ${q.lecons.length} leçons`}</span>
         <div class="qt-dessin">${batiment(q.dessin, m.cle === "nuit")}</div>
       </section>
       <div class="qt-texte"><span class="niveau">${q.niveau}</span><h1>${esc(q.nom)}</h1><p>${esc(q.situation)}</p></div>
-      <div class="quartier-guide">${guideBulle(q.guide, premiere ? accueil[1] : hasard(["On continue ? Chaque leçon dure à peu près 5 minutes.", "Prêt ? Je t'attends à l'intérieur.", "Tu progresses vite. On enchaîne ?"]), { en: accueil[0], taille: "xl" })}</div>
+      <div class="quartier-guide">${guideBulle(q.guide, premiere ? accueil[1] : hasard([q.boss ? "Mets ton casque, coupe tout le reste, et écoute." : "On continue ? Chaque leçon dure à peu près 5 minutes.", "Prêt ? Je t'attends à l'intérieur.", "Tu progresses vite. On enchaîne ?"]), { en: accueil[0], taille: "xl" })}</div>
       <ol class="liste-lecons">
         ${q.lecons.map((l, i) => {
           const fait = !!D.lecons[l.id], ouvert = leconOuverte(q, i);
@@ -729,15 +729,16 @@
         }).join("")}
         <li><a class="lecon-ligne mission ${D.missions[q.id] ? "faite" : ""} ${missionOuverte(q) ? "" : "fermee"}" ${missionOuverte(q) ? `href="#/mission/${q.id}"` : `aria-disabled="true"`} style="--c:${q.couleur};--d:.2s">
           <span class="ll-num">${D.missions[q.id] ? ICONE.ok : missionOuverte(q) ? ICONE.etoile : ICONE.cadenas}</span>
-          <span class="ll-texte"><b>${esc(q.mission.titre)}</b><small>${missionOuverte(q) ? "Une vraie conversation avec " + nomsDe(q) : `Après les ${q.lecons.length} leçons`}</small></span>
+          <span class="ll-texte"><b>${esc(q.mission.titre)}</b><small>${missionOuverte(q) ? q.boss ? "Un épisode de 8 minutes, puis 15 questions" : "Une vraie conversation avec " + nomsDe(q) : `Après les ${q.lecons.length} leçons`}</small></span>
           ${missionOuverte(q) ? `<span class="ll-go">${ICONE.jouer}</span>` : ""}
         </a></li>
+        ${q.boss && D.vu.boss !== undefined ? `<li><a class="lecon-ligne" href="#/boss-texte" style="--c:${q.couleur}"><span class="ll-num">${ICONE.son}</span><span class="ll-texte"><b>Réécouter avec le texte</b><small>Touche un mot pour le comprendre</small></span><span class="ll-go">${ICONE.jouer}</span></a></li>` : ""}
       </ol>
-      <section class="carnet">
+      ${q.boss ? "" : `<section class="carnet">
         <h2>Les mots du quartier</h2>
         <p class="aide-texte">${muet() ? "Relis-les quand tu veux." : "Touche un mot pour l'entendre."}</p>
         <div class="grille-mots">${mots.map((w) => `<button class="mot ${D.cartes[w.en] ? "connu" : ""}" data-dire="${esc(w.en)}" data-guide="${q.guide}"><b>${esc(w.en)}</b><small>${esc(w.fr)}</small></button>`).join("")}</div>
-      </section>
+      </section>`}
       </div>`;
     animerBulles();
     $$(".lecon-ligne.fermee").forEach((el) => el.addEventListener("click", () => { bip("tap"); el.classList.remove("secoue"); void el.offsetWidth; el.classList.add("secoue"); toast("Termine d'abord l'étape d'avant."); }));
@@ -798,7 +799,7 @@
       // Un corps neuf à chaque étape : aucun écouteur ni état ne traîne d'un exercice à l'autre.
       const neuf = document.createElement("div"); neuf.className = "lecteur-corps entre";
       corps.replaceWith(neuf); corps = neuf; bas.innerHTML = "";
-      ETAPES[e.type]({ e, q, guide, corps, bas, rattrapage, termine: (ok, note = VERIFIABLES.includes(e.type)) => { // note : l'exercice compte dans le score
+      ETAPES[e.type]({ e, q, guide: e.guide || guide, corps, bas, rattrapage, termine: (ok, note = VERIFIABLES.includes(e.type)) => { // note : l'exercice compte dans le score
         couperMicro();
         if (note && !rattrapage) { verifs++; if (ok) premiers++; }
         if (note && !ok && !rattrapage && !sansRattrapage && !ratees.has(file[pos].i)) { ratees.add(file[pos].i); file.push({ e, i: file[pos].i, rattrapage: true }); }
@@ -929,7 +930,7 @@
     },
     explication({ e, guide, corps, bas, termine }) {
       corps.innerHTML = `${guideBulle(guide, e.texte, { taille: "xl", classe: "grande-bulle" })}
-        ${e.exemple ? `<div class="exemple"><span class="pastille douce">Exemple</span>
+        ${e.exemple ? `<div class="exemple"><span class="pastille douce">${esc(e.exemple.titre || "Exemple")}</span>
           <button class="exemple-en" data-dire="${esc(e.exemple.en)}" data-guide="${guide}">${ICONE.son}<b>${esc(e.exemple.en)}</b></button>
           <p>${esc(e.exemple.fr)}</p></div>` : ""}`;
       bas.innerHTML = `<button class="gros-bouton" id="compris">J'ai compris</button>`;
@@ -1152,6 +1153,7 @@
     noterEntree(q); sceneGuide(q, ENTREES[q.id].mission, "Commencer", () => jouerMission(q));
   }
   function jouerMission(q) {
+    if (q.boss) return histoires.boss(q); // le Studio TV : un épisode à écouter, dans histoires.js
     plein(true);
     const g = G[q.guide];
     let traduire = false, erreurs = 0;
@@ -1581,7 +1583,8 @@
   route(/^\/test\/(\w+)$/, ecranTest, (id) => [ville(VILLES.some((v) => v.id === id) && id), ...correction(id)]);
   route(/^\/quartier\/([\w-]+)$/, ecranQuartier, (id) => [ville(villeQ(id))]);
   route(/^\/lecon\/([\w-]+)$/, ecranLecon, (id) => [ville(villeL(id)), ...correction(villeL(id))]);
-  route(/^\/mission\/([\w-]+)$/, ecranMission, (id) => [ville(villeQ(id))]);
+  route(/^\/mission\/([\w-]+)$/, ecranMission, (id) => [ville(villeQ(id)), id === "studio" && histoires.lexique()]);
+  route(/^\/boss-texte$/, () => { const q = quartier("studio"); if (!q || D.vu.boss === undefined) return (location.hash = "#/"); histoires.boss(q, true); }, () => [ville(villeQ("studio")), histoires.lexique()]);
   route(/^\/revision$/, ecranRevision);
   route(/^\/parler$/, ecranParler);
   route(/^\/jeu\/(dues|libre)$/, jeuCartes);
@@ -1590,7 +1593,7 @@
   route(/^\/plus$/, ecranPlus);
   route(/^\/credits$/, ecranCredits);
   // Les grandes parties à part (histoires.js…) : elles reçoivent les outils de l'appli et ajoutent leurs écrans.
-  const OUTILS = { D: () => D, $, $$, esc, G, VOIX, VILLES, ICONE, iso, ajout, ecart, sauver, pratique, statsSemaine, plein, ongletActif: (n) => ongletActif(n), route, fichier, bip, toast, muet, boutonSon, synth, enonce, dire, parle, melange, guideBulle, animerBulles, decorLieu, jouerSerie, ecranFin, villeCourante, testReussi, rejouer: (f) => { rejouer = f; } };
+  const OUTILS = { D: () => D, $, $$, esc, G, VOIX, VILLES, ICONE, iso, ajout, ecart, sauver, pratique, statsSemaine, plein, ongletActif: (n) => ongletActif(n), route, fichier, bip, toast, muet, boutonSon, synth, enonce, dire, parle, melange, guideBulle, animerBulles, decorLieu, jouerSerie, ecranFin, villeCourante, testReussi, rejouer: (f) => { rejouer = f; }, confettis, ronds };
   histoires = window.HISTOIRES(OUTILS);
   route(/.*/, () => ecranVille());
   window.addEventListener("hashchange", naviguer);

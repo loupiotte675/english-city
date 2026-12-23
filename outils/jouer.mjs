@@ -65,7 +65,12 @@ await page.evaluate(() => {
     large.length = 0;
     const q = window.__contenu.find((x) => x.id === id);
     await window.__chargerVille(q.ville); $("#app").innerHTML = ""; location.hash = `#/mission/${id}`;
-    (await attendre(".scene .gros-bouton")).click(); await attendre(".ecran-mission");
+    (await attendre(".scene .gros-bouton")).click();
+    if (q.boss) { // le Studio TV : l'épisode, les questions, le générique
+      window.__serie = null; (await attendre("#ep-suite")).click(); await attendre(() => window.__serie); for (const e of window.__serie) await window.__etape(e, id);
+      const g = await attendre(".gen-note b"); mesurer(id); if (g.textContent !== "100 %") throw new Error(`score ${g.textContent}`); return large.slice();
+    }
+    await attendre(".ecran-mission");
     for (const l of q.mission.lignes) {
       if (l.qui === "guide") continue;
       if (l.choix) { const b = await attendre(() => $(".mission-bas .choix"), "choix"); mesurer(id); b.querySelector(`[data-k="${l.choix.findIndex((c) => c.ok)}"]`).click(); await attendre(() => !b.isConnected); }

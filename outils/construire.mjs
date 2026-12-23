@@ -60,6 +60,7 @@ function verifierRedaction(e, ou) {
 }
 function verifierMission(q) {
   const m = q.mission; if (!m) return faute(q.id, "pas de mission");
+  if (q.boss) return; // le Studio TV : son épisode est contrôlé par suite.mjs
   const strict = q.niveau !== "A1"; // en A1, les réactions n'ont pas toutes une traduction
   m.lignes.forEach((l, i) => {
     const ou = `${q.id} mission, réplique ${i + 1}`;
@@ -103,7 +104,7 @@ V.forEach((v) => {
       l.n = mots.length;
     });
     verifierMission(q);
-    sommaire.push({ id, nom: q.nom, situation: q.situation, niveau: q.niveau, guide: q.guide, ...(q.guides ? { guides: q.guides } : {}), dessin: q.dessin, couleur: q.couleur, ville: v.id,
+    sommaire.push({ id, nom: q.nom, situation: q.situation, niveau: q.niveau, guide: q.guide, ...(q.guides ? { guides: q.guides } : {}), ...(q.boss ? { boss: true } : {}), dessin: q.dessin, couleur: q.couleur, ville: v.id,
       mission: { titre: q.mission.titre, lieu: q.mission.lieu, role: q.mission.role },
       lecons: lecons.map((l) => ({ id: l.id, titre: l.titre, sousTitre: l.sousTitre })) });
   });

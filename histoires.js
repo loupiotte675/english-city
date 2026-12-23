@@ -234,20 +234,29 @@ window.HISTOIRES = (A) => {
   }
   const couperEp = (e) => { const v = Object.fromEntries(e.voix.split(",").map((x) => x.trim().split("="))); return e.scenes.map((s) => ({ lieu: s.lieu, bruit: s.bruit, lignes: s.lignes.trim().split("\n").map((l) => { const [q, en, fr] = l.split("|").map((x) => x.trim()); return { voix: v[q] || q, en, fr }; }) })); };
   const nomVoix = (k) => (G[k] || VOIX[k] || {}).nom || k;
+  // Ce qu'on écoute : un épisode de la série, ou le boss final du Studio TV. (x : le contenu, et ce qui change entre les deux.)
   function ecranEpisode(num) {
     const n = +num, info = INFO.serie[n - 1]; if (!info || !(serie().vus[n] || epOuvert(n))) return (location.hash = "#/serie");
-    const e = window.SERIE[info.niveau][n - 1 - INFO.serie.findIndex((x) => x.niveau === info.niveau)], scenes = couperEp(e), neufs = window.LECONS.lireMots(e.mots), s = serie();
-    const deja = !!s.vus[n]; A.plein(true);
+    const e = window.SERIE[info.niveau][n - 1 - INFO.serie.findIndex((x) => x.niveau === info.niveau)], neufs = window.LECONS.lireMots(e.mots), s = serie(), deja = !!s.vus[n];
+    ecouter({ e, neufs, nom: `Épisode ${n}`, retour: "#/serie", etapes: enQcm(e.questions), apresTexte: (note) => {
+      const plus = neufs.filter((m) => ranger(m)).length; s.vus[n] = iso(); A.pratique();
+      A.ecranFin({ q: { couleur: "#1c2f6b" }, guide: "kira", titre: deja ? "Épisode réécouté !" : "Épisode fini !", lignes: [[`${note} %`, "compris du premier coup"], [plus ? `+${plus}` : "✓", plus ? "mots partent en révision" : "mots déjà dans ton carnet"], ["→", n < INFO.serie.length ? "L'épisode suivant est ouvert" : "Fin de la série"]], retour: "#/serie" });
+    } });
+  }
+  const enQcm = (t) => t.trim().split("\n").map((l) => { const [consigne, ...choix] = l.split("|").map((y) => y.trim()); return { type: "qcm", consigne, choix, bonne: 0 }; });
+  function ecouter({ e, neufs, nom, retour, etapes, debut = 1, boss, apresQuestions, apresTexte }) {
+
+    const scenes = couperEp(e), nomDe = (v) => (e.noms || {})[v] || nomVoix(v); A.plein(true);
     // Étape 1 : écouter sans texte (en silencieux : lire). Étape 2 : questions. Étape 3 : réécouter avec le texte, traduction à la demande.
     const page = (etape) => {
       const avecTexte = etape === 3 || muet(), voixParle = scenes.flatMap((sc, k) => [{ texte: sc.lieu.split("|")[0].trim(), voix: "narrateur", scene: k, lieu: true }, ...sc.lignes.map((l, j) => ({ texte: l.en, voix: l.voix, scene: k, ligne: j }))]);
       app.innerHTML = `
-        <div class="page-serie" data-etape="${etape}">
-          <div class="pr-haut"><a class="bouton-rond petit" href="#/serie" aria-label="Quitter">${ICONE.fermer}</a><div class="pr-barre"><i></i></div>${A.boutonSon()}</div>
-          <header><small>Épisode ${n} · ${etape === 1 ? (muet() ? "première lecture" : "première écoute, sans texte") : "deuxième fois, avec le texte"}</small><h1>${esc(e.titre)}</h1>${etape === 1 ? `<p>${francais(e.resume)}</p>` : `<p>${muet() ? "Relis tranquillement." : "Réécoute en suivant le texte."} Touche un mot pour le comprendre.</p>`}</header>
+        <div class="page-serie" data-etape="${etape}" ${boss ? "data-boss" : ""}>
+          <div class="pr-haut"><a class="bouton-rond petit" href="${retour}" aria-label="Quitter">${ICONE.fermer}</a><div class="pr-barre"><i></i></div>${A.boutonSon()}</div>
+          <header><small>${nom} · ${etape === 1 ? (muet() ? "première lecture" : "première écoute, sans texte") : "deuxième fois, avec le texte"}</small><h1>${esc(e.titre)}</h1>${etape === 1 ? `<p>${francais(e.resume)}</p>` : `<p>${muet() ? "Relis tranquillement." : "Réécoute en suivant le texte."} Touche un mot pour le comprendre.</p>`}</header>
           ${muet() ? "" : `<div class="poste"><div class="ondes" aria-hidden="true">${"<i></i>".repeat(24)}</div><p class="poste-lieu" aria-live="polite">Appuie sur lecture</p><p class="poste-qui">&nbsp;</p>
             <div class="poste-boutons"><button class="bouton-rond" id="ep-arriere" aria-label="Reculer d'une réplique">${IC.arriere}</button><button class="gros-son" id="ep-jouer" aria-label="Lecture ou pause">${ICONE.jouer}</button><button class="bouton-rond" id="ep-lent" aria-pressed="false" aria-label="Plus lentement">${ICONE.tortue}</button></div></div>`}
-          ${avecTexte ? `<div class="ep-texte">${etape === 3 || muet() ? `<button class="indice" id="ep-fr">Afficher la traduction</button>` : ""}${scenes.map((sc, k) => `<section><h2>${esc(sc.lieu.split("|")[0])}<small>${esc((sc.lieu.split("|")[1] || "").trim())}</small></h2>${sc.lignes.map((l, j) => `<div class="ep-ligne" data-l="${k}-${j}" data-en="${esc(l.en)}" data-fr="${esc(l.fr)}"><b>${esc(nomVoix(l.voix))}</b><p>${habiller(l.en, neufs)}</p><p class="ep-fr" hidden>${francais(l.fr)}</p></div>`).join("")}</section>`).join("")}</div>` : `<p class="ep-conseil">Tu ne comprendras pas tout, et c'est normal. Attrape l'histoire : qui parle, où, et ce qui se passe.</p>`}
+          ${avecTexte ? `<div class="ep-texte">${etape === 3 || muet() ? `<button class="indice" id="ep-fr">Afficher la traduction</button>` : ""}${scenes.map((sc, k) => `<section><h2>${esc(sc.lieu.split("|")[0])}<small>${esc((sc.lieu.split("|")[1] || "").trim())}</small></h2>${sc.lignes.map((l, j) => `<div class="ep-ligne" data-l="${k}-${j}" data-en="${esc(l.en)}" data-fr="${esc(l.fr)}"><b>${esc(nomDe(l.voix))}</b><p>${habiller(l.en, neufs)}</p><p class="ep-fr" hidden>${francais(l.fr)}</p></div>`).join("")}</section>`).join("")}</div>` : `<p class="ep-conseil">Tu ne comprendras pas tout, et c'est normal. Attrape l'histoire : qui parle, où, et ce qui se passe.</p>`}
           <div class="lecteur-bas"><button class="gros-bouton" id="ep-suite">${etape === 1 ? "Aux questions !" : "J'ai fini l'épisode"}</button></div>
         </div>`;
       const P = $(".page-serie"), barre = $(".pr-barre i");
@@ -256,7 +265,7 @@ window.HISTOIRES = (A) => {
           P.classList.toggle("joue", joue); $("#ep-jouer").innerHTML = joue ? IC.pause : ICONE.jouer;
           if (k < 0) { barre.style.width = "100%"; $(".poste-lieu").textContent = "Fin de l'épisode"; $(".poste-qui").innerHTML = "&nbsp;"; $$(".ep-ligne.parle").forEach((x) => x.classList.remove("parle")); return; }
           const m = voixParle[k]; barre.style.width = `${(k / voixParle.length) * 100}%`;
-          $(".poste-lieu").textContent = scenes[m.scene].lieu.split("|")[0]; $(".poste-qui").textContent = m.lieu ? "…" : nomVoix(m.voix);
+          $(".poste-lieu").textContent = scenes[m.scene].lieu.split("|")[0]; $(".poste-qui").textContent = m.lieu ? "…" : nomDe(m.voix);
           $$(".ep-ligne").forEach((x) => { const la = joue && x.dataset.l === `${m.scene}-${m.ligne}`; if (la && !x.classList.contains("parle")) x.scrollIntoView({ block: "center", behavior: "smooth" }); x.classList.toggle("parle", la); });
         } });
         $("#ep-jouer").onclick = () => { bip("tap"); L.bascule(); A.statsSemaine().ecoutes++; };
@@ -269,14 +278,41 @@ window.HISTOIRES = (A) => {
       $("#ep-suite").onclick = () => {
         bip("tap"); if (enLecture) enLecture.arret(); fermerMot(); A.rejouer(null);
         if (etape === 1) return questions();
-        const plus = neufs.filter((m) => ranger(m)).length; s.vus[n] = iso(); A.pratique();
-        A.ecranFin({ q: { couleur: "#1c2f6b" }, guide: "kira", titre: deja ? "Épisode réécouté !" : "Épisode fini !", lignes: [[`${note} %`, "compris du premier coup"], [plus ? `+${plus}` : "✓", plus ? "mots partent en révision" : "mots déjà dans ton carnet"], ["→", n < INFO.serie.length ? "L'épisode suivant est ouvert" : "Fin de la série"]], retour: "#/serie" });
+        apresTexte(note);
       };
       window.scrollTo(0, 0);
     };
     let note = 100;
-    const questions = () => A.jouerSerie({ q: { id: "", dessin: "salon", couleur: "#1c2f6b" }, guide: "kira", titre: e.titre, decor: "salon", retour: "#/serie", etapes: e.questions.trim().split("\n").map((l) => { const [x, ...c] = l.split("|").map((y) => y.trim()); return { type: "qcm", consigne: x, choix: c, bonne: 0 }; }), fin: (res) => { note = res.precision; page(3); } });
-    page(1);
+    const questions = () => A.jouerSerie({ q: { id: "", dessin: "salon", couleur: "#1c2f6b" }, guide: "kira", titre: e.titre, decor: boss ? "studio" : "salon", retour, sansRattrapage: boss, etapes, fin: (res) => { note = res.precision; if (apresQuestions) apresQuestions(note); else page(3); } });
+    page(debut);
+  }
+
+  // ───────────── Le boss final (Studio TV) : un long épisode sans texte, trois séries de questions, puis le générique ─────────────
+  function boss(q, relire) {
+    const e = q.mission.episode, retour = `#/quartier/${q.id}`, D = A.D();
+    const etapes = e.parties.flatMap(([guide, en, fr, qs]) => [{ type: "explication", guide, texte: "On t'écoute ! Cinq questions, sans revenir en arrière.", exemple: { en, fr, titre: "En anglais" } }, ...enQcm(qs)]);
+    ecouter({ e, neufs: [], nom: "Boss final", retour, etapes, boss: true, debut: relire ? 3 : 1, apresTexte: () => { A.pratique(); location.hash = retour; }, apresQuestions: (note) => {
+      A.pratique(); D.vu.boss = Math.max(D.vu.boss || 0, note); A.sauver();
+      if (note < 70) return A.ecranFin({ q, guide: "kira", encore: true, titre: "Presque !", lignes: [[`${note} %`, "de bonnes réponses"], ["70 %", "pour battre le boss"], ["Astuce", "réécoute avec le bouton tortue, ou lis le texte puis reviens"]], retour });
+      const premiere = !D.missions[q.id]; D.missions[q.id] = { date: iso(), erreurs: 0, score: note }; if (premiere) A.statsSemaine().lecons++; A.sauver(); generique(q, note);
+    } });
+  }
+  function generique(q, note) {
+    const e = q.mission.episode;
+    A.plein(true); A.confettis(); bip("fini");
+    app.innerHTML = `
+      <div class="generique">
+        <div class="etoiles" aria-hidden="true"></div>
+        <small>The Night Desk · The Last Call</small>
+        <h1>The End</h1>
+        <p class="gen-note"><b>${note} %</b> sans sous-titres. Tu as battu le boss final.</p>
+        <ol class="gen-guides">${e.generique.map(([g, en, fr], i) => `<li style="--i:${i};--g:${G[g].couleur}">${A.ronds([g], "m")}<button data-dire="${esc(en)}" data-guide="${g}"><small>${esc(G[g].nom)}</small><b>${esc(en)}</b><span>${francais(fr)}</span></button></li>`).join("")}</ol>
+        <dl class="gen-roles">${e.roles.map((r) => r.split(" | ")).map(([n, r]) => `<div><dt>${esc(n)}</dt><dd>${esc(r)}</dd></div>`).join("")}<div class="toi"><dt>The listener</dt><dd>You</dd></div></dl>
+        <a class="gros-bouton" href="#/">Rentrer en ville</a>
+        <a class="lien-clair" href="#/boss-texte">Réécouter avec le texte</a>
+      </div>`;
+    setTimeout(() => { if ($(".generique")) A.dire(e.generique[3][1], "kira"); }, 900);
+    window.scrollTo(0, 0);
   }
 
   const lex = () => A.fichier("contenu/lexique.js", () => window.LEXIQUE);
@@ -288,5 +324,5 @@ window.HISTOIRES = (A) => {
     route(/^\/serie$/, ecranSerie);
     route(/^\/episode\/(\d+)$/, ecranEpisode, (n) => [lex(), partie("serie", +n)]);
   }
-  return { nouveau };
+  return { nouveau, boss, lexique: lex };
 };

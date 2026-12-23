@@ -55,8 +55,8 @@ Puis captures en 360 × 640 et 412 × 915, relecture de l'anglais, et envoi sur 
 - [x] La Rue de l'argot
 - [x] Le Bar des expressions
 - [x] La Radio
-- [ ] Le Studio TV : boss final
-- [ ] Test de niveau C1
+- [x] Le Studio TV : boss final
+- [x] Test de niveau C1
 - [ ] 15 chapitres C1 du roman
 - [ ] 8 épisodes C1
 
