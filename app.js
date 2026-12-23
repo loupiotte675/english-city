@@ -35,16 +35,45 @@
   const motsDe = (q) => q.lecons.flatMap((l) => (l.etapes || []).filter((e) => e.type === "decouverte").flatMap((e) => e.mots));
 
   // ───────────── Données ─────────────
-  const CLE = "anglais";
+  const P = window.PROGRESSION, CLE = P.CLE, enCours = P.enCours;
   const DEFAUT = { lecons: {}, missions: {}, cartes: {}, jours: [], semaines: {}, tests: {}, textes: {}, reglages: { vitesse: 0.9, sons: true, voix: "", muet: false }, vu: {} };
-  let D = (() => { try { return Object.assign(structuredClone(DEFAUT), JSON.parse(localStorage.getItem(CLE)) || {}); } catch (e) { return structuredClone(DEFAUT); } })();
+  const lireBrut = () => { try { return localStorage.getItem(CLE); } catch (e) { return null; } };
+  const comprendre = (t) => { try { const x = JSON.parse(t); return x && typeof x === "object" ? x : null; } catch (e) { return null; } };
+  let brut = lireBrut(); // ce que le téléphone contenait à notre dernier passage
+  if (brut && !comprendre(brut)) try { localStorage.setItem(CLE + "-abime", brut); } catch (e) { /* illisible et pas de place : tant pis */ }
+  let D = Object.assign(structuredClone(DEFAUT), comprendre(brut));
   D.reglages = Object.assign({}, DEFAUT.reglages, D.reglages);
   // Un prénom ou une phrase a changé dans les leçons : les cartes déjà rangées dans le carnet suivent, sans perdre leur progression.
   function suivreCartes(ville) {
     const phrases = new Map(Q.filter((q) => q.ville === ville).flatMap(motsDe).filter((m) => m.ex).map((m) => [m.en, m]));
     Object.values(D.cartes).forEach((c) => { const m = phrases.get(c.en); if (m && c.ex) { c.ex = m.ex; c.exfr = m.exfr; } });
   }
-  const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) { /* stockage bloqué : la partie continue sans être gardée */ } };
+  // Une autre fenêtre de l'appli a avancé entre-temps : on réunit les deux, au lieu d'écraser la sienne.
+  // Réglages : le dernier changement gagne, d'où qu'il vienne.
+  let dernier = null, reglagesVus = JSON.stringify(D.reglages); // la dernière progression connue des deux côtés
+  function rattraper() {
+    const la = lireBrut(); if (la === brut) return false;
+    brut = la; const x = comprendre(la); if (!x) { dernier = null; return false; }
+    if (x.reglages && JSON.stringify(D.reglages) === reglagesVus) Object.assign(D.reglages, x.reglages);
+    P.reunir(D, x); reglagesVus = JSON.stringify(D.reglages); return true;
+  }
+  let copieAFaire = null, stockageOk = true;
+  function copier() {
+    clearTimeout(copieAFaire); copieAFaire = null;
+    P.ecrireCopie(JSON.stringify(D)).catch(() => { if (!stockageOk) alerteStockage(); });
+  }
+  let alerteDite = false;
+  function alerteStockage() {
+    if (alerteDite) return; alerteDite = true;
+    toast("Attention : ce navigateur ne garde pas ta progression. Ouvre l'appli dans Chrome, hors navigation privée.", 9000);
+  }
+  function sauver() {
+    const ailleurs = rattraper(), t = JSON.stringify(D);
+    if (!ailleurs && t === dernier) return; // rien de neuf : ne pas réveiller les autres fenêtres pour rien
+    reglagesVus = JSON.stringify(D.reglages);
+    try { localStorage.setItem(CLE, t); brut = dernier = t; stockageOk = true; } catch (e) { stockageOk = false; } // plein ou bloqué : la copie de secours prend le relais
+    if (!copieAFaire) copieAFaire = setTimeout(copier, stockageOk ? 800 : 0);
+  }
 
   // ───────────── Dates (vraie date du téléphone) ─────────────
   const iso = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -71,7 +100,7 @@
   function pratique() {
     const j = iso();
     if (!D.jours.includes(j)) { D.jours.push(j); statsSemaine().jours++; }
-    sauver(); noterPourRappel();
+    sauver(); noterPourRappel(); P.proteger();
   }
   // La chaîne pardonne : jusqu'à 2 jours de repos d'affilée ne la cassent pas.
   function chaine() {
@@ -218,10 +247,10 @@
     } catch (e) { /* pas de son, tant pis */ }
   }
 
-  function toast(msg) {
+  function toast(msg, duree = 2600) {
     $$(".toast").forEach((x) => x.remove());
     const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
-    document.body.appendChild(t); setTimeout(() => t.classList.add("sort"), 2600); setTimeout(() => t.remove(), 3000);
+    document.body.appendChild(t); setTimeout(() => t.classList.add("sort"), duree); setTimeout(() => t.remove(), duree + 400);
   }
   function confettis() {
     if (reduit) return;
@@ -574,6 +603,7 @@
     if (suite) {
       const mission = suite.type === "mission", titre = mission ? suite.q.mission.titre.replace(/^(Mission|Boss final) : /, "") : suite.l.titre;
       dock = { href: mission ? `#/mission/${suite.q.id}` : `#/lecon/${suite.l.id}`, c: suite.q.couleur, tag: suite.q.boss ? "Boss final · 8 min" : mission ? "Mission du quartier" : "Prochaine leçon · 5 min", titre: titre[0].toUpperCase() + titre.slice(1), lieu: suite.q.nom };
+      const part = enTrain(dock.href.slice(2)); if (part) dock.tag = `Reprendre · ${part} % fait`;
     } else {
       const aTester = VILLES.find((v) => villeFinie(v) && !testReussi(v));
       if (aTester) dock = { href: `#/test/${aTester.id}`, c: "#1fa37e", tag: "Fin de la ville · 10 min", titre: `Test de niveau ${aTester.id}`, lieu: `Gare centrale de ${aTester.nom}` };
@@ -726,13 +756,13 @@
           const fait = !!D.lecons[l.id], ouvert = leconOuverte(q, i);
           return `<li><a class="lecon-ligne ${fait ? "faite" : ""} ${ouvert ? "" : "fermee"}" ${ouvert ? `href="#/lecon/${l.id}"` : `aria-disabled="true"`} style="--c:${q.couleur};--d:${i * 0.06}s">
             <span class="ll-num">${fait ? ICONE.ok : ouvert ? i + 1 : ICONE.cadenas}</span>
-            <span class="ll-texte"><b>${esc(l.titre)}</b><small>${esc(l.sousTitre)} · 5 min</small></span>
-            ${fait ? `<span class="ll-refaire">Refaire</span>` : ouvert ? `<span class="ll-go">${ICONE.jouer}</span>` : ""}
+            <span class="ll-texte"><b>${esc(l.titre)}</b><small>${enTrain(`lecon/${l.id}`) ? `En cours · ${enTrain(`lecon/${l.id}`)} %` : `${esc(l.sousTitre)} · 5 min`}</small></span>
+            ${enTrain(`lecon/${l.id}`) ? `<span class="ll-refaire">Reprendre</span>` : fait ? `<span class="ll-refaire">Refaire</span>` : ouvert ? `<span class="ll-go">${ICONE.jouer}</span>` : ""}
           </a></li>`;
         }).join("")}
         <li><a class="lecon-ligne mission ${D.missions[q.id] ? "faite" : ""} ${missionOuverte(q) ? "" : "fermee"}" ${missionOuverte(q) ? `href="#/mission/${q.id}"` : `aria-disabled="true"`} style="--c:${q.couleur};--d:.2s">
           <span class="ll-num">${D.missions[q.id] ? ICONE.ok : missionOuverte(q) ? ICONE.etoile : ICONE.cadenas}</span>
-          <span class="ll-texte"><b>${esc(q.mission.titre)}</b><small>${missionOuverte(q) ? q.boss ? "Un épisode de 8 minutes, puis 15 questions" : "Une vraie conversation avec " + nomsDe(q) : `Après les ${q.lecons.length} leçons`}</small></span>
+          <span class="ll-texte"><b>${esc(q.mission.titre)}</b><small>${missionOuverte(q) ? q.boss ? "Un épisode de 8 minutes, puis 15 questions" : enTrain(`mission/${q.id}`) ? `En cours · ${enTrain(`mission/${q.id}`)} %` : "Une vraie conversation avec " + nomsDe(q) : `Après les ${q.lecons.length} leçons`}</small></span>
           ${missionOuverte(q) ? `<span class="ll-go">${ICONE.jouer}</span>` : ""}
         </a></li>
         ${q.boss && D.vu.boss !== undefined ? `<li><a class="lecon-ligne" href="#/boss-texte" style="--c:${q.couleur}"><span class="ll-num">${ICONE.son}</span><span class="ll-texte"><b>Réécouter avec le texte</b><small>Touche un mot pour le comprendre</small></span><span class="ll-go">${ICONE.jouer}</span></a></li>` : ""}
@@ -753,10 +783,10 @@
     const trouve = lecon(id); if (!trouve) return (location.hash = "#/");
     const { q, l } = trouve;
     if (entrer(q, () => ecranLecon(id))) return;
-    jouerSerie({ q, guide: q.guide, etapes: l.etapes, titre: l.titre, fin: (res) => {
+    jouerSerie({ q, guide: q.guide, etapes: l.etapes, titre: l.titre, cle: `lecon/${l.id}`, fin: (res) => {
       const nouveaux = ajouterMots(q, l);
       const deja = !!D.lecons[l.id];
-      D.lecons[l.id] = { date: iso(), score: res.precision };
+      D.lecons[l.id] = { date: iso(), score: Math.max(res.precision, (D.lecons[l.id] || {}).score || 0) }; // rejouer ne fait jamais baisser
       statsSemaine().lecons++; pratique();
       ecranFin({ q, guide: q.guide, titre: deja ? "Leçon refaite !" : "Leçon terminée !", lignes: [
         [`${res.precision} %`, "de bonnes réponses du premier coup"],
@@ -768,15 +798,24 @@
 
   // Joue une suite d'étapes. Les exercices ratés reviennent une fois à la fin.
   let sansRetour = false; // dans un test, une question ratée ne revient pas : on ne le promet pas
-  function jouerSerie({ q, guide, etapes, titre, fin, sansRattrapage, decor, retour }) {
+  // cle : si on quitte au milieu, la partie reprend à la même étape (sans cle, elle repart du début).
+  function jouerSerie(serie) {
+    const { q, guide, etapes, fin, sansRattrapage, decor, retour, cle } = serie;
     sansRetour = !!sansRattrapage;
     plein(true); oralEcrit = false;
     const file = etapes.map((e, i) => ({ e, i, rattrapage: false }));
     window.__serie = etapes; // pour les tests automatiques
     const total = file.length;
     let pos = 0, premiers = 0, verifs = 0, faits = 0;
-    const debut = Date.now();
+    let debut = Date.now();
     const ratees = new Set();
+    const marque = cle && P.empreinte(etapes), avant = enCours.lire(cle);
+    const reprise = !!avant && avant.marque === marque && avant.pos > 0 && avant.pos < total + avant.ratees.length;
+    if (reprise) {
+      ({ pos, premiers, verifs, faits } = avant); debut -= avant.duree;
+      avant.ratees.forEach((i) => { ratees.add(i); file.push({ e: etapes[i], i, rattrapage: true }); });
+    }
+    const noterOu = () => { if (cle && pos) enCours.garder(cle, { marque, pos, premiers, verifs, faits, ratees: [...ratees], duree: Date.now() - debut, part: faits / total, ...(serie.tirage ? { etapes } : {}) }); };
 
     app.innerHTML = `
       <div class="lecteur" style="--c:${decor === "salon" ? G.kira.couleur : q.couleur}">
@@ -786,15 +825,18 @@
           <div class="barre"><i></i></div>
           ${boutonSon()}
         </div>
+        ${reprise ? bandeReprise() : ""}
         <div class="lecteur-corps"></div>
         <div class="lecteur-bas"></div>
       </div>`;
+    if (reprise) $("#recommencer").onclick = () => { bip("tap"); if (synth) synth.cancel(); enCours.oublier(cle); if (serie.recommencer) serie.recommencer(); else jouerSerie(serie); };
     let corps = $(".lecteur-corps");
     const bas = $(".lecteur-bas"), barre = $(".barre i");
 
     function avancer() {
       if (pos >= file.length) {
         const duree = Math.max(1, Math.round((Date.now() - debut) / 60000));
+        enCours.oublier(cle);
         return fin({ precision: verifs ? Math.round((premiers / verifs) * 100) : 100, duree });
       }
       const { e, rattrapage } = file[pos];
@@ -807,13 +849,17 @@
         if (note && !rattrapage) { verifs++; if (ok) premiers++; }
         if (note && !ok && !rattrapage && !sansRattrapage && !ratees.has(file[pos].i)) { ratees.add(file[pos].i); file.push({ e, i: file[pos].i, rattrapage: true }); }
         if (!rattrapage) faits++;
-        pos++; avancer();
+        pos++; const b = $(".reprise"); if (b) b.remove();
+        noterOu(); avancer();
       } });
       animerBulles(corps);
     }
     rejouer = () => { if (pos < file.length && !$(".feuille", bas) && (["ecoute", "dictee", "parler", "dialogue", "decouverte", "lecture"].includes(file[pos].e.type) || file[pos].e.audio)) avancer(); };
     avancer();
   }
+
+  const bandeReprise = () => `<div class="reprise"><span>Tu reprends où tu en étais</span><button id="recommencer">Recommencer</button></div>`;
+  const enTrain = (cle) => { const x = enCours.lire(cle); return x ? Math.max(1, Math.round((x.part || 0) * 100)) : 0; };
 
   // Feuille de résultat qui glisse depuis le bas, avec la réaction du guide.
   function feuille(bas, { ok, presque, guide, bonne, explication, suite, muet }) {
@@ -1160,6 +1206,9 @@
     plein(true);
     const g = G[q.guide];
     let traduire = false, erreurs = 0;
+    const cle = `mission/${q.id}`, marque = P.empreinte(q.mission.lignes), avant = enCours.lire(cle);
+    const reprise = avant && avant.marque === marque && avant.i > 0 ? avant : null;
+    const messages = []; // la conversation déjà faite, pour la retrouver en revenant
     app.innerHTML = `
       <div class="ecran-mission" style="--c:${q.couleur}">
         <div class="mission-haut">
@@ -1169,29 +1218,42 @@
           <button class="bascule" id="traduire" aria-pressed="false">FR</button>
         </div>
         <div class="mission-scene">${decorLieu(q.dessin)}${q.guides ? `<div class="mission-groupe">${ronds(q.guides, "m")}</div>` : portrait(q.guide, "xl")}<div class="mission-nom"><b>${q.guides ? "Toutes les quatre" : g.nom}</b><small>${esc(q.mission.role || g.role)}</small></div></div>
+        ${reprise ? bandeReprise() : ""}
         <div class="fil" aria-live="polite"></div>
         <div class="mission-bas"></div>
       </div>`;
     const fil = $(".fil"), bas = $(".mission-bas");
     $("#traduire").onclick = (ev) => { traduire = !traduire; ev.currentTarget.setAttribute("aria-pressed", traduire); $(".ecran-mission").classList.toggle("avec-fr", traduire); };
     const defile = () => requestAnimationFrame(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: reduit ? "auto" : "smooth" }));
+    const dansBulle = (en, fr, qui, texte) => `${q.guides ? `<span class="msg-qui">${portrait(qui, "xs")}${esc(G[qui].nom)}</span>` : ""}<button class="msg-en" data-dire="${esc(en)}" data-guide="${qui}">${ICONE.son}${texte}</button>${fr ? `<small class="msg-fr">${esc(fr)}</small>` : ""}`;
     const bulleGuide = (en, fr, qui = q.guide) => new Promise((res) => {
+      messages.push(["guide", en, fr, qui]);
       const t = document.createElement("div"); t.className = "msg guide-msg ecrit"; t.innerHTML = `<span class="points"><i></i><i></i><i></i></span>`;
       fil.appendChild(t); defile();
       setTimeout(() => {
         t.classList.remove("ecrit");
-        t.innerHTML = `${q.guides ? `<span class="msg-qui">${portrait(qui, "xs")}${esc(G[qui].nom)}</span>` : ""}<button class="msg-en" data-dire="${esc(en)}" data-guide="${qui}">${ICONE.son}<span class="tape" data-texte="${esc(en)}"></span></button>${fr ? `<small class="msg-fr">${esc(fr)}</small>` : ""}`;
+        t.innerHTML = dansBulle(en, fr, qui, `<span class="tape" data-texte="${esc(en)}"></span>`);
         animerBulles(t); dire(en, qui); defile(); setTimeout(res, 300);
       }, reduit ? 50 : 700);
     });
-    const bulleMoi = (en) => { const m = document.createElement("div"); m.className = "msg moi-msg"; m.textContent = en; fil.appendChild(m); defile(); };
-    const conseil = (txt) => { const c = document.createElement("div"); c.className = "msg conseil"; c.innerHTML = `${ICONE.ampoule}<span>${esc(txt)}</span>`; fil.appendChild(c); defile(); };
+    const bulleMoi = (en) => { messages.push(["moi", en]); const m = document.createElement("div"); m.className = "msg moi-msg"; m.textContent = en; fil.appendChild(m); defile(); };
+    const conseil = (txt) => { messages.push(["conseil", txt]); const c = document.createElement("div"); c.className = "msg conseil"; c.innerHTML = `${ICONE.ampoule}<span>${esc(txt)}</span>`; fil.appendChild(c); defile(); };
 
     let i = 0;
+    if (reprise) {
+      ({ i, erreurs } = reprise);
+      reprise.messages.forEach(([type, a, b, c]) => {
+        if (type === "moi") return bulleMoi(a);
+        if (type === "conseil") return conseil(a);
+        const t = document.createElement("div"); t.className = "msg guide-msg"; t.innerHTML = dansBulle(a, b, c, `<span>${esc(a)}</span>`); fil.appendChild(t); messages.push([type, a, b, c]);
+      });
+      $("#recommencer").onclick = () => { bip("tap"); if (synth) synth.cancel(); enCours.oublier(cle); jouerMission(q); };
+    }
     async function suite() {
+      if (!fil.isConnected) return; // on a quitté pendant que la guide parlait : la mission reprendra ici
       if (i >= q.mission.lignes.length) {
-        const premiere = !D.missions[q.id];
-        D.missions[q.id] = { date: iso(), erreurs }; statsSemaine().lecons++; pratique();
+        const premiere = !D.missions[q.id]; enCours.oublier(cle);
+        D.missions[q.id] = { date: iso(), erreurs: premiere ? erreurs : Math.min(erreurs, D.missions[q.id].erreurs ?? erreurs) }; statsSemaine().lecons++; pratique();
         const idx = Q.indexOf(q), prochain = Q[idx + 1] && Q[idx + 1].ville === q.ville ? Q[idx + 1] : null, test = !prochain && villeFinie(villeDe(q)) && !testReussi(villeDe(q));
         setTimeout(() => ecranFin({ q, guide: q.guide, mission: true, titre: "Mission réussie !", lignes: [
           [String(q.mission.lignes.filter((l) => l.qui === "moi").length), "répliques en anglais"],
@@ -1201,6 +1263,7 @@
         return;
       }
       const l = q.mission.lignes[i++];
+      if (l.qui === "moi" && messages.length) enCours.garder(cle, { marque, i: i - 1, erreurs, messages, part: (i - 1) / q.mission.lignes.length });
       if (l.qui === "guide") { await bulleGuide(l.en, l.fr, l.par); suite(); return; }
       if (l.choix) {
         setTimeout(defile, 50);
@@ -1208,7 +1271,7 @@
         bas.onclick = async (ev) => {
           const b = ev.target.closest(".choix-b"); if (!b || b.disabled) return;
           const c = l.choix[+b.dataset.k];
-          bas.onclick = null; bulleMoi(c.en); dire(c.en, "kira"); bas.innerHTML = "";
+          bas.onclick = null; const b2 = $(".reprise"); if (b2) b2.remove(); bulleMoi(c.en); dire(c.en, "kira"); bas.innerHTML = "";
           bip(c.ok ? "ok" : "ko"); reagir(c.ok);
           await new Promise((r) => setTimeout(r, 600));
           await bulleGuide(c.reaction, c.fr, l.par);
@@ -1225,7 +1288,7 @@
         input.onkeydown = (ev) => { if (ev.key === "Enter" && !env.disabled) env.click(); };
         env.onclick = async () => {
           const val = input.value.trim(), ok = new RegExp(l.libre.modele, "i").test(norm(val));
-          bas.innerHTML = ""; bulleMoi(val); bip(ok ? "ok" : "ko"); reagir(ok);
+          const b2 = $(".reprise"); if (b2) b2.remove(); bas.innerHTML = ""; bulleMoi(val); bip(ok ? "ok" : "ko"); reagir(ok);
           await new Promise((r) => setTimeout(r, 500));
           if (ok) { statsSemaine().ecrits++; await bulleGuide(l.libre.reaction, l.libre.fr, l.par); suite(); }
           else { erreurs++; await bulleGuide("Sorry?", "", l.par); conseil(`Essaie par exemple : ${l.libre.exemple}`); i--; setTimeout(suite, 300); }
@@ -1397,6 +1460,7 @@
     const V = VILLES.find((v) => v.id === niveau); if (!V) return (location.hash = "#/");
     const qs = Q.filter((q) => q.ville === V.id);
     if (!villeFinie(V)) { toast("Le test s'ouvre quand toutes les missions de la ville sont faites."); return (location.hash = "#/"); }
+    const cle = `test/${V.id}`, avant = enCours.lire(cle); // un test quitté au milieu reprend avec les mêmes questions
     const mots = melange(qs.flatMap(motsDe));
     const avecEx = mots.filter((m) => m.ex);
     const banque = window.TESTS[V.id] || [], tirer = (type) => melange(banque.filter((e) => e.type === type))[0], ecrit = tirer("redaction"), ecoute = tirer("dialogue");
@@ -1410,7 +1474,7 @@
     if (ecoute) { etapes.push(ecoute); ecoute.questions.forEach(([x, choix]) => etapes.push({ type: "qcm", consigne: x, choix, bonne: 0 })); }
     if (ecrit) etapes.push({ ...ecrit, noter: true });
     const q0 = { ...qs[qs.length - 1], couleur: V.couleur }, suivante = VILLES[VILLES.indexOf(V) + 1], prete = suivante && Q.some((q) => q.ville === suivante.id);
-    jouerSerie({ q: q0, guide: "kira", etapes, titre: `Test ${V.id}`, sansRattrapage: true, decor: "train", fin: (res) => {
+    jouerSerie({ q: q0, guide: "kira", etapes: (avant && avant.etapes) || etapes, titre: `Test ${V.id}`, cle, tirage: true, recommencer: () => ecranTest(niveau), sansRattrapage: true, decor: "train", fin: (res) => {
       const avant = D.tests[V.id];
       if (!avant || res.precision >= avant.score) D.tests[V.id] = { score: res.precision, date: iso() };
       pratique();
@@ -1519,7 +1583,7 @@
         const s = JSON.parse(t);
         if (s.appli !== "anglais" || !s.donnees) throw new Error();
         if (!confirm(`Remplacer ta progression par la sauvegarde du ${s.date} ?`)) return;
-        D = Object.assign(structuredClone(DEFAUT), s.donnees); sauver(); toast("Sauvegarde récupérée !"); location.hash = "#/";
+        D = Object.assign(structuredClone(DEFAUT), s.donnees); D.reglages = Object.assign({}, DEFAUT.reglages, D.reglages); brut = lireBrut(); sauver(); copier(); toast("Sauvegarde récupérée !"); location.hash = "#/";
       }).catch(() => alert("Ce fichier n'est pas une sauvegarde de l'appli Anglais."));
     };
   }
@@ -1610,6 +1674,17 @@
 
   // Mise à jour quand on revient sur l'appli un autre jour (vraie date du téléphone).
   let jourAffiche = iso();
+  const suivreAilleurs = () => { const avant = JSON.stringify(D); if (!rattraper()) return; dernier = JSON.stringify(D); if (dernier !== avant) { document.body.classList.toggle("muet", muet()); actualiser(); } };
+  const actualiser = () => { if (!document.body.classList.contains("plein-ecran")) naviguer(); }; // jamais au milieu d'un exercice
+  // L'appli est ouverte ailleurs (deux onglets, ou l'appli installée et Chrome) : les deux restent à jour.
+  window.addEventListener("storage", (e) => { if (e.key === CLE || e.key === null) suivreAilleurs(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { if (copieAFaire) copier(); } else suivreAilleurs(); });
+  // Au démarrage, la copie de secours rend ce qui manquerait (place pleine ou vidée par le navigateur).
+  P.lireCopie().then((t) => {
+    const x = comprendre(t); if (!x) return;
+    const avant = JSON.stringify(D); if (!brut && x.reglages) Object.assign(D.reglages, x.reglages);
+    P.reunir(D, x); if (JSON.stringify(D) !== avant) { sauver(); actualiser(); }
+  }).catch(() => {}).then(() => { sauver(); if (D.jours.length) P.proteger(); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && iso() !== jourAffiche) { jourAffiche = iso(); naviguer(); } });
 
   try { if (location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) { /* navigateur sans service worker : l'appli marche quand même en ligne */ }

@@ -54,7 +54,7 @@ window.PACKS_DE_MOTS = (A) => {
     const v = NIVEAUX.find((x) => x.id === niv), p = v && v.packs[n - 1];
     if (!p || !ouvert(v)) return (location.hash = "#/packs");
     const etapes = window.LECONS.pack(window.PACKS[niv][n - 1], niv), quartier = { id: "", couleur: v.couleur };
-    A.jouerSerie({ q: quartier, guide: "kira", etapes, titre: p.titre, decor: "salon", retour: "#/packs", fin: ({ precision, duree }) => {
+    A.jouerSerie({ q: quartier, guide: "kira", etapes, titre: p.titre, cle: `pack/${niv}-${n}`, decor: "salon", retour: "#/packs", fin: ({ precision, duree }) => {
       const deja = !!faits()[p.id], nouveaux = A.ajouterMots(quartier, { etapes });
       faits()[p.id] = iso(); A.pratique(); A.sauver();
       A.ecranFin({ guide: "kira", titre: deja ? "Pack refait !" : "Pack terminé !", lignes: [[`${precision} %`, "de bonnes réponses du premier coup"], [nouveaux ? `+${nouveaux}` : "✓", nouveaux ? "mots dans ton carnet de révision" : "mots déjà dans ton carnet"], [String(duree), duree > 1 ? "minutes" : "minute"]], retour: "#/packs" });

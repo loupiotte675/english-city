@@ -1071,3 +1071,9 @@ select.champ { font-size: 17px; margin-bottom: 14px; }
   .cine-boutons button { min-height: 52px; } .cine-boutons .principal { width: 60px; height: 60px; justify-self: center; }
   .cine.joue .cine-haut, .cine.joue .cine-temps { opacity: 0; pointer-events: none; }
 }
+
+/* Leçon ou mission reprise au milieu */
+.reprise { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 14px 10px; padding: 6px 6px 6px 16px; border-radius: 18px; background: #fff; color: var(--encre); font-size: 16px; font-weight: 700; box-shadow: 0 4px 0 rgba(29, 26, 58, .14); animation: monte .35s both; }
+.reprise button { min-height: 48px; padding: 0 14px; border: 0; border-radius: 14px; background: color-mix(in srgb, var(--c) 16%, #fff); color: color-mix(in srgb, var(--c) 60%, #1d1a3a); font: inherit; }
+.reprise button:active { transform: translateY(2px); }
+.ecran-mission .reprise { margin-top: 12px; }
