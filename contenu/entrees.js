@@ -43,4 +43,5 @@ window.ENTREES = {
   humour: { image: "emilie", entree: ["Two drinks minimum, and no crying!", "Deux boissons minimum, et on ne pleure pas !"], mission: ["The comedian is ill. It's you, tonight!", "L'humoriste est malade. Ce soir, c'est toi !"] },
   accents: { image: "kira", entree: ["All aboard! Mind your accent!", "En voiture ! Attention à ton accent !"], mission: ["I've lost my voice. You're the guide!", "J'ai perdu ma voix. C'est toi, le guide !"] },
   argot: { image: "meghane", entree: ["Yo! Leave your textbook at the door!", "Yo ! Laisse ton manuel à l'entrée !"], mission: ["Half friends, half investors. Good luck!", "Moitié potes, moitié investisseurs. Bonne chance !"] },
+  bar: { image: "emilie-cafe", entree: ["What'll it be? It's on the house!", "Qu'est-ce que je te sers ? C'est la maison qui offre !"], mission: ["Hold the fort, I'll be right back!", "Garde la boutique, je reviens !"] },
 };

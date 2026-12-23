@@ -53,7 +53,7 @@ Puis captures en 360 × 640 et 412 × 915, relecture de l'anglais, et envoi sur 
 - [x] Le Club de l'humour
 - [x] Le Tour des accents
 - [x] La Rue de l'argot
-- [ ] Le Bar des expressions
+- [x] Le Bar des expressions
 - [ ] La Radio
 - [ ] Le Studio TV : boss final
 - [ ] Test de niveau C1

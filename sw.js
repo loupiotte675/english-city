@@ -1,6 +1,6 @@
 // Hors ligne : tout le code, les polices et les images sont mis en cache à l'installation.
 // Change VERSION à chaque mise à jour de l'appli pour que le téléphone la récupère.
-const VERSION = "anglais-v35";
+const VERSION = "anglais-v36";
 const ETAT = "anglais-etat"; // dernier jour pratiqué, écrit par l'appli pour le rappel du soir
 const FICHIERS = [ // liste écrite par outils/construire.mjs
   "./",
@@ -38,6 +38,7 @@ const FICHIERS = [ // liste écrite par outils/construire.mjs
   "contenu/b2-test.js",
   "contenu/c1-accents.js",
   "contenu/c1-argot.js",
+  "contenu/c1-bar.js",
   "contenu/c1-humour.js",
   "contenu/dico-licence.txt",
   "contenu/dico.js",
