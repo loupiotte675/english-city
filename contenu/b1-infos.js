@@ -1,4 +1,4 @@
-// Vague 4, Harbourton (B1), quartier 6 : le studio des infos. Méghane présente le journal.
+// Vague 4, Harbourton (B1), quartier 6 : le studio des infos. Bell présente le journal.
 (function () {
   const { lecon, note, t, q, o, e, dial, lect, redac, dit, choix, libre } = window.EC;
   (window.QUARTIERS_B1 ||= []).push({
@@ -39,7 +39,7 @@ mayor | maire | The mayor kissed a baby. | Le maire a embrassé un bébé.
 elect | élire | We elect a new team tomorrow. | On élit une nouvelle équipe demain.`,
         d: dial("Le premier direct", 1.25, "A=meghane,B=owen", `
 A | Good evening, this is Harbour News. A bank was robbed this morning. | Bonsoir, ici Harbour News. Une banque a été braquée ce matin.
-B | Méghane, it's a bakery. | Méghane, c'est une boulangerie.
+B | Bell, it's a bakery. | Bell, c'est une boulangerie.
 A | A bakery was robbed this morning. Four hundred pounds were stolen. | Une boulangerie a été braquée ce matin. Quatre cents livres ont été volées.
 B | Croissants. | Croissants.
 A | Four hundred pounds of croissants? | Quatre cents livres de croissants ?
@@ -134,13 +134,13 @@ strong winds | vents forts | Strong winds closed the bridge. | Des vents forts o
 stay indoors | rester à l'intérieur | Please stay indoors tonight. | Restez à l'intérieur ce soir, s'il vous plaît.`,
         d: dial("La tempête Brenda", 1.3, "A=meghane,B=nadia", `
 A | Storm Brenda arrived last night. Nadia, you're on the coast. What can you see? | La tempête Brenda est arrivée cette nuit. Nadia, vous êtes sur la côte. Que voyez-vous ?
-B | Nothing, Méghane. My hood is over my eyes. | Rien, Méghane. J'ai ma capuche sur les yeux.
+B | Nothing, Bell. My hood is over my eyes. | Rien, Bell. J'ai ma capuche sur les yeux.
 A | How strong is the wind? | Quelle est la force du vent ?
 B | Approximately eighty miles an hour. One in five trees has fallen. | Environ cent trente kilomètres à l'heure. Un arbre sur cinq est tombé.
 A | Are people staying indoors? | Les gens restent à l'intérieur ?
 B | Most of them, yes. But I saw a man walking his dog. | La plupart, oui. Mais j'ai vu un homme promener son chien.
 A | In this wind? | Par ce vent ?
-B | The dog was flying, Méghane. Like a kite. | Le chien volait, Méghane. Comme un cerf-volant.`,
+B | The dog was flying, Bell. Like a kite. | Le chien volait, Bell. Comme un cerf-volant.`,
           `Combien d'arbres sont tombés ? | Un sur cinq | Cinq | La moitié
 Pourquoi Nadia ne voit-elle rien ? | Sa capuche est sur ses yeux | Il fait nuit | Il y a du brouillard`),
         l: lect("Une nuit sous l'eau", "The river Marl rose by almost three metres on Sunday night, and a third of the village of Lower Hatch is now under water. More than two hundred people had to leave their homes. Fortunately, nobody was injured. 'We expected some rain, but this was twice as much as usual,' said a spokesperson. Volunteers worked through the night with boats and torches. One of them, a 71-year-old retired nurse, rescued eleven neighbours, four cats and a wedding cake. 'The wedding is on Saturday,' she explained. 'You can't replace a cake like that.' Schools will stay closed until Wednesday. More rain is expected, but the worst seems to be over.", "La rivière Marl est montée de presque trois mètres dimanche soir, et un tiers du village de Lower Hatch est maintenant sous l'eau. Plus de deux cents personnes ont dû quitter leur maison. Heureusement, personne n'a été blessé. « On s'attendait à de la pluie, mais là c'était deux fois plus que d'habitude », a dit un porte-parole. Des bénévoles ont travaillé toute la nuit avec des bateaux et des lampes. L'une d'eux, une infirmière retraitée de 71 ans, a secouru onze voisins, quatre chats et un gâteau de mariage. « Le mariage est samedi », a-t-elle expliqué. « Un gâteau pareil, ça ne se remplace pas. » Les écoles resteront fermées jusqu'à mercredi. On attend encore de la pluie, mais le pire semble passé.",
@@ -335,7 +335,7 @@ A | "Shark Lover 88". Eleven followers. | « Shark Lover 88 ». Onze abonnés.
 B | And you want to read it on air tonight? | Et tu veux la lire à l'antenne ce soir ?
 A | I may have already done it. | Il se pourrait que je l'aie déjà fait.`,
           `Quel détail trahit la photo ? | Les voitures sont sèches | Le requin sourit | Il fait nuit
-Qu'a peut-être déjà fait Méghane ? | Elle a annoncé la fausse info | Elle a appelé la police | Elle a supprimé la photo`),
+Qu'a peut-être déjà fait Bell ? | Elle a annoncé la fausse info | Elle a appelé la police | Elle a supprimé la photo`),
         l: lect("Comment repérer un bobard", "You see an incredible story on your phone. Before you share it, ask yourself four questions. First: who wrote it? If there's no name, be suspicious. Second: when? Old photos often come back with new stories. Third: can you find it somewhere else? If a giant spider had really eaten a bus in Leeds, every newspaper would talk about it. Fourth: how do you feel? Fake news is made to make you angry or scared, because angry people click faster. If your heart is beating, put the phone down and make a cup of tea. The story will still be there in five minutes. And if it isn't, it can't have been true.", "Tu vois une histoire incroyable sur ton téléphone. Avant de la partager, pose-toi quatre questions. Un : qui l'a écrite ? S'il n'y a pas de nom, méfie-toi. Deux : quand ? De vieilles photos reviennent souvent avec de nouvelles histoires. Trois : la trouves-tu ailleurs ? Si une araignée géante avait vraiment mangé un bus à Leeds, tous les journaux en parleraient. Quatre : qu'est-ce que tu ressens ? Les fausses infos sont faites pour te mettre en colère ou te faire peur, parce que les gens en colère cliquent plus vite. Si ton cœur bat fort, pose le téléphone et fais-toi un thé. L'histoire sera encore là dans cinq minutes. Et si elle n'y est plus, c'est qu'elle ne pouvait pas être vraie.",
           `Pourquoi les bobards nous mettent-ils en colère ? | Pour qu'on clique plus vite | Par accident | Pour nous informer
 Que conseille l'auteur quand le cœur s'emballe ? | Se faire un thé | Partager vite | Appeler un ami`),
@@ -374,7 +374,7 @@ that's all for tonight | c'est tout pour ce soir | That's all for tonight. | C'e
         d: dial("Et pour finir…", 1.35, "A=meghane,B=nadia,C=owen", `
 A | Good evening, here are the headlines. The mayor has resigned after what he called "a duck incident". | Bonsoir, voici les titres. Le maire a démissionné après ce qu'il a appelé « un incident avec un canard ».
 A | In other news, a solar panel has been stolen from the police station. Nadia is on the scene. | Dans le reste de l'actualité, un panneau solaire a été volé au commissariat. Nadia est sur place.
-B | Thank you, Méghane. Police say they had just switched it on. They're now working in the dark. | Merci, Méghane. La police dit qu'elle venait de l'allumer. Elle travaille maintenant dans le noir.
+B | Thank you, Bell. Police say they had just switched it on. They're now working in the dark. | Merci, Bell. La police dit qu'elle venait de l'allumer. Elle travaille maintenant dans le noir.
 A | And finally, a horse has won the city's courage award. | Et pour finir, un cheval a gagné le prix du courage de la ville.
 C | That's my horse! | C'est mon cheval !
 A | Gerald was walking home when he saw a child in the river. | Gérald rentrait à pied quand il a vu un enfant dans la rivière.

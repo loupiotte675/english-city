@@ -128,7 +128,7 @@ at | à (une heure) | At eight o'clock. | À huit heures.
 on | le (un jour), sur | On Saturday. | Samedi.
 in | en, dans | In the morning. | Le matin.`,
       dialogue: {
-        titre: "Les infos de Manon", voix: { A: "manon", B: "jack" },
+        titre: "Les infos de Kristen", voix: { A: "manon", B: "jack" },
         lignes: [
           ["B", "What time is breakfast?", "Le petit-déjeuner est à quelle heure ?"],
           ["A", "Breakfast is served from seven until ten, on the ground floor.", "Le petit-déjeuner est servi de sept à dix heures, au rez-de-chaussée."],
@@ -191,7 +191,7 @@ sorry about that | désolé pour ça | Sorry about that! | Désolée pour ça !`
         ],
         questions: [
           ["Quels sont les problèmes ?", ["Pas d'eau chaude et la lumière ne marche pas", "La fenêtre est cassée", "La chambre est sale"]],
-          ["Que fait Manon ?", ["Elle envoie quelqu'un tout de suite", "Elle change de chambre", "Elle appelle le directeur"]],
+          ["Que fait Kristen ?", ["Elle envoie quelqu'un tout de suite", "Elle change de chambre", "Elle appelle le directeur"]],
         ],
       },
     },
@@ -206,7 +206,7 @@ sorry about that | désolé pour ça | Sorry about that! | Désolée pour ça !`
           ] },
         { texte: "Autre façon de dire à qui c'est : le nom + <b>'s</b>. <b>Tom's bag</b> = le sac de Tom. Et pour demander : <b>Whose bag is this?</b> (À qui est ce sac ?)", exemple: { en: "Is this Ben's phone?", fr: "C'est le téléphone de Ben ?" },
           exos: [
-            { type: "ecrire", consigne: "Écris en anglais", fr: "la clé de Manon", reponses: ["Manon's key"], indice: "Manon's…" },
+            { type: "ecrire", consigne: "Écris en anglais", fr: "la clé de Kristen", reponses: ["Kristen's key"], indice: "Kristen's…" },
           ] },
       ],
       mots: `my | mon, ma, mes | Where's my key? | Où est ma clé ?
@@ -235,7 +235,7 @@ children | enfants | We have two children. | Nous avons deux enfants.`,
         ],
         questions: [
           ["Le téléphone est-il à Tom ?", ["Non", "Oui", "On ne sait pas"]],
-          ["À qui est peut-être le téléphone ?", ["À Lucy", "À Manon", "Au directeur"]],
+          ["À qui est peut-être le téléphone ?", ["À Lucy", "À Kristen", "Au directeur"]],
         ],
       },
     },

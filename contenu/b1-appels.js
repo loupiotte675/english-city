@@ -57,7 +57,7 @@ Que faire avec un client en colère ? | Le laisser finir | Lui passer le chef | 
           note("Pour répéter ce que quelqu'un a dit, en anglais on recule d'un pas dans le temps : « I <b>am</b> busy » → He said he <b>was</b> busy. « I <b>want</b> a refund » → She said she <b>wanted</b> a refund. C'est comme en français : « je suis occupé » → il a dit qu'il <b>était</b> occupé. Le « that » est facultatif.", "She said she wanted to speak to you.", "Elle a dit qu'elle voulait te parler.",
             t("« I'm late. » → He said he ___ late.", "Il a dit qu'il était en retard.", "was"),
             q("« I need help. » → She said…", "she needed help | she needs helped | I needed help", "I devient she, et need recule au passé.")),
-          note("<b>Say</b> ou <b>tell</b> ? Avec <b>tell</b>, il faut dire à qui : <b>He told me</b>, he told Méghane. Avec <b>say</b>, pas de personne juste après : <b>He said</b> (that)… « He said me » est une faute très française !", "He told me he was at the airport.", "Il m'a dit qu'il était à l'aéroport.",
+          note("<b>Say</b> ou <b>tell</b> ? Avec <b>tell</b>, il faut dire à qui : <b>He told me</b>, he told Bell. Avec <b>say</b>, pas de personne juste après : <b>He said</b> (that)… « He said me » est une faute très française !", "He told me he was at the airport.", "Il m'a dit qu'il était à l'aéroport.",
             q("Complète : She ___ me she was ill.", "told | said | spoke", "Il y a « me » juste derrière : told."),
             o("Il a dit que c'était urgent.", "He said it was urgent.", "told")),
         ],
@@ -83,8 +83,8 @@ private | privé, personnel | It's a private matter. | C'est une affaire personn
 discuss | parler de, discuter de | Let's discuss it tomorrow. | Parlons-en demain.
 on behalf of | de la part de, au nom de | I'm calling on behalf of my father. | J'appelle de la part de mon père.
 anything else | autre chose | Is there anything else? | Il y a autre chose ?`,
-        d: dial("Un message pour Méghane", 1.2, "A=emilie,B=meghane", `
-A | Méghane, someone called for you while you were out. | Méghane, quelqu'un a appelé pour toi pendant ton absence.
+        d: dial("Un message pour Bell", 1.2, "A=emilie,B=meghane", `
+A | Bell, someone called for you while you were out. | Bell, quelqu'un a appelé pour toi pendant ton absence.
 B | Who? | Qui ?
 A | He said he was your brother. | Il a dit qu'il était ton frère.
 B | I haven't got a brother. | Je n'ai pas de frère.
@@ -93,7 +93,7 @@ B | You didn't give them to him, did you? | Tu ne les lui as pas données, si ?
 A | Of course not! I said I was your sister, and I asked for his. | Bien sûr que non ! J'ai dit que j'étais ta sœur, et je lui ai demandé les siennes.
 B | And? | Et ?
 A | He hung up. So rude! | Il a raccroché. Quel malpoli !`,
-          `Qui a appelé ? | Un escroc | Le frère de Méghane | La banque
+          `Qui a appelé ? | Un escroc | Le frère de Bell | La banque
 Comment Émilie s'en est-elle débarrassée ? | Elle a demandé ses coordonnées à lui | Elle a appelé la police | Elle a raccroché tout de suite`),
         r: redac("Le mot sur le bureau", 30, "Mrs Bell a appelé pour ton collègue Callum. Son ordinateur est cassé, elle est pressée, et elle veut qu'il rappelle avant cinq heures. Écris-lui le message : dis qui a appelé, rapporte ce qu'elle a dit (she said…), et dis quoi faire.", [
           ["Dis qui a appelé", "\\bmrs bell (has )?(called|phoned|rang)\\b|\\bcall from mrs bell\\b", "Mrs Bell called."],
@@ -410,7 +410,7 @@ Quand le chauffeur doit-il venir ? | Demain matin | Dans une semaine | En juille
         choix(["I'm afraid I'm working on Thursday. How about Friday?", "Friday it is. Between eight and six. I know, I know…", "Va pour vendredi. Entre huit heures et dix-huit heures. Je sais, je sais…"],
           ["!Thursday I will working.", "Will and -ing are fighting!", "C'est prévu dans l'agenda : I'm working on Thursday."],
           ["Thursday is fine, but I have to leave by five.", "No problem. The technician will be there by noon. Probably.", "Pas de problème. Le technicien sera là d'ici midi. Sans doute."]),
-        dit("By the way, your friend Méghane called. She said she had a surprise for you, and she told me not to tell you. Oops.", "Au fait, ton amie Méghane a appelé. Elle a dit qu'elle avait une surprise pour toi, et elle m'a dit de ne pas te le dire. Oups."),
+        dit("By the way, your friend Bell called. She said she had a surprise for you, and she told me not to tell you. Oops.", "Au fait, ton amie Bell a appelé. Elle a dit qu'elle avait une surprise pour toi, et elle m'a dit de ne pas te le dire. Oups."),
         libre("Dis que tu la rappelleras quand tu auras fini (when / as soon as)", "\\b(when|as soon as|after|once) (i|you|we) (finish|have|get|am|hang|know|leave|arrive|can)\\b", "I'll call her as soon as I finish work.", "Good idea. But please act surprised!", "Bonne idée. Mais s'il te plaît, fais semblant d'être surpris !"),
         choix(["Thank you for your help. Have a nice day!", "You too! That was a perfect call. Five stars!", "Toi aussi ! C'était un appel parfait. Cinq étoiles !"],
           ["!Thank you, I hang you up.", "Hang me up? Like a coat?", "On dit : I'm going to hang up now. Bye!"]),

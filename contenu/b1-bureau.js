@@ -1,4 +1,4 @@
-// Vague 4, Harbourton (B1), quartier 1 : le bureau de Harbour Tech, où Méghane dirige l'équipe. Format : voir outils-contenu.js.
+// Vague 4, Harbourton (B1), quartier 1 : le bureau de Harbour Tech, où Bell dirige l'équipe. Format : voir outils-contenu.js.
 (function () {
   const { lecon, note, t, q, o, e, dial, lect, redac, dit, choix, libre } = window.EC;
   (window.QUARTIERS_B1 ||= []).push({
@@ -97,7 +97,7 @@ A | Then I've got something you'll love. | Alors j'ai quelque chose qui va te pl
 B | A new office? | Un nouveau bureau ?
 A | Headphones. | Un casque.`,
           `Qui est Owen ? | Le directeur de l'entreprise | Un client | Le comptable
-Pourquoi Méghane propose-t-elle un casque à Nadia ? | Sa collègue de bureau est bruyante | Nadia adore la musique | Le téléphone est cassé`),
+Pourquoi Bell propose-t-elle un casque à Nadia ? | Sa collègue de bureau est bruyante | Nadia adore la musique | Le téléphone est cassé`),
         l: lect("Le mail d'accueil", "Welcome to Harbour Tech! Here are a few people you need to know. Hannah is the person who brings in the customers. Callum is the one who looks after the printers, and he's more helpful than he looks. If you need a pen, a key or a miracle, ask Priya: her desk is the one that faces the door. Owen, our boss, is strict about time, but he's fair. One last thing: the mug that says NUMBER ONE isn't yours. Nobody knows who it belongs to. Please don't touch it.", "Bienvenue chez Harbour Tech ! Voici quelques personnes à connaître. Hannah est la personne qui amène les clients. Callum est celui qui s'occupe des imprimantes, et il est plus serviable qu'il n'en a l'air. S'il te faut un stylo, une clé ou un miracle, demande à Priya : son bureau est celui qui fait face à la porte. Owen, notre patron, est strict sur les horaires, mais il est juste. Une dernière chose : la tasse où il est écrit NUMÉRO UN n'est pas à toi. Personne ne sait à qui elle est. Merci de ne pas y toucher.",
           `À qui demander une clé ? | À Priya | À Callum | À Owen
 Que sait-on de la tasse ? | On ne sait pas à qui elle est | Elle est au patron | Elle est cassée`),
@@ -141,7 +141,7 @@ B | Has she switched it on? | Elle l'a allumé ?
 A | I'm not brave enough to ask. | Je n'ai pas le courage de demander.
 B | OK, I'll look into it. Anything else? | OK, je vais regarder. Autre chose ?
 A | Well, I made a little list. | Eh bien, j'ai fait une petite liste.
-B | Méghane, this list has two pages. | Méghane, cette liste fait deux pages.`,
+B | Bell, this list has two pages. | Bell, cette liste fait deux pages.`,
           `Qu'est-ce que Callum était censé faire ? | Partir dans cinq minutes | Réparer un écran | Faire une liste
 Quel est le problème de la petite liste ? | Elle est très longue | Elle est illisible | Elle est perdue`),
         r: redac("Passer le relais", 30, "Demain, c'est ton jour de congé. Écris à ton collègue : dis que tu ne seras pas là, donne-lui deux choses à faire, dis ce qui est urgent, et remercie-le.", [
@@ -234,7 +234,7 @@ A | It's printing on its own again! It must be a ghost. | Elle imprime encore to
 B | It can't be a ghost. Ghosts don't need colour copies. | Ça ne peut pas être un fantôme. Les fantômes n'ont pas besoin de copies couleur.
 A | Then someone must be using it from another floor. | Alors quelqu'un doit l'utiliser depuis un autre étage.
 B | It might be sales. What does the paper say? | C'est peut-être les ventes. Qu'est-ce qu'il y a sur la feuille ?
-A | "Happy birthday Méghane, don't tell her." | « Joyeux anniversaire Méghane, ne lui dites rien. »
+A | "Happy birthday Bell, don't tell her." | « Joyeux anniversaire Bell, ne lui dites rien. »
 B | Ah. | Ah.
 A | Forty copies, Callum. | Quarante exemplaires, Callum.
 B | It must be a technical problem. | Ça doit être un problème technique.`,
@@ -285,7 +285,7 @@ B | We could remove the video on the home page. The one with you on a horse. | O
 A | I'm not sure about that. | Je n'en suis pas si sûr.
 C | Sorry to interrupt, but that video is four minutes long. | Désolée d'interrompre, mais cette vidéo dure quatre minutes.
 A | OK. To sum up: the horse stays, the meeting's over. | D'accord. Pour résumer : le cheval reste, la réunion est finie.`,
-          `Pourquoi le site est-il lent, selon Méghane ? | À cause d'une longue vidéo | À cause du réseau | Parce qu'il est vieux
+          `Pourquoi le site est-il lent, selon Bell ? | À cause d'une longue vidéo | À cause du réseau | Parce qu'il est vieux
 Que décide Owen ? | De garder la vidéo | D'embaucher quelqu'un | De supprimer le site`),
         r: redac("Une idée pour l'équipe", 35, "Écris un message à ton équipe : parle d'un problème au bureau, propose une solution (why don't we, we could, shall we…), explique pourquoi c'est mieux, et demande leur avis.", [
           ["Dis quel est le problème", "\\b(problem|issue|too|slow|noisy|broken|not work|difficult|always|never)\\b", "Our meetings are too long."],
@@ -337,7 +337,7 @@ B | No problem. We might just need an extension. | Pas de problème. Il nous fau
 A | How long? | Combien de temps ?
 B | Until… March? | Jusqu'en… mars ?`,
           `Le projet est-il dans les temps ? | Non, il est très en retard | Oui, il finit vendredi | Oui, il est en avance
-Que veut Méghane ? | Plus de temps | Plus d'argent | Un autre client`),
+Que veut Bell ? | Plus de temps | Plus d'argent | Un autre client`),
         l: lect("Mail à un client", "Dear Mr Ashford, thank you for your message. I'm sorry for the delay. We've worked on your network since the 3rd of May, and we've already installed the new cables on two floors. So far, we've had only one problem: your cat has been in the server room for three days, and we haven't managed to catch it. The third floor will be ready by Friday at the latest. Could you please come and collect the cat? Kind regards, Callum Reid, Harbour Tech.", "Cher M. Ashford, merci pour votre message. Je suis désolé pour le retard. Nous travaillons sur votre réseau depuis le 3 mai et nous avons déjà installé les nouveaux câbles sur deux étages. Jusqu'ici, nous n'avons eu qu'un seul problème : votre chat est dans la salle des serveurs depuis trois jours, et nous n'avons pas réussi à l'attraper. Le troisième étage sera prêt vendredi au plus tard. Pourriez-vous venir chercher le chat, s'il vous plaît ? Cordialement, Callum Reid, Harbour Tech.",
           `Depuis quand le chat est-il dans la salle ? | Depuis trois jours | Depuis le 3 mai | Depuis vendredi
 Combien d'étages sont terminés ? | Deux | Trois | Un`),

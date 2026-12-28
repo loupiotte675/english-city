@@ -51,7 +51,7 @@
   // Toujours une phrase déjà vue, et jamais une phrase demandée plus tard (elle donnerait la réponse).
   function ajouterOral(etapes) {
     const cle = (s) => s.toLowerCase().replace(/[^a-z' ]/g, "").trim();
-    const dicible = (s) => { const m = s.split(" "); return m.length >= 2 && m.length <= 7 && /^[A-Za-z' ,.!?-]+$/.test(s) && m.slice(1).every((x) => /^(I\b|[a-z])/.test(x)) && !/^(Manon|Kira|Priya|Liam|Zoe|Leo)\b/.test(s); }; // les noms propres sont mal reconnus
+    const dicible = (s) => { const m = s.split(" "); return m.length >= 2 && m.length <= 7 && /^[A-Za-z' ,.!?-]+$/.test(s) && m.slice(1).every((x) => /^(I\b|[a-z])/.test(x)) && !/^(Kristen|Kira|Priya|Liam|Zoe|Leo)\b/.test(s); }; // les noms propres sont mal reconnus
     const vues = [], demandees = new Map();
     etapes.forEach((e, i) => {
       const voir = (en, fr) => { if (en && fr && dicible(en)) vues.push({ en, fr, i, n: en.split(" ").length }); };

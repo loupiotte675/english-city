@@ -1,8 +1,8 @@
-// Vague 3, Maplewood (A2), quartier 1 : l'appartement de Manon. Format : voir a2-base.js.
+// Vague 3, Maplewood (A2), quartier 1 : l'appartement de Kristen. Format : voir a2-base.js.
 (function () {
   const { trou, qcm, ordre, ecrire, lignes, dit, choix, libre } = window.A2;
   window.QUARTIERS_A2.push({
-    id: "appart", nom: "L'Appartement de Manon", situation: "La maison, la famille, le quotidien", niveau: "A2",
+    id: "appart", nom: "L'Appartement de Kristen", situation: "La maison, la famille, le quotidien", niveau: "A2",
     guide: "manon", dessin: "appart", couleur: "#d9861a",
     bonjour: ["Come in, neighbour!", "On a pris le train ensemble, et nous voilà voisins ! Ici, on parle de la famille, de la maison et de tous les petits gestes du quotidien."],
     lecons: [
@@ -55,11 +55,11 @@ B | They're lovely! I haven't got any children, but I've got a very funny dog. |
           ],
         },
         lecture: {
-          titre: "La famille de Manon",
-          en: "Hi, it's Manon, from the station! Now I live in Maplewood with my cat. My parents live in Leeds. My father is a bus driver and my mother works in a school. I've got one sister, Ruby. She is married and she's got twins. My grandfather is ninety, and he walks two miles every day!",
-          fr: "Salut, c'est Manon, de la gare ! Maintenant, j'habite à Maplewood avec mon chat. Mes parents habitent à Leeds. Mon père est chauffeur de bus et ma mère travaille dans une école. J'ai une sœur, Ruby. Elle est mariée et elle a des jumelles. Mon grand-père a quatre-vingt-dix ans, et il marche trois kilomètres tous les jours !",
+          titre: "La famille de Kristen",
+          en: "Hi, it's Kristen, from the station! Now I live in Maplewood with my cat. My parents live in Leeds. My father is a bus driver and my mother works in a school. I've got one sister, Ruby. She is married and she's got twins. My grandfather is ninety, and he walks two miles every day!",
+          fr: "Salut, c'est Kristen, de la gare ! Maintenant, j'habite à Maplewood avec mon chat. Mes parents habitent à Leeds. Mon père est chauffeur de bus et ma mère travaille dans une école. J'ai une sœur, Ruby. Elle est mariée et elle a des jumelles. Mon grand-père a quatre-vingt-dix ans, et il marche trois kilomètres tous les jours !",
           questions: [
-            ["Où travaille la mère de Manon ?", ["Dans une école", "Dans un bus", "Dans une banque"]],
+            ["Où travaille la mère de Kristen ?", ["Dans une école", "Dans un bus", "Dans une banque"]],
             ["Qui marche tous les jours ?", ["Son grand-père", "Son père", "Sa sœur"]],
           ],
         },
@@ -114,7 +114,7 @@ A | My keys! Thank you, Ruby. Bad cat! | Mes clés ! Merci, Ruby. Vilain chat !`
         },
         redaction: {
           titre: "Décris ta chambre", mots: 15,
-          consigne: "Manon ne connaît pas ta chambre. Décris-la en 3 phrases : comment elle est, ce qu'il y a dedans, et où est un objet.",
+          consigne: "Kristen ne connaît pas ta chambre. Décris-la en 3 phrases : comment elle est, ce qu'il y a dedans, et où est un objet.",
           points: [
             ["Dis comment est ta chambre (petite, grande, jolie…)", "\\b(my |the )?(bed)?room is\\b|\\bit is\\b", "My bedroom is small but nice."],
             ["Dis ce qu'il y a, avec there is ou there are", "\\bthere (is|are)\\b|\\bi have\\b", "There is a bed and a desk."],
@@ -247,7 +247,7 @@ A | No, we don't have to. Dad has got a big pizza for us! | Non, pas besoin. Pap
         notions: [
           { texte: "En anglais, il y a deux présents. Pour une habitude : <b>I cook every day</b>. Pour ce qui se passe <b>maintenant, sous tes yeux</b> : <b>be + verbe + -ing</b> : <b>I'm cooking</b> (je suis en train de cuisiner). C'est la différence entre un album photo (l'habitude) et une vidéo en direct (maintenant).", exemple: { en: "Listen! The baby is crying.", fr: "Écoute ! Le bébé pleure." },
             exos: [
-              qcm("Manon est au téléphone, là, tout de suite. On dit :", ["Manon is talking on the phone.", "Manon talks on the phone.", "Manon talking on the phone."], "Maintenant : is + talking."),
+              qcm("Kristen est au téléphone, là, tout de suite. On dit :", ["Kristen is talking on the phone.", "Kristen talks on the phone.", "Kristen talking on the phone."], "Maintenant : is + talking."),
               trou("Shh! The children are ___.", "Chut ! Les enfants dorment.", "sleeping"),
               qcm("« Je bois du thé tous les matins » :", ["I drink tea every morning.", "I'm drinking tea every morning.", "I drinking tea every morning."], "Tous les matins : une habitude, donc le présent simple."),
             ] },
@@ -279,7 +279,7 @@ cat | chat | My cat sleeps all day. | Mon chat dort toute la journée.
 dog | chien | I walk the dog every evening. | Je promène le chien tous les soirs.`,
         dialogue: {
           titre: "Du bruit à l'étage", allure: 1.1, voix: { A: "manon", B: "mark" },
-          lignes: lignes(`B | Hello, Manon? It's Mark, from downstairs. | Allô, Manon ? C'est Mark, du dessous.
+          lignes: lignes(`B | Hello, Kristen? It's Mark, from downstairs. | Allô, Kristen ? C'est Mark, du dessous.
 A | Hi Mark! What are you doing up so late? | Salut Mark ! Qu'est-ce que tu fais debout si tard ?
 B | I'm trying to sleep! What's that noise? | J'essaie de dormir ! C'est quoi, ce bruit ?
 A | Oh, sorry! My nieces are here for the weekend. They're singing and dancing. | Oh, pardon ! Mes nièces sont là pour le week-end. Elles chantent et elles dansent.
@@ -288,14 +288,14 @@ A | No, that's the cat. He doesn't like their songs. | Non, ça, c'est le chat. 
 B | I'm with the cat! | Je suis d'accord avec le chat !
 A | OK, OK, I'm turning the music off. Last stop! Good night, Mark! | D'accord, d'accord, j'éteins la musique. Terminus ! Bonne nuit, Mark !`),
           questions: [
-            ["Que font les nièces de Manon ?", ["Elles chantent et dansent", "Elles dorment", "Elles pleurent"]],
+            ["Que font les nièces de Kristen ?", ["Elles chantent et dansent", "Elles dorment", "Elles pleurent"]],
             ["Pourquoi Mark appelle-t-il ?", ["Il n'arrive pas à dormir", "Il cherche son chat", "Il veut danser"]],
           ],
         },
         lecture: {
           titre: "Dans l'immeuble, à 19 heures",
-          en: "It is seven o'clock in the evening. On the ground floor, Mr Hill is cooking fish. He cooks fish every Friday. On the first floor, Priya is talking to her mother on the phone. She is laughing a lot. On the second floor, Manon is drawing at her desk. Her cat is sitting on her drawing. And upstairs? Nobody is home. It is very quiet!",
-          fr: "Il est sept heures du soir. Au rez-de-chaussée, M. Hill cuisine du poisson. Il cuisine du poisson tous les vendredis. Au premier étage, Priya parle à sa mère au téléphone. Elle rit beaucoup. Au deuxième étage, Manon dessine à son bureau. Son chat est assis sur son dessin. Et en haut ? Il n'y a personne. C'est très calme !",
+          en: "It is seven o'clock in the evening. On the ground floor, Mr Hill is cooking fish. He cooks fish every Friday. On the first floor, Priya is talking to her mother on the phone. She is laughing a lot. On the second floor, Kristen is drawing at her desk. Her cat is sitting on her drawing. And upstairs? Nobody is home. It is very quiet!",
+          fr: "Il est sept heures du soir. Au rez-de-chaussée, M. Hill cuisine du poisson. Il cuisine du poisson tous les vendredis. Au premier étage, Priya parle à sa mère au téléphone. Elle rit beaucoup. Au deuxième étage, Kristen dessine à son bureau. Son chat est assis sur son dessin. Et en haut ? Il n'y a personne. C'est très calme !",
           questions: [
             ["Que fait Priya ?", ["Elle téléphone à sa mère", "Elle cuisine", "Elle dessine"]],
             ["Quel jour sommes-nous sûrement ?", ["Vendredi", "Lundi", "Dimanche"]],
@@ -368,7 +368,7 @@ B | That's better! When can I move in? | Voilà qui est mieux ! Quand est-ce que
       },
     ],
     mission: {
-      titre: "Mission : devenir le voisin de Manon", lieu: "L'appartement du deuxième étage", role: "ta voisine de palier",
+      titre: "Mission : devenir le voisin de Kristen", lieu: "L'appartement du deuxième étage", role: "ta voisine de palier",
       lignes: [
         dit("Hello again! No train tickets today: I live here! You're here for the flat, right? The landlord is late, so I can show you.", "Re-bonjour ! Pas de billets de train aujourd'hui : j'habite ici ! Tu viens pour l'appartement, c'est ça ? Le propriétaire est en retard, alors je peux te le montrer."),
         choix(["Yes, I am. Thank you, that's very nice.", "No problem! We took the train together, so we're friends. This is the living room.", "Pas de problème ! On a pris le train ensemble, alors on est amis. Voici le salon."],
@@ -384,7 +384,7 @@ B | That's better! When can I move in? | Voilà qui est mieux ! Quand est-ce que
         choix(["Ha! Is he always so loud?", "Only in the morning. You don't have to listen!", "Seulement le matin. Tu n'es pas obligé d'écouter !"],
           ["!He sings now? He is singing every day?", "Hmm, you've got it the wrong way round!", "Maintenant : he is singing. Tous les jours : he sings."]),
         libre("Dis quand tu veux emménager (un jour, un mois…)", "\\b(move in|on \\w+day|in \\w+|next (week|month|\\w+day)|tomorrow|today|now)\\b", "I'd like to move in next week.", "Great! The landlord is coming now. In Rosebury, you were a visitor. Here, you're at home. Welcome, neighbour!", "Super ! Le propriétaire arrive. À Rosebury, tu étais de passage. Ici, tu es chez toi. Bienvenue, voisin !"),
-        choix(["Thank you for your help, Manon!", "Any time! My door is opposite. Come and have a cup of tea.", "Quand tu veux ! Ma porte est en face. Viens prendre une tasse de thé."],
+        choix(["Thank you for your help, Kristen!", "Any time! My door is opposite. Come and have a cup of tea.", "Quand tu veux ! Ma porte est en face. Viens prendre une tasse de thé."],
           ["!Thank you for help me!", "Almost! But I understand.", "On dit : thank you for your help, ou thank you for helping me."]),
       ],
     },

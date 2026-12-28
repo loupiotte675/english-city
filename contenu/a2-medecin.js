@@ -1,4 +1,4 @@
-// Vague 3, Maplewood (A2), quartier 2 : le cabinet médical, où Manon est médecin. Format : voir a2-base.js.
+// Vague 3, Maplewood (A2), quartier 2 : le cabinet médical, où Kristen est médecin. Format : voir a2-base.js.
 (function () {
   const { trou, qcm, ordre, ecrire, lignes, dit, choix, libre } = window.A2;
   window.QUARTIERS_A2.push({
@@ -373,7 +373,7 @@ B | Nobody helped me. But the cat watched me for an hour. | Personne ne m'a aid�
     mission: {
       titre: "Mission : chez le médecin", lieu: "Cabinet médical de Maplewood", role: "ta médecin",
       lignes: [
-        dit("Hello again! Here, people call me Doctor Manon. Please sit down. How do you feel today?", "Re-bonjour ! Ici, on m'appelle docteur Manon. Assieds-toi, je t'en prie. Comment te sens-tu aujourd'hui ?"),
+        dit("Hello again! Here, people call me Doctor Kristen. Please sit down. How do you feel today?", "Re-bonjour ! Ici, on m'appelle docteur Kristen. Assieds-toi, je t'en prie. Comment te sens-tu aujourd'hui ?"),
         choix(["Not very well. I feel weak and I've got a headache.", "I'm sorry to hear that. In Rosebury, you were never ill! Have you got a fever?", "Désolée de l'apprendre. À Rosebury, tu n'étais jamais malade ! Tu as de la fièvre ?"],
           ["!I am headache.", "You are… a headache?", "I am = je suis. Pour une douleur : I've got a headache."],
           ["!I feel me bad.", "Hmm, I think I understand.", "Feel n'a pas besoin de « me » : I feel ill, ou I don't feel well."]),

@@ -18,7 +18,7 @@
 - Chaque quartier = une situation de la vie. **5 à 8 leçons de 5 min**, puis une mission (vraie conversation avec la guide). La mission ouvre le quartier suivant.
 - **Fin de chaque ville : test de niveau** (gare centrale), avec un niveau estimé affiché clairement (« tu es A1 »). À 70 % on valide, et le train mène à la ville suivante.
 - Boss final : un épisode de série regardé sans sous-titres (le Studio TV, C1).
-- Guides : toujours Émilie, Manon, Méghane et Kira, dans les 5 villes, de A1 à C1. Elles jouent plusieurs rôles en gardant leur caractère, leur visage et leur voix (voir « Les 4 guides »).
+- Guides : toujours Émilie, Kristen, Bell et Kira, dans les 5 villes, de A1 à C1. Elles jouent plusieurs rôles en gardant leur caractère, leur visage et leur voix (voir « Les 4 guides »).
 
 ## Le contenu
 - Du vrai contenu, pas une coquille vide. On avance par vagues ; on finit une vague avant d'en lancer une autre.
@@ -49,14 +49,16 @@
 ## Les 4 guides
 Elles me parlent dans des bulles qui s'écrivent, apparaissent en rebondissant, respirent doucement, clignent des yeux et réagissent (saut + étincelles si je réussis, petit hochement si je me trompe). Elles ne doivent jamais avoir l'air figées.
 - **Émilie** : barista au Café des Roses (quartier 1). Blonde, joyeuse, chaleureuse. Couleur corail #ff7a59. Voix en-GB, un peu aiguë.
-- **Manon** : agente à la gare de Kings Road (quartier 2). Brune aux cheveux attachés. Calme, précise, rassurante. Couleur bleue #2d9cdb. Voix en-GB, posée.
-- **Méghane** : vendeuse à la boutique Colours (quartier 3). Rousse bouclée. Drôle, pétillante, adore la mode. Couleur violette #9b51e0. Voix en-US.
+- **Kristen** : agente à la gare de Kings Road (quartier 2). Longs cheveux bruns. Calme, précise, rassurante. Couleur bleue #2d9cdb. Voix en-GB, posée.
+- **Bell** : vendeuse à la boutique Colours (quartier 3). Longs cheveux blonds ondulés. Drôle, pétillante, adore la mode. Couleur violette #9b51e0. Voix en-US.
 - **Kira** : la coach, longs cheveux bruns, elle connaît toute la ville : accueil, révisions, défis de la semaine, mode flemme. Couleur verte #1fa37e. Voix en-GB.
 
-Photos : `img/guides/emilie.jpg`, `manon.jpg`, `meghane.jpg`, `kira.jpg` (photos libres de droits, carrées, visage centré, 600 px). Avec une photo, la guide respire, rebondit, réagit et cligne des yeux (paupières posées sur ses yeux ; position réglable par guide avec `yeux: { g: [x%, y%], d: [x%, y%], l: largeur %, a: inclinaison }` dans `GUIDES`). Crédits obligatoires dans `credits.js`.
+Kristen et Bell remplacent Manon et Méghane depuis le 28 décembre 2026. Leurs identifiants dans le code restent `manon` et `meghane` (progression et voix enregistrées en dépendent) : ils ne doivent jamais s'afficher ni se dire.
+
+Photos : `img/guides/emilie.jpg`, `kristen.jpg`, `bell.jpg`, `kira.jpg` (photos libres de droits, carrées, visage centré, 600 px). Avec une photo, la guide respire, rebondit, réagit et cligne des yeux (paupières posées sur ses yeux ; position réglable par guide avec `yeux: { g: [x%, y%], d: [x%, y%], l: largeur %, a: inclinaison }` dans `GUIDES`). Crédits obligatoires dans `credits.js`.
 
 ### Leurs rôles
-- Maplewood (A2) : Manon = appartement (voisine de palier) et médecin ; Émilie = banque (conseillère) et poste (guichet) ; Kira = salle de sport (coach) ; Méghane = aéroport (hôtesse de l'air) ; les quatre ensemble à la fête, le final de la ville (`guides: [...]` sur le quartier, `par("emilie", …)` pour faire parler l'une d'elles dans la mission).
+- Maplewood (A2) : Kristen = appartement (voisine de palier) et médecin ; Émilie = banque (conseillère) et poste (guichet) ; Kira = salle de sport (coach) ; Bell = aéroport (hôtesse de l'air) ; les quatre ensemble à la fête, le final de la ville (`guides: [...]` sur le quartier, `par("emilie", …)` pour faire parler l'une d'elles dans la mission).
 - Elles ont pris le train avec moi : elles parlent de ce qu'on a vécu dans les villes d'avant. Quand l'une change de rôle, elle le dit avec humour, en anglais simple (« Yes, it's me again! Today, I'm your doctor. »).
 - L'anglais reste celui de tous les jours : ce qu'on dit vraiment, pas des phrases de manuel.
 
@@ -72,9 +74,9 @@ Photos : `img/guides/emilie.jpg`, `manon.jpg`, `meghane.jpg`, `kira.jpg` (photos
 - Crédit : « images créées par IA, ne représentent personne » ; pour Kira : « images fournies par le propriétaire de l'appli » (`credits.js`). Toutes les images sont là.
 
 ## Les voix
-- Enregistrées avec **Kokoro** (kokoro-onnx, vitesse 0,95), une voix par personnage, **toujours la même** : Émilie bf_emma, Manon bf_isabella, Méghane af_heart, Kira bf_alice, Tom bm_george. Les figurants ont une voix différente des guides, homme ou femme selon le personnage ; accents irlandais et australien : une voix britannique. Liste complète : `KOKORO` dans `outils/voix.mjs`.
+- Enregistrées avec **Kokoro** (kokoro-onnx, vitesse 0,95), une voix par personnage, **toujours la même** : Émilie bf_emma, Kristen bf_isabella, Bell af_heart, Kira bf_alice, Tom bm_george. Les figurants ont une voix différente des guides, homme ou femme selon le personnage ; accents irlandais et australien : une voix britannique. Liste complète : `KOKORO` dans `outils/voix.mjs`.
 - **Nouveau texte ou texte modifié dans une ville enregistrée : lancer `node outils/voix.mjs A1`** (n'enregistre que ce qui a changé), puis `construire.mjs`, qui refuse s'il manque un son. Installation de Kokoro : en tête de `outils/voix.mjs`. Le modèle ne va jamais dans le dépôt.
-- Le texte affiché ne change jamais pour la voix : les corrections de prononciation (« Emily » pour Émilie, « Megan » pour Méghane, live, close, £…) sont dans `aDire` et `SONS` de `outils/voix.mjs`.
+- Le texte affiché ne change jamais pour la voix : les corrections de prononciation (« Emily » pour Émilie, live, close, £…) sont dans `aDire` et `SONS` de `outils/voix.mjs`.
 - `outils/voix-textes.mjs` trouve tout ce qui se dit à voix haute. Nouvel endroit où l'appli parle : l'ajouter là, et passer par `prononcer`, `dire` ou `direSuite` (app.js), jamais par speechSynthesis en direct.
 - Sons : Opus mono 24 kbit/s, même volume, un fichier par quartier, par chapitre et par groupe de packs dans `voix/`, index dans `contenu/voix-a1.js` (fabriqués, ne pas modifier à la main). `voix.js` les choisit et les joue : la bonne voix, sinon la même phrase par une autre, sinon le téléphone. Un dialogue ou un chapitre pas enregistré en entier reste tout entier à la voix du téléphone. Une réplique « … » est un silence.
 - Cache à part, `anglais-voix`, gardé d'une version à l'autre : le quartier en cours d'abord, puis le reste des villes ouvertes en arrière-plan. Tout fait 150 Mo : jamais les villes pas encore ouvertes.

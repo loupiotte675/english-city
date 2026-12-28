@@ -1,4 +1,4 @@
-// Vague 4, Harbourton (B1), quartier 4 : la plage, où Méghane raconte ses vacances.
+// Vague 4, Harbourton (B1), quartier 4 : la plage, où Bell raconte ses vacances.
 (function () {
   const { lecon, note, t, q, o, e, dial, lect, redac, dit, choix, libre } = window.EC;
   (window.QUARTIERS_B1 ||= []).push({
@@ -11,7 +11,7 @@
           note("Toute bonne conversation de vacances marche en deux temps. D'abord, on ouvre avec le <b>present perfect</b> : <b>Have you ever been to Italy?</b> (dans ta vie, peu importe quand). Puis, pour les détails, on passe au <b>prétérit</b> : <b>When did you go? Was it hot?</b> Une fois le moment fixé, plus de have.", "Have you ever been to Scotland? Yes, I went there in May.", "Tu es déjà allé en Écosse ? Oui, j'y suis allé en mai.",
             q("— Have you been to Rome? — Yes, I ___ there last year.", "went | have been | have gone", "Last year fixe le moment : prétérit."),
             t("Have you ever ___ a horse? (ride)", "Tu es déjà monté à cheval ?", "ridden")),
-          note("<b>Been</b> ou <b>gone</b> ? <b>She's been to Spain</b> = elle y est allée… et elle est revenue (elle a des photos). <b>She's gone to Spain</b> = elle y est partie, elle n'est pas là ! Si quelqu'un te demande au bureau « Where's Tom? » : He's <b>gone</b> to lunch.", "Méghane isn't here. She's gone to the beach.", "Méghane n'est pas là. Elle est partie à la plage.",
+          note("<b>Been</b> ou <b>gone</b> ? <b>She's been to Spain</b> = elle y est allée… et elle est revenue (elle a des photos). <b>She's gone to Spain</b> = elle y est partie, elle n'est pas là ! Si quelqu'un te demande au bureau « Where's Tom? » : He's <b>gone</b> to lunch.", "Bell isn't here. She's gone to the beach.", "Bell n'est pas là. Elle est partie à la plage.",
             q("Où est Sam ? Il est parti chez le dentiste :", "He's gone to the dentist. | He's been to the dentist. | He goes at the dentist.", "Il n'est pas revenu : gone."),
             t("I've ___ to Dublin twice. I loved it.", "Je suis allé deux fois à Dublin. J'ai adoré.", "been")),
         ],
@@ -96,7 +96,7 @@ B | And what was it? | Et c'était quoi ?
 A | My own towel. | Ma propre serviette.
 B | You were swimming with your towel? | Tu nageais avec ta serviette ?
 A | I was cold! | J'avais froid !`,
-          `Qu'est-ce qui a touché la jambe de Méghane ? | Sa serviette | Un requin | Un crabe
+          `Qu'est-ce qui a touché la jambe de Bell ? | Sa serviette | Un requin | Un crabe
 Qu'a provoqué son cri ? | Tout l'hôtel s'est réveillé | La police est venue | Un homme a sauté à l'eau`),
         l: lect("L'orage", "We set off at eight. The sun was shining, the birds were singing, and Dad was telling us that he never needed a map. At noon, while we were having our sandwiches on the hill, the sky turned black. All of a sudden, there was lightning, then thunder. We ran down the path and found shelter in a small cave. We weren't alone. Twelve sheep were already waiting there. Nobody said anything. After an hour, the rain stopped, and the sheep left first. We followed them. In the end, they took us straight to the car park.", "On est partis à huit heures. Le soleil brillait, les oiseaux chantaient, et papa nous racontait qu'il n'avait jamais besoin de carte. À midi, pendant qu'on mangeait nos sandwichs sur la colline, le ciel est devenu noir. Tout à coup, il y a eu un éclair, puis le tonnerre. On a dévalé le sentier et on a trouvé un abri dans une petite grotte. On n'était pas seuls. Douze moutons y attendaient déjà. Personne n'a rien dit. Au bout d'une heure, la pluie s'est arrêtée, et les moutons sont partis les premiers. On les a suivis. Finalement, ils nous ont menés tout droit au parking.",
           `Que faisait la famille quand le ciel est devenu noir ? | Elle mangeait | Elle dormait | Elle conduisait
@@ -194,7 +194,7 @@ A | I called the airport. The man had already called them. He was crying. | J'ai
 B | Poor thing. He'd lost his trumpet! | Le pauvre. Il avait perdu sa trompette !
 A | No, he'd opened my suitcase. He'd seen my shoes. | Non, il avait ouvert ma valise. Il avait vu mes chaussures.`,
           `Qu'y avait-il dans la valise ? | Des chaussettes orange et une trompette | Des chaussures | Rien
-Pourquoi l'homme pleurait-il, selon Méghane ? | Il avait vu ses chaussures | Il avait perdu son passeport | Il avait raté son avion`),
+Pourquoi l'homme pleurait-il, selon Bell ? | Il avait vu ses chaussures | Il avait perdu son passeport | Il avait raté son avion`),
         l: lect("Une journée parfaite", "It was supposed to be the perfect trip. By the time we got to the airport, we had already argued about the parking. The queue was endless, because three computers had stopped working. At the desk, I looked for my passport. It wasn't in my bag. I'd put it in a safe place, and I'd forgotten where. To make matters worse, my husband had sat on my glasses. We missed the flight. We went home, ordered a pizza and put our feet in a bowl of warm water. Then I opened the freezer to get some ice. My passport was in there. It's still the best holiday we've ever had.", "Ça devait être le voyage parfait. Le temps d'arriver à l'aéroport, on s'était déjà disputés pour le parking. La queue était interminable, parce que trois ordinateurs étaient tombés en panne. Au comptoir, j'ai cherché mon passeport. Il n'était pas dans mon sac. Je l'avais mis en lieu sûr, et j'avais oublié où. Pour ne rien arranger, mon mari s'était assis sur mes lunettes. On a raté l'avion. On est rentrés, on a commandé une pizza et on a mis les pieds dans une bassine d'eau tiède. Puis j'ai ouvert le congélateur pour prendre des glaçons. Mon passeport était dedans. Ça reste les meilleures vacances de notre vie.",
           `Où était le passeport ? | Dans le congélateur | Dans la voiture | Dans le sac
 Pourquoi la queue était-elle si longue ? | Des ordinateurs étaient en panne | Il y avait une grève | C'était Noël`),
@@ -329,7 +329,7 @@ bring back | rapporter | What did you bring back? | Qu'est-ce que tu as rapport�
 A | Do you remember the place where we had that amazing soup? | Tu te souviens de l'endroit où on a mangé cette soupe incroyable ?
 B | The one with the chef whose moustache fell in it? | Celui avec le chef dont la moustache est tombée dedans ?
 A | It wasn't a real moustache! | Ce n'était pas une vraie moustache !
-B | That doesn't make it better, Méghane. | Ce n'est pas mieux pour autant, Méghane.
+B | That doesn't make it better, Bell. | Ce n'est pas mieux pour autant, Bell.
 A | The seafood was so fresh! | Les fruits de mer étaient tellement frais !
 B | Mine was still moving. | Le mien bougeait encore.
 A | And the day when we left, he gave us a present. | Et le jour où on est partis, il nous a fait un cadeau.
@@ -380,7 +380,7 @@ A | I can't stand reading emails. | Je ne supporte pas de lire des mails.
 B | And Owen wants to see you. He enjoyed watching your holiday video. | Et Owen veut te voir. Il a bien aimé regarder ta vidéo de vacances.
 A | Oh, did he? | Ah oui ?
 B | He's decided to make one too. With the horse. | Il a décidé d'en faire une aussi. Avec le cheval.`,
-          `Que ressent Méghane ? | Le blues du retour | La joie de rentrer | La peur de l'avion
+          `Que ressent Bell ? | Le blues du retour | La joie de rentrer | La peur de l'avion
 Quelle idée a eue Owen ? | Faire une vidéo avec son cheval | Partir en vacances | Annuler les congés`),
         r: redac("Le récit de voyage", 50, "Raconte un voyage, vrai ou inventé, à quelqu'un qui n'y était pas : plante le décor (was/were …ing), raconte un problème (suddenly, had…), dis comment ça s'est terminé, et finis par ce qui te manque ou ce que tu espères.", [
           ["Plante le décor avec was / were + -ing", "\\b(was|were) \\w+ing\\b", "The sun was shining."],

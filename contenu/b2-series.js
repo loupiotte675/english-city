@@ -1,4 +1,4 @@
-// Vague 5, Brightwell (B2), quartier 2 : les séries. Méghane en regarde six en même temps.
+// Vague 5, Brightwell (B2), quartier 2 : les séries. Bell en regarde six en même temps.
 (function () {
   const { lecon, note, t, q, o, e, dial, lect, redac, dit, choix, libre } = window.EC;
   (window.QUARTIERS_B2 ||= []).push({
@@ -46,7 +46,7 @@ B | You're always saying that! You missed the murder. | Tu dis toujours ça ! Tu
 A | What murder? Who died? | Quel meurtre ? Qui est mort ?
 B | You'd know if you hadn't been snoring. | Tu le saurais si tu n'avais pas ronflé.
 A | Right. Play it again. From the beginning. | Bon. Remets-le. Depuis le début.`,
-          `What did Méghane miss? | The murder | The beginning | Nothing
+          `What did Bell miss? | The murder | The beginning | Nothing
 Que va-t-il se passer ensuite ? | Ils vont revoir l'épisode | Ils vont dormir | Sam va partir`),
         l: lect("Pourquoi « encore un » ?", "Why is it so hard to stop at one episode? The answer is in the last ninety seconds. Writers have known for a century that people hate an unfinished story. In the 1930s, radio shows ended with the hero hanging from a cliff, and listeners came back the following week. Now there is no following week. The next episode starts by itself after five seconds, and our tired brain has to make an effort to say no, instead of making an effort to say yes. The trick is simple: stop in the middle. If you turn it off twenty minutes into an episode, nothing is hanging from anything. You'll sleep better, and the cliff will still be there tomorrow.", "Pourquoi est-ce si dur de s'arrêter à un épisode ? La réponse est dans les quatre-vingt-dix dernières secondes. Les scénaristes savent depuis un siècle que les gens détestent les histoires inachevées. Dans les années 1930, les feuilletons radio se terminaient avec le héros accroché à une falaise, et les auditeurs revenaient la semaine suivante. Aujourd'hui, il n'y a plus de semaine suivante. L'épisode d'après démarre tout seul au bout de cinq secondes, et notre cerveau fatigué doit faire un effort pour dire non, au lieu de faire un effort pour dire oui. L'astuce est simple : s'arrêter au milieu. Si vous éteignez au bout de vingt minutes d'épisode, personne n'est accroché à rien. Vous dormirez mieux, et la falaise sera encore là demain.",
           `What is the author's advice? | Stop in the middle of an episode | Watch only old shows | Turn off your phone
@@ -341,7 +341,7 @@ B | At home, asleep. Not here watching romantic comedies with you. | Chez moi, a
 A | But you wouldn't have met Clara! | Mais tu n'aurais pas rencontré Clara !
 B | Clara left me in May. | Clara m'a quitté en mai.
 A | OK, but if she hadn't left you, you wouldn't have a dog. | D'accord, mais si elle ne t'avait pas quitté, tu n'aurais pas de chien.
-B | The dog bites me, Méghane. | Le chien me mord, Méghane.
+B | The dog bites me, Bell. | Le chien me mord, Bell.
 A | If I were you, I'd stop taking trains. | À ta place, j'arrêterais de prendre le train.
 B | Thank you. That's very helpful. | Merci. C'est très utile.`,
           `What happened with Clara? | She left Owen | She took the dog | She missed the train
@@ -392,7 +392,7 @@ B | He's sad. He sighed, and there was an awkward silence. | Il est triste. Il a
 A | See? You don't need every word. | Tu vois ? Tu n'as pas besoin de chaque mot.
 B | I still think there should be a horse. | Je pense quand même qu'il devrait y avoir un cheval.`,
           `What word did Leo misunderstand? | House | Ride | Sad
-Comment a-t-il compris l'émotion ? | Avec le soupir et le silence | Avec les sous-titres | Méghane lui a dit`),
+Comment a-t-il compris l'émotion ? | Avec le soupir et le silence | Avec les sous-titres | Bell lui a dit`),
         r: redac("Ma série préférée", 90, "Recommend a series to someone who learns English (real or invented). Présente la série, dis pourquoi elle est bien pour apprendre, donne un conseil d'écoute, raconte un moment où tu as compris (ou pas) sans sous-titres, et dis ce que tu auras fait d'ici un an.", [
           ["Présente la série", "\\b(is about|set in|it is a|series|show|sitcom|drama|comedy|tells)\\b", "It's a sitcom about a bad hotel."],
           ["Dis pourquoi elle aide", "\\b(because|since|so that|which|helps?|useful|easy|clear)\\b", "It's useful because the actors speak clearly."],
@@ -403,7 +403,7 @@ Comment a-t-il compris l'émotion ? | Avec le soupir et le silence | Avec les so
       }),
     ],
     mission: {
-      titre: "Mission : la soirée du grand final", lieu: "Le canapé de Méghane, 20 h 55", role: "fan numéro un",
+      titre: "Mission : la soirée du grand final", lieu: "Le canapé de Bell, 20 h 55", role: "fan numéro un",
       lignes: [
         dit("You're late! The finale starts in five minutes. Sit down, take a blanket, and tell me your theory. Who pushed Dolores into the lake?", "Tu es en retard ! Le dernier épisode commence dans cinq minutes. Assieds-toi, prends un plaid, et donne-moi ta théorie. Qui a poussé Dolores dans le lac ?"),
         choix(["I reckon it was the gardener.", "The gardener! He refused to answer, remember? Good point.", "Le jardinier ! Il a refusé de répondre, tu te souviens ? Bien vu."],

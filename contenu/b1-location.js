@@ -1,4 +1,4 @@
-// Vague 4, Harbourton (B1), quartier 5 : l'agence de location de voitures. Manon tient le comptoir.
+// Vague 4, Harbourton (B1), quartier 5 : l'agence de location de voitures. Kristen tient le comptoir.
 (function () {
   const { lecon, note, t, q, o, e, dial, lect, redac, dit, choix, libre } = window.EC;
   (window.QUARTIERS_B1 ||= []).push({
@@ -47,7 +47,7 @@ B | I'd rather not. He's a horse. | Je préfère pas. C'est un cheval.
 A | I see. Does Gerald prefer petrol or diesel? | Je vois. Gérald préfère l'essence ou le diesel ?
 B | He prefers carrots. | Il préfère les carottes.`,
           `Pourquoi Owen veut-il plus grand ? | Pour emmener son cheval | Pour sa famille | Pour ses valises
-Gérald sera-t-il conducteur supplémentaire ? | Non | Oui | Manon n'a pas demandé`),
+Gérald sera-t-il conducteur supplémentaire ? | Non | Oui | Kristen n'a pas demandé`),
         r: redac("Une demande de location", 35, "Écris un mail à une agence pour louer une voiture : dis quand et pour combien de temps, dis ce que tu préférerais (I'd rather…), pose une question sur le prix ou l'assurance, et termine poliment.", [
           ["Dis que tu veux louer une voiture", "\\b(rent|hire|book|reserve)\\b", "I'd like to rent a car."],
           ["Dis pour combien de temps", "\\b(for|from) (\\w+ )?(\\w+ )?(day|days|week|weeks|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december)\\b", "I need it for five days."],
@@ -96,7 +96,7 @@ B | In that case, madam, I would come myself. | Dans ce cas, madame, je viendrai
 A | Really? What would you do? | Vraiment ? Vous feriez quoi ?
 B | I would ask him to sign the contract. | Je lui demanderais de signer le contrat.`,
           `Que faire en cas de crevaison ? | Appeler le numéro d'urgence | Changer la roue soi-même | Rentrer à pied
-Que ferait Manon avec le loup ? | Elle lui ferait signer le contrat | Elle partirait en courant | Elle appellerait la police`),
+Que ferait Kristen avec le loup ? | Elle lui ferait signer le contrat | Elle partirait en courant | Elle appellerait la police`),
         r: redac("Si j'étais libre", 40, "Imagine : on te prête un van pour un mois, et tu as de l'argent. Écris où tu irais, avec qui, ce que tu ferais là-bas, et ce que tu ferais si le van tombait en panne.", [
           ["Commence par une phrase avec If + passé", "\\bif (i|we|someone|somebody|the van|it|the car|my friend) (had|were|was|got|could|won|broke|lent)\\b", "If I had a van, I would go to Scotland."],
           ["Dis où tu irais, avec would", "\\bwould (\\w+ )?(go|drive|travel|visit|start|leave|take|cross|see)\\b", "I would drive to Norway."],
@@ -145,7 +145,7 @@ B | A bird. A big one. It looks angry. | Un oiseau. Un gros. Il a l'air fâché.
 A | That's not damage. That's Steven. He comes with the car. | Ce n'est pas un dégât. C'est Steven. Il est fourni avec la voiture.`,
           `Où se trouve la bosse ? | Sur le pare-chocs arrière | Sur le capot | Sur la portière
 Qui est Steven ? | Un oiseau | Le mécanicien | Le patron`),
-        l: lect("Le mail de Callum", "Hi Manon, just a quick message about the car. You asked me to report any problem, so here is my list. One: the horn works, but only when I turn left. Two: the boot isn't big enough for my guitar, so it's travelling on the passenger seat, with its seat belt on. Three: the indicator makes a noise like a duck. My daughter loves it. Four: Steven followed us for eleven miles. He seems to be happy. He's sitting on the roof now, and he won't let me open the door. What should I do? Callum. PS: Is there an extra charge for birds?", "Salut Manon, juste un petit message au sujet de la voiture. Vous m'aviez demandé de signaler tout problème, alors voici ma liste. Un : le klaxon marche, mais seulement quand je tourne à gauche. Deux : le coffre n'est pas assez grand pour ma guitare, donc elle voyage sur le siège passager, ceinture attachée. Trois : le clignotant fait un bruit de canard. Ma fille adore. Quatre : Steven nous a suivis pendant dix-huit kilomètres. Il a l'air content. Il est assis sur le toit maintenant, et il ne me laisse pas ouvrir la portière. Que dois-je faire ? Callum. PS : y a-t-il un supplément pour les oiseaux ?",
+        l: lect("Le mail de Callum", "Hi Kristen, just a quick message about the car. You asked me to report any problem, so here is my list. One: the horn works, but only when I turn left. Two: the boot isn't big enough for my guitar, so it's travelling on the passenger seat, with its seat belt on. Three: the indicator makes a noise like a duck. My daughter loves it. Four: Steven followed us for eleven miles. He seems to be happy. He's sitting on the roof now, and he won't let me open the door. What should I do? Callum. PS: Is there an extra charge for birds?", "Salut Kristen, juste un petit message au sujet de la voiture. Vous m'aviez demandé de signaler tout problème, alors voici ma liste. Un : le klaxon marche, mais seulement quand je tourne à gauche. Deux : le coffre n'est pas assez grand pour ma guitare, donc elle voyage sur le siège passager, ceinture attachée. Trois : le clignotant fait un bruit de canard. Ma fille adore. Quatre : Steven nous a suivis pendant dix-huit kilomètres. Il a l'air content. Il est assis sur le toit maintenant, et il ne me laisse pas ouvrir la portière. Que dois-je faire ? Callum. PS : y a-t-il un supplément pour les oiseaux ?",
           `Où voyage la guitare ? | Sur le siège passager | Dans le coffre | Sur le toit
 Pourquoi Callum ne peut-il pas entrer dans la voiture ? | L'oiseau l'en empêche | Il a perdu la clé | La portière est cassée`),
       }),
@@ -327,15 +327,15 @@ better safe than sorry | mieux vaut prévenir que guérir | I took two maps. Bet
         d: dial("La décapotable", 1.3, "A=meghane,B=manon", `
 A | I want the red convertible! | Je veux la décapotable rouge !
 B | If I were you, I'd take the grey one. | À ta place, je prendrais la grise.
-A | Manon, nobody looks at a grey car. | Manon, personne ne regarde une voiture grise.
+A | Kristen, nobody looks at a grey car. | Kristen, personne ne regarde une voiture grise.
 B | You're going to Scotland. In November. | Tu vas en Écosse. En novembre.
 A | As long as I've got a scarf, I'm fine. | Du moment que j'ai une écharpe, ça va.
 B | You'd better take a towel too. | Tu ferais mieux de prendre une serviette aussi.
 A | You're so sensible. Do you ever have fun? | Tu es tellement raisonnable. Ça t'arrive de t'amuser ?
 B | Yes. When people come back and say "you were right". | Oui. Quand les gens reviennent et disent « tu avais raison ».`,
-          `Quelle voiture veut Méghane ? | La décapotable rouge | La grise | Un van
-Quand Manon s'amuse-t-elle ? | Quand on lui donne raison | Quand elle conduit | Quand il pleut`),
-        l: lect("Carte postale d'Écosse", "Dear Manon, you were right. It started to rain eleven minutes after I left. The roof got stuck, so I drove forty miles with an umbrella. A policeman stopped me, not because of my speed, but because he wanted a photo. If I were you, I'd be laughing right now. I know you are. Last night there was black ice, so I slept at a farm. In the morning, there were nine sheep in the car. They were warm and quiet, and they smelled better than Owen's horse. I'll be back on Friday, unless they need the car. Love, Méghane. PS: I'm keeping the towel.", "Chère Manon, tu avais raison. Il a commencé à pleuvoir onze minutes après mon départ. Le toit s'est coincé, alors j'ai roulé soixante-cinq kilomètres avec un parapluie. Un policier m'a arrêtée, pas à cause de ma vitesse, mais parce qu'il voulait une photo. À ta place, je serais en train de rire. Je sais que tu ris. Hier soir il y avait du verglas, alors j'ai dormi dans une ferme. Le matin, il y avait neuf moutons dans la voiture. Ils étaient chauds et calmes, et ils sentaient meilleur que le cheval d'Owen. Je rentre vendredi, sauf s'ils ont besoin de la voiture. Bises, Méghane. PS : je garde la serviette.",
+          `Quelle voiture veut Bell ? | La décapotable rouge | La grise | Un van
+Quand Kristen s'amuse-t-elle ? | Quand on lui donne raison | Quand elle conduit | Quand il pleut`),
+        l: lect("Carte postale d'Écosse", "Dear Kristen, you were right. It started to rain eleven minutes after I left. The roof got stuck, so I drove forty miles with an umbrella. A policeman stopped me, not because of my speed, but because he wanted a photo. If I were you, I'd be laughing right now. I know you are. Last night there was black ice, so I slept at a farm. In the morning, there were nine sheep in the car. They were warm and quiet, and they smelled better than Owen's horse. I'll be back on Friday, unless they need the car. Love, Bell. PS: I'm keeping the towel.", "Chère Kristen, tu avais raison. Il a commencé à pleuvoir onze minutes après mon départ. Le toit s'est coincé, alors j'ai roulé soixante-cinq kilomètres avec un parapluie. Un policier m'a arrêtée, pas à cause de ma vitesse, mais parce qu'il voulait une photo. À ta place, je serais en train de rire. Je sais que tu ris. Hier soir il y avait du verglas, alors j'ai dormi dans une ferme. Le matin, il y avait neuf moutons dans la voiture. Ils étaient chauds et calmes, et ils sentaient meilleur que le cheval d'Owen. Je rentre vendredi, sauf s'ils ont besoin de la voiture. Bises, Bell. PS : je garde la serviette.",
           `Pourquoi le policier l'a-t-il arrêtée ? | Il voulait une photo | Elle roulait trop vite | Elle roulait à droite
 Où a-t-elle dormi ? | Dans une ferme | Dans la voiture | À l'hôtel`),
       }),
@@ -370,14 +370,14 @@ valley | vallée | The road crosses the valley. | La route traverse la vallée.
 peak | sommet | There's snow on the peak. | Il y a de la neige au sommet.
 sooner or later | tôt ou tard | We'll arrive sooner or later. | On arrivera tôt ou tard.
 safe journey | bon voyage | Safe journey, and call me! | Bon voyage, et appelle-moi !`,
-        d: dial("Le programme de Manon", 1.3, "A=manon,B=emilie,C=kira", `
+        d: dial("Le programme de Kristen", 1.3, "A=manon,B=emilie,C=kira", `
 A | We're leaving at 6:05. The ferry leaves at 9:40. | On part à 6 h 05. Le ferry part à 9 h 40.
 B | Will we be able to stop for coffee? | On pourra s'arrêter pour un café ?
 A | You'll be able to stop at 7:30, for eleven minutes. | Vous pourrez vous arrêter à 7 h 30, pendant onze minutes.
 C | I'm going to run while you drink. | Moi, je vais courir pendant que vous buvez.
 B | And toilets? | Et les toilettes ?
 A | Those are in the itinerary, page four. | C'est dans le programme, page quatre.
-B | Manon, it's a holiday, not a train! | Manon, ce sont des vacances, pas un train !
+B | Kristen, it's a holiday, not a train! | Kristen, ce sont des vacances, pas un train !
 A | Fine. I'll give you twelve minutes. | D'accord. Je vous donne douze minutes.`,
           `À quelle heure part le ferry ? | À 9 h 40 | À 6 h 05 | À 7 h 30
 Que fera Kira pendant la pause ? | Elle courra | Elle dormira | Elle boira un café`),

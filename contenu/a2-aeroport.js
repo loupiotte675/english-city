@@ -1,4 +1,4 @@
-// Vague 3, Maplewood (A2), quartier 6 : l'aéroport, où Méghane est hôtesse de l'air. Format : voir a2-base.js.
+// Vague 3, Maplewood (A2), quartier 6 : l'aéroport, où Bell est hôtesse de l'air. Format : voir a2-base.js.
 (function () {
   const { trou, qcm, ordre, ecrire, lignes, dit, choix, libre } = window.A2;
   window.QUARTIERS_A2.push({
@@ -358,7 +358,7 @@ B | Three hundred! That's the best news I've ever heard! | Trois cents ! C'est l
 A | Really? Most tourists take the bus. | Vraiment ? La plupart des touristes prennent le bus.
 B | Not me! And where can we eat? | Pas moi ! Et où est-ce qu'on peut manger ?
 A | There's a small market near the river, where local people have lunch. | Il y a un petit marché près du fleuve, où les gens du coin déjeunent.
-B | Perfect. My friend Manon is going to hate the steps, and love the market. | Parfait. Mon amie Manon va détester les marches, et adorer le marché.`),
+B | Perfect. My friend Kristen is going to hate the steps, and love the market. | Parfait. Mon amie Kristen va détester les marches, et adorer le marché.`),
           questions: [
             ["Pourquoi Kira est-elle contente ?", ["Il y a trois cents marches", "Il y a un bus", "Le château est gratuit"]],
             ["Où mangent les gens du coin ?", ["Au marché près du fleuve", "Au château", "Dans le bus"]],
@@ -397,7 +397,7 @@ B | Perfect. My friend Manon is going to hate the steps, and love the market. | 
           ["Never mind, we can have a coffee!", "I like your attitude! There's a café near gate nine. Don't tell Émilie!", "J'aime ton état d'esprit ! Il y a un café près de la porte neuf. Ne le dis pas à Émilie !"],
           ["!Oh no! It is cancelled!", "No, no! Don't scare me!", "Delayed = retardé. Cancelled = annulé."]),
         libre("Dans l'avion, quelqu'un est à ta place (14A). Dis-le poliment", "\\b(my seat|14a|fourteen a)\\b", "Excuse me, I think this is my seat.", "He's moving. Well done, very polite! Fasten your seat belt, we're leaving!", "Il se déplace. Bravo, très poli ! Attache ta ceinture, on part !"),
-        libre("Dis à Méghane ce que tu vas faire à Lisbonne (going to…)", "\\b(going to|want to|would like to|will)\\b", "I'm going to visit the castle.", "Me too! And then, I'm going to visit all the shops!", "Moi aussi ! Et après, je vais faire toutes les boutiques !"),
+        libre("Dis à Bell ce que tu vas faire à Lisbonne (going to…)", "\\b(going to|want to|would like to|will)\\b", "I'm going to visit the castle.", "Me too! And then, I'm going to visit all the shops!", "Moi aussi ! Et après, je vais faire toutes les boutiques !"),
         choix(["You're the craziest guide I've ever met!", "Ha! Thank you! Now sleep, we land in two hours.", "Ha ! Merci ! Maintenant dors, on atterrit dans deux heures."],
           ["Would you mind waiting for me?", "Of course not! We'll go slowly. But not in the shops!", "Bien sûr que non ! On ira doucement. Mais pas dans les boutiques !"],
           ["!You are the more crazy guide!", "The craziest!", "« La plus » : the + -est : the craziest."]),

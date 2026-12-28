@@ -393,7 +393,7 @@ regular customer | habitué | He's our oldest regular customer. | C'est notre pl
 pub quiz | quiz de pub | We came last in the pub quiz. | On a fini derniers au quiz du pub.
 darts | fléchettes | Never play darts with Hamish. | Ne joue jamais aux fléchettes avec Hamish.
 drown your sorrows | noyer son chagrin | Come and drown your sorrows. | Viens noyer ton chagrin.
-raise a glass | lever son verre | Let's raise a glass to Manon. | Levons nos verres à Manon.
+raise a glass | lever son verre | Let's raise a glass to Kristen. | Levons nos verres à Kristen.
 face the music | assumer les conséquences | It's time to face the music. | Il est temps d'assumer.
 hit the nail on the head | mettre le doigt dessus | You hit the nail on the head. | Tu as mis le doigt dessus.
 hit the road | prendre la route | We should hit the road. | On devrait prendre la route.
@@ -443,8 +443,8 @@ Why was the law created? | To keep war workers sober | To help marriages | To sa
         choix(["Last orders, please!", "Perfect. Your voice filled the room. Even the dog ordered.", "Parfait. Ta voix a rempli la salle. Même le chien a commandé."],
           ["!Final commands, please!", "They're not in the army!", "La formule consacrée : « Last orders, please! »"]),
         libre("Raconte ta soirée à Émilie : Little did I know…", "\\b(little did i|only then did|no sooner had|hardly had|never have i|not only did)\\b", "Little did I know that it would be so busy!", "Ha! You talk like a film trailer. You were born for this bar.", "Ha ! Tu parles comme une bande-annonce. Tu es né pour ce bar."),
-        choix(["All's well that ends well!", "It certainly is. Off you go now, Manon's waiting at the radio. And break a leg!", "C'est bien vrai. File, maintenant, Manon t'attend à la radio. Et merde !"],
-          ["Shall we call it a day?", "Let's. Off you go now, Manon's waiting at the radio. And break a leg!", "Allons-y. File, maintenant, Manon t'attend à la radio. Et merde !"],
+        choix(["All's well that ends well!", "It certainly is. Off you go now, Kristen's waiting at the radio. And break a leg!", "C'est bien vrai. File, maintenant, Kristen t'attend à la radio. Et merde !"],
+          ["Shall we call it a day?", "Let's. Off you go now, Kristen's waiting at the radio. And break a leg!", "Allons-y. File, maintenant, Kristen t'attend à la radio. Et merde !"],
           ["!We finish the day, it is good, everything is good.", "I understood! But there's a ready-made one: « All's well that ends well! »", "Le proverbe : « All's well that ends well! »"]),
       ],
     },

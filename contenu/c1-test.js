@@ -37,7 +37,7 @@ A | So, Nate. Your last day. We'll be sorry to see you go. | Alors, Nate. Ton de
 B | That's kind. You spelt my name wrong on the cake. | C'est gentil. Vous avez mal écrit mon nom sur le gâteau.
 A | Did we? "Good luck, Kate." Oh dear. | Ah bon ? « Bonne chance, Kate. » Oh là là.
 C | It's the thought that counts. | C'est l'intention qui compte.
-B | I've been here for nine years, Bella. | Je suis là depuis neuf ans, Bella.
+B | I've been here for nine years, Chloe. | Je suis là depuis neuf ans, Chloe.
 C | And in all that time, never have I heard you complain. | Et pendant tout ce temps, je ne t'ai jamais entendu te plaindre.
 B | I sent you an email every Friday. | Je t'envoyais un e-mail tous les vendredis.
 C | Was that you? I thought it was some sort of newsletter. | C'était toi ? Je croyais que c'était une espèce de lettre d'information.
@@ -46,7 +46,7 @@ B | It's a mug. It's my own mug. | C'est une tasse. C'est ma propre tasse.
 A | We had it washed. | On l'a fait laver.
 B | …Do you know what? That's the nicest thing anyone's done here. | …Tu sais quoi ? C'est la chose la plus gentille qu'on ait faite ici.`,
       `How do we know the party was badly prepared? | The name on the cake is wrong | There's no cake | Nobody came
-What does Bella's « newsletter » remark reveal? | She never read his complaints | She loves reading | She's leaving too
+What does Chloe's « newsletter » remark reveal? | She never read his complaints | She loves reading | She's leaving too
 Why is the last line sad and funny at once? | A clean mug is the best they ever did for him | He collects mugs | He's lying about the date`)),
     ecoute(dial("Listen: the neighbour's advice", 1.8, "A=hamish,B=sheila", `
 A | I don't want to interfere, but are you painting it that colour on purpose? | Je ne veux pas me mêler de tes affaires, mais tu la peins de cette couleur exprès ?

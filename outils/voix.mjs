@@ -31,7 +31,7 @@ const RECETTE = 1; // à augmenter si voix.py change le son : tout est alors ré
 
 // Ce qui est envoyé à la voix. Le texte affiché, lui, ne change pas.
 const aDire = (t) => t
-  .replace(/Émilie/g, "Emily").replace(/Méghane/g, "Megan").replace(/Léa\b/g, "Leah")
+  .replace(/Émilie/g, "Emily").replace(/Léa\b/g, "Leah")
   .replace(/[“”"«»]/g, "").replace(/[’‘]/g, "'").replace(/\s*\((US|UK)\)/g, "")
   .replace(/_{3,}/g, "...").replace(/\*+/g, "").replace(/«|»/g, "").replace(/(\d)[ ,](?=\d{3}\b)/g, "$1")
   .replace(/\bat (\d{1,2})\.(\d\d)\b/gi, "at $1 $2").replace(/\b(\d{1,2}):0([1-9])\b/g, "$1 oh $2")
