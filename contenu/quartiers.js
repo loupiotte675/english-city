@@ -93,7 +93,7 @@ window.QUARTIERS = [
   // ───────────────────────────── 2. LA GARE ─────────────────────────────
   {
     id: "gare", nom: "La Gare de Kings Road", situation: "Nombres, heure, billets de train", niveau: "A1",
-    guide: "manon", dessin: "gare", couleur: "#2d9cdb",
+    guide: "emilie", dessin: "gare", couleur: "#2d9cdb",
     lecons: [
       {
         id: "gare-1", titre: "Compter jusqu'à 10", sousTitre: "one, two, three…",
@@ -176,7 +176,7 @@ window.QUARTIERS = [
   // ───────────────────────────── 3. LA BOUTIQUE ─────────────────────────────
   {
     id: "boutique", nom: "La Boutique Colours", situation: "Couleurs, prix, tailles", niveau: "A1",
-    guide: "meghane", dessin: "boutique", couleur: "#9b51e0",
+    guide: "kira", dessin: "boutique", couleur: "#9b51e0",
     lecons: [
       {
         id: "boutique-1", titre: "Les couleurs", sousTitre: "red, blue, green…",

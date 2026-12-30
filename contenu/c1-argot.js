@@ -1,9 +1,9 @@
-// Vague 6, Studio City (C1), quartier 3 : la rue de l'argot. Bell y connaît tout le monde.
+// Vague 6, Studio City (C1), quartier 3 : la rue de l'argot. Kira y connaît tout le monde.
 (function () {
   const { lecon, note, t, q, o, e, dial, lect, dit, choix, libre } = window.EC, redac = (...x) => ({ ...window.EC.redac(...x), familier: true }); // ici, « gonna » n'est pas une faute
   (window.QUARTIERS_C1 ||= []).push({
     id: "argot", nom: "La Rue de l'argot", situation: "Argot et langage familier", niveau: "C1",
-    guide: "meghane", dessin: "argot", couleur: "#e2557a",
+    guide: "kira", dessin: "argot", couleur: "#e2557a",
     bonjour: ["Yo! Forget what your teacher said. Just for eight lessons.", "Salut toi ! Ici, on parle comme dans les séries, les textos et les cours d'école. Tu vas tout comprendre. Et surtout, tu sauras quand NE PAS le dire. Le vrai niveau, c'est de savoir changer de veste."],
     lecons: [
       lecon("argot-1", "Réagir comme un vrai", "No way!", {
@@ -38,7 +38,7 @@ i'm down | je suis partant (US) | Karaoke? I'm down. | Karaoké ? Je suis partan
 mind-blowing | hallucinant | The ending is mind-blowing. | La fin est hallucinante.
 piece of cake | un jeu d'enfant | The exam was a piece of cake. | L'examen était un jeu d'enfant.
 you bet | et comment, tu parles que oui | Hungry? You bet! | Tu as faim ? Et comment !`,
-        d: dial("Le dernier ticket", 1.85, "A=meghane,B=dex", `
+        d: dial("Le dernier ticket", 1.85, "A=kira,B=dex", `
 A | Guess who's got two tickets for tonight. | Devine qui a deux places pour ce soir.
 B | No way! | Pas possible !
 A | Front row. | Premier rang.
@@ -86,7 +86,7 @@ tight | proches, serrés | We used to be really tight. | On était vraiment proc
 shady | louche, pas net | What he did was shady. | Ce qu'il a fait n'était pas net.
 squash it | enterrer la hache de guerre | Let's just squash it, OK? | On oublie tout, d'accord ?
 no hard feelings | sans rancune | You won. No hard feelings. | Tu as gagné. Sans rancune.`,
-        d: dial("Le texto resté sans réponse", 1.85, "A=bella,B=meghane", `
+        d: dial("Le texto resté sans réponse", 1.85, "A=bella,B=kira", `
 A | So I text him, right? And nothing. Three days! | Donc je lui écris, tu vois ? Et rien. Trois jours !
 B | He ghosted you? | Il t'a ghostée ?
 A | Totally. So I see him at the gym, and he's like, "Oh hey!" | Complètement. Et là je le croise à la salle, et il me fait : « Oh, salut ! »
@@ -137,7 +137,7 @@ jackpot | gros lot | My cousin hit the jackpot. | Ma cousine a touché le gros l
 peanuts | des clopinettes | They pay me peanuts. | Ils me paient des clopinettes.
 pricey | cher, salé | It's a bit pricey for a sandwich. | C'est un peu cher pour un sandwich.
 bling | bijoux tape-à-l'œil | He wears too much bling. | Il porte trop de bijoux tape-à-l'œil.`,
-        d: dial("Partager l'addition", 1.9, "A=meghane,B=dex,C=bella", `
+        d: dial("Partager l'addition", 1.9, "A=kira,B=dex,C=bella", `
 A | OK, who had the lobster? | Bon, qui a pris le homard ?
 B | Not me. I'm broke, I had a glass of water. | Pas moi. Je suis fauché, j'ai pris un verre d'eau.
 C | You ate half my fries, Dex. | Tu as mangé la moitié de mes frites, Dex.
@@ -186,7 +186,7 @@ karaoke | karaoké | He ruins every karaoke night. | Il gâche toutes les soiré
 designated driver | capitaine de soirée | I'm the designated driver tonight. | Ce soir, c'est moi qui conduis.
 fashionably late | en retard juste ce qu'il faut | We arrived fashionably late. | On est arrivés en retard, juste ce qu'il faut.
 stay in | rester à la maison | I'd rather stay in and read. | Je préfère rester à la maison et lire.`,
-        d: dial("Le lendemain matin", 1.9, "A=dex,B=meghane", `
+        d: dial("Le lendemain matin", 1.9, "A=dex,B=kira", `
 A | Meg? Where am I? | Meg ? Je suis où ?
 B | On my kitchen floor. Morning, sunshine. | Sur le sol de ma cuisine. Bonjour, rayon de soleil.
 A | What time is it? | Il est quelle heure ?
@@ -197,7 +197,7 @@ A | Oh no. Did I sing? | Oh non. J'ai chanté ?
 B | For two hours. You got banned from the karaoke. | Pendant deux heures. Tu t'es fait interdire de karaoké.
 A | Is that why there's a traffic cone in the sink? | C'est pour ça qu'il y a un cône de chantier dans l'évier ?
 B | No. That's your new girlfriend. You introduced us. | Non. Ça, c'est ta nouvelle copine. Tu nous as présentés.`,
-          `Who is "your new girlfriend"? | The traffic cone | A singer | Bell
+          `Who is "your new girlfriend"? | The traffic cone | A singer | Kira
 "You got banned" means… | he isn't allowed back | he won a prize | he got married`),
         l: lect("In praise of staying in", "I've been invited to a party that starts at eleven. Not eleven in the morning, which would be reasonable, but eleven at night, when all my organs have closed for the day. At twenty, I would have pre-gamed, partied, lost a shoe, eaten something from a van and gone straight to work. At thirty-nine, I need two days' notice and a chair with a back. There's a word for what I feel now. Not FOMO, the fear of missing out, but JOMO: the joy of missing out. It's the warm, slightly evil pleasure of hearing the rain, looking at your phone, and thinking of all the people who are queueing in it. 'You used to be fun,' said my friend. I still am. I'm just fun until ten. And if you'd seen me on the sofa last night, in odd socks, singing to a pie, you'd have to admit that it was the best party in town. The bouncer was a cat. He let me in immediately.", "Je suis invitée à une fête qui commence à onze heures. Pas onze heures du matin, ce qui serait raisonnable, mais onze heures du soir, quand tous mes organes ont fermé pour la journée. À vingt ans, j'aurais fait l'apéro, la fête, perdu une chaussure, mangé un truc acheté à une camionnette, et je serais allée directement au travail. À trente-neuf ans, il me faut deux jours de préavis et une chaise avec un dossier. Il y a un mot pour ce que je ressens maintenant. Pas « FOMO », la peur de rater quelque chose, mais « JOMO » : la joie de le rater. C'est le plaisir tiède et un peu méchant d'entendre la pluie, de regarder son téléphone, et de penser à tous ceux qui font la queue dessous. « Tu étais marrante, avant », m'a dit mon amie. Je le suis toujours. Je suis juste marrante jusqu'à dix heures. Et si vous m'aviez vue sur le canapé hier soir, en chaussettes dépareillées, en train de chanter à une tourte, vous seriez obligés d'admettre que c'était la meilleure fête de la ville. Le videur était un chat. Il m'a laissée entrer tout de suite.",
           `What is JOMO? | The joy of missing out | A nightclub | The fear of parties
@@ -233,7 +233,7 @@ swipe | balayer (l'écran) | Swipe left to delete. | Balaie vers la gauche pour 
 slide into | se glisser dans (les messages privés) | He tried to slide into her messages. | Il a essayé de se glisser dans ses messages.
 caption | légende (d'une photo) | I need a funny caption. | Il me faut une légende drôle.
 oversharing | trop en dire sur sa vie | That was oversharing, Dad. | Là, tu en as trop dit, papa.`,
-        d: dial("Maman découvre les textos", 1.9, "A=meghane,B=hank", `
+        d: dial("Maman découvre les textos", 1.9, "A=kira,B=hank", `
 A | My mum texted me last night. "Your aunt died lol." | Ma mère m'a écrit hier soir. « Ta tante est morte lol. »
 B | What? That's cold! | Quoi ? C'est glacial !
 A | She thought that lol meant "lots of love". | Elle croyait que lol voulait dire « plein d'amour ».
@@ -338,7 +338,7 @@ wingman | complice de drague | I need a wingman tonight. | Il me faut un complic
 butterflies | papillons (dans le ventre) | I still get butterflies. | J'ai encore des papillons dans le ventre.
 swept off my feet | sous le charme, emporté | I was swept off my feet. | J'ai eu le coup de foudre.
 plenty more fish | un de perdu, dix de retrouvés | There are plenty more fish in the sea. | Un de perdu, dix de retrouvés.`,
-        d: dial("Le pire rendez-vous", 1.9, "A=meghane,B=nate", `
+        d: dial("Le pire rendez-vous", 1.9, "A=kira,B=nate", `
 A | So? How was the date? | Alors ? C'était comment, ce rendez-vous ?
 B | She was amazing. Way out of my league. | Elle était géniale. Bien trop bien pour moi.
 A | And? Was there a spark? | Et ? Il y a eu une étincelle ?
@@ -350,7 +350,7 @@ B | She said, "I'll call you." | Elle a dit : « Je t'appellerai. »
 A | Did she ask for your number? | Elle t'a demandé ton numéro ?
 B | No. Why? | Non. Pourquoi ?`,
           `Why is the ending bad news for Nate? | She can't call: she has no number | She lost her phone | She's married
-"There was a spark" is a joke because… | Bell means romance, Nate means a real fire | Nate is an electrician | they were cooking`),
+"There was a spark" is a joke because… | Kira means romance, Nate means a real fire | Nate is an electrician | they were cooking`),
         r: redac("Advice for a broken heart", 110, "A friend has just been dumped by text. Write to them: react, show empathy, tell them how it was before (would / used to), give advice, make them smile. Informal style.", [
           ["React with empathy", "\\b(sorry|poor|awful|terrible|i know how|i can not believe|what a|hug|heartbroken|hurts?)\\b", "I'm so sorry, that's awful."],
           ["The past with would / used to", "\\b(would|used to|was always|were always)\\b", "He would never remember your birthday."],
@@ -388,7 +388,7 @@ sophisticated | raffiné, sophistiqué | She has sophisticated tastes. | Elle a 
 eloquent | éloquent | His silence was eloquent. | Son silence était éloquent.
 appropriate | convenable, approprié | Jeans aren't appropriate here. | Le jean ne convient pas ici.
 chameleon | caméléon | Be a chameleon with words. | Sois un caméléon avec les mots.`,
-        d: dial("L'entretien au mauvais registre", 1.95, "A=manon,B=dex", `
+        d: dial("L'entretien au mauvais registre", 1.95, "A=emilie,B=dex", `
 A | Good morning, Mr Dexter. Do take a seat. | Bonjour, monsieur Dexter. Prenez place.
 B | Sup? Nice crib. | Ça roule ? Sympa, la baraque.
 A | I beg your pardon? | Je vous demande pardon ?
@@ -400,7 +400,7 @@ B | They'd say I'm chill. That is to say… I remain composed in all circumstanc
 A | Mr Dexter, do you always translate yourself? | Monsieur Dexter, vous vous traduisez toujours vous-même ?
 B | Only when I'm freaking out, ma'am. | Seulement quand je flippe, madame.
 A | You're hired. We need an interpreter. | Vous êtes engagé. Il nous faut un interprète.`,
-          `Why does Kristen hire Dex? | He can switch between registers | He's elegant | He's cheap
+          `Why does Émilie hire Dex? | He can switch between registers | He's elegant | He's cheap
 "I remain composed" is the formal version of… | I'm chill | I'm freaking out | I'm loaded`),
         l: lect("The three voices", "Everybody has at least three voices, and you'd be surprised how early we learn them. Watch a six-year-old with a broken vase. To her brother: 'Shut up, it was already broken.' To her mother: 'Mummy, something a little bit sad has happened.' To her grandmother: 'Would you like me to make you some tea, Granny?' It's the same child, the same vase, and the same crime. Linguists call it register. It isn't about being fake; it's about knowing who's in the room. Learners often own only one voice, usually the one from the textbook, and they wear it everywhere, like a man in a suit on a beach. It's not wrong. It's just hot. Native speakers, on the other hand, sometimes forget that they have others: they write to a judge as they'd write to a cousin. So collect all three. And the day you can tell a joke with one, comfort a friend with another and complain to your bank with the third, don't let anyone tell you that you 'speak a foreign language'. It isn't foreign any more. It's just yours.", "Tout le monde a au moins trois voix, et vous seriez surpris de voir comme on les apprend tôt. Regardez une petite fille de six ans avec un vase cassé. À son frère : « Tais-toi, il était déjà cassé. » À sa mère : « Maman, il est arrivé quelque chose d'un petit peu triste. » À sa grand-mère : « Tu veux que je te fasse un thé, mamie ? » C'est la même enfant, le même vase et le même crime. Les linguistes appellent ça le registre. Il ne s'agit pas d'être faux, il s'agit de savoir qui est dans la pièce. Les apprenants n'ont souvent qu'une voix, en général celle du manuel, et ils la portent partout, comme un homme en costume à la plage. Ce n'est pas faux. C'est juste qu'il fait chaud. Les anglophones, eux, oublient parfois qu'ils en ont d'autres : ils écrivent à un juge comme à un cousin. Alors collectionne les trois. Et le jour où tu pourras raconter une blague avec l'une, consoler un ami avec l'autre et te plaindre à ta banque avec la troisième, ne laisse personne te dire que tu « parles une langue étrangère ». Elle n'est plus étrangère. Elle est à toi, tout simplement.",
           `What does the broken vase show? | We change our voice depending on the listener | Children lie | Vases are fragile
@@ -414,14 +414,14 @@ Why is the textbook voice like "a suit on a beach"? | It's correct but out of pl
       }),
     ],
     mission: {
-      titre: "Mission : le grand mélange", lieu: "La soirée sur le toit, chez Bell", role: "reine de la soirée",
+      titre: "Mission : le grand mélange", lieu: "La soirée sur le toit, chez Kira", role: "reine de la soirée",
       lignes: [
         dit("Yo, you made it! OK, listen. Half the people here are my mates, and the other half… are investors. Don't mix them up!", "Yo, t'as réussi à venir ! Bon, écoute. La moitié des gens ici sont mes potes, et l'autre moitié… des investisseurs. Ne les confonds pas !"),
         dit("First, Dex. He's like, « Yo, what's up? You good? »", "D'abord, Dex. Il te fait : « Yo, quoi de neuf ? Ça va ? »"),
         choix(["Not much, bro. You?", "He's giving you a fist bump. You're in!", "Il te tape dans le poing. T'es des nôtres !"],
           ["All good, man. Nice jacket!", "He's giving you a fist bump. You're in!", "Il te tape dans le poing. T'es des nôtres !"],
           ["!Good evening. I am very well, I thank you, and you?", "He thinks you're from the police.", "Trop chic ! À « What's up? », on répond « Not much »."]),
-        dit("Careful, here comes Mrs Ashworth. Investor. Pearls. She says: « What a delightful view. Are you a friend of Bell's? »", "Attention, voilà Mme Ashworth. Investisseuse. Collier de perles. Elle dit : « Quelle vue charmante. Vous êtes un ami de Bell ? »"),
+        dit("Careful, here comes Mrs Ashworth. Investor. Pearls. She says: « What a delightful view. Are you a friend of Kira's? »", "Attention, voilà Mme Ashworth. Investisseuse. Collier de perles. Elle dit : « Quelle vue charmante. Vous êtes un ami de Kira ? »"),
         choix(["I am indeed. It's a pleasure to meet you.", "Look at you! She's smiling. She has eleven million reasons to be smiling.", "Regarde-moi ça ! Elle sourit. Elle a onze millions de raisons de sourire."],
           ["Yes, we've known each other for years. And you?", "Lovely. Polite, and you asked a question back. She likes you.", "Parfait. Poli, et tu lui as retourné la question. Tu lui plais."],
           ["!Hell yeah! We're super tight, dude.", "Her pearls just moved. Try again, in a suit.", "Registre ! « I am indeed. It's a pleasure to meet you. »"]),
@@ -432,7 +432,7 @@ Why is the textbook voice like "a suit on a beach"? | It's correct but out of pl
         choix(["Dude. Epic fail.", "He's laughing. He knows. He's got icing in his hair.", "Il rigole. Il sait. Il a du glaçage dans les cheveux."],
           ["Mate, you're a walking disaster.", "He's laughing. He knows. He's got icing in his hair.", "Il rigole. Il sait. Il a du glaçage dans les cheveux."],
           ["!I regret to inform you that you are clumsy.", "Funny, actually. But he's asking if you're his lawyer.", "Avec un pote : « Dude. Epic fail. »"]),
-        libre("Dis à Bell que tu dois partir (texto ou parlé)", "\\b(gotta|got to|have to|going to head|gonna|heading|bounce|off|leave|go)\\b", "I gotta go, I'm knackered.", "Already? It's only threeish! Fine. No hard feelings.", "Déjà ? Il n'est que trois heures et quelques ! Bon. Sans rancune."),
+        libre("Dis à Kira que tu dois partir (texto ou parlé)", "\\b(gotta|got to|have to|going to head|gonna|heading|bounce|off|leave|go)\\b", "I gotta go, I'm knackered.", "Already? It's only threeish! Fine. No hard feelings.", "Déjà ? Il n'est que trois heures et quelques ! Bon. Sans rancune."),
         choix(["That was wild. Catch you later!", "Later, chameleon! Mrs Ashworth's investing, by the way. In Dex. Next stop: Émilie's bar. It's raining cats and dogs over there!", "À plus, caméléon ! Au fait, Mme Ashworth investit. Dans Dex. Prochain arrêt : le bar d'Émilie. Il y pleut des chats et des chiens !"],
           ["Thanks for having me, it was a blast!", "Later, chameleon! Mrs Ashworth's investing, by the way. In Dex. Next stop: Émilie's bar. It's raining cats and dogs over there!", "À plus, caméléon ! Au fait, Mme Ashworth investit. Dans Dex. Prochain arrêt : le bar d'Émilie. Il y pleut des chats et des chiens !"],
           ["!I thank you for this pleasant reception.", "Mrs Ashworth, get out of that body!", "Avec une amie : « That was wild. Catch you later! »"]),

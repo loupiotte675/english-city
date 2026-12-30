@@ -1,9 +1,9 @@
-// Vague 5, Brightwell (B2), quartier 5 : l'entretien d'embauche. Kristen recrute un administrateur systèmes et réseaux.
+// Vague 5, Brightwell (B2), quartier 5 : l'entretien d'embauche. Émilie recrute un administrateur systèmes et réseaux.
 (function () {
   const { lecon, note, t, q, o, e, dial, lect, redac, dit, choix, libre } = window.EC;
   (window.QUARTIERS_B2 ||= []).push({
     id: "entretien", nom: "L'Entretien d'embauche", situation: "Se vendre, parler de son parcours", niveau: "B2",
-    guide: "manon", dessin: "entretien", couleur: "#27ae8f",
+    guide: "emilie", dessin: "entretien", couleur: "#27ae8f",
     bonjour: ["Take a seat. Breathe. You're going to be fine.", "Je recrute, maintenant. Rassure-toi, je ne mords pas. On va préparer un vrai entretien d'administrateur systèmes et réseaux : ton CV, ta lettre, les questions pièges, et même le salaire."],
     lecons: [
       lecon("entretien-1", "Ça fait cinq ans que…", "I've been working…", {
@@ -36,7 +36,7 @@ shortlist | présélection | You're on the shortlist! | Tu es dans la présélec
 firm handshake | poignée de main ferme | He has a firm handshake. | Il a une poignée de main ferme.
 smartly dressed | bien habillé | Come smartly dressed. | Viens bien habillé.
 make a good impression | faire bonne impression | I want to make a good impression. | Je veux faire bonne impression.`,
-        d: dial("Parlez-moi de vous", 1.5, "A=manon,B=leo", `
+        d: dial("Parlez-moi de vous", 1.5, "A=emilie,B=leo", `
 A | Good morning, Leo. Tell me about yourself. | Bonjour, Leo. Parlez-moi de vous.
 B | I've been working in IT for six years. I started with an apprenticeship in a hospital. | Je travaille dans l'informatique depuis six ans. J'ai commencé par une alternance dans un hôpital.
 A | And what have you been doing recently? | Et qu'avez-vous fait récemment ?
@@ -85,7 +85,7 @@ capable of | capable de | She's capable of anything. | Elle est capable de tout.
 proud of | fier de | I'm proud of this project. | Je suis fier de ce projet.
 aware of | conscient de | I'm aware of the risks. | Je suis conscient des risques.
 fast learner | qui apprend vite | He's a fast learner. | Il apprend vite.`,
-        d: dial("La question piège", 1.55, "A=manon,B=callum", `
+        d: dial("La question piège", 1.55, "A=emilie,B=callum", `
 A | What would you say is your biggest weakness? | Quel est votre plus gros défaut, selon vous ?
 B | I'm a perfectionist. | Je suis perfectionniste.
 A | You've spelt your own name wrong on your CV. | Vous avez mal écrit votre propre nom sur votre CV.
@@ -96,7 +96,7 @@ A | And did you, this time? | Et vous l'avez fait, cette fois ?
 B | He's worse than me. | Il est pire que moi.
 A | That's the best answer I've heard today. | C'est la meilleure réponse que j'aie entendue aujourd'hui.`,
           `What is Callum's real weakness? | He works too fast | He is always late | He is shy
-Pourquoi « perfectionist » ne marche-t-il pas ? | Son CV contient une faute sur son nom | Kristen déteste le mot | Il l'a mal prononcé`),
+Pourquoi « perfectionist » ne marche-t-il pas ? | Son CV contient une faute sur son nom | Émilie déteste le mot | Il l'a mal prononcé`),
         r: redac("Trois forces, une faiblesse", 80, "Prepare your answer for a real interview. Présente deux ou trois points forts (good at / responsible for + -ing), prouve-en un avec un exemple au passé, avoue un vrai défaut (I tend to…), et dis ce que tu fais contre.", [
           ["Un point fort avec préposition + -ing", "\\b(good at|interested in|used to|keen on|capable of|proud of|responsible for|enjoy|experienced in) (\\w+ )?\\w+ing\\b", "I'm good at explaining things simply."],
           ["Un exemple au passé", "\\b(last (year|month|week)|when|once|in \\d{4}|ago)\\b", "Last year, I repaired a server at three in the morning."],
@@ -137,7 +137,7 @@ at your convenience | quand cela vous conviendra | Call me at your convenience. 
 prior to | avant (formel) | Prior to this, I worked in a school. | Avant cela, je travaillais dans une école.
 currently employed | actuellement en poste | I'm currently employed in Leeds. | Je suis actuellement en poste à Leeds.
 to whom it may concern | à qui de droit | The letter began: "To whom it may concern". | La lettre commençait par : « À qui de droit ».`,
-        d: dial("Relecture chez Kristen", 1.55, "A=manon,B=sam", `
+        d: dial("Relecture chez Émilie", 1.55, "A=emilie,B=sam", `
 A | "Hi guys, I'm your man." Sam, you can't start like that. | « Salut les gars, je suis votre homme. » Sam, tu ne peux pas commencer comme ça.
 B | It's catchy! | C'est accrocheur !
 A | "I am writing to apply for the position of…" | « Je vous écris pour postuler au poste de… »
@@ -147,7 +147,7 @@ B | I was very motivated. | J'étais très motivé.
 A | That's not a result. Did you reduce something? Train someone? | Ce n'est pas un résultat. Tu as réduit quelque chose ? Formé quelqu'un ?
 B | I trained the boss to use his own printer. | J'ai appris au chef à utiliser sa propre imprimante.
 A | Now THAT goes in the letter. | Alors ÇA, ça va dans la lettre.`,
-          `What does Kristen want in the letter? | Real results | Jokes | More enthusiasm
+          `What does Émilie want in the letter? | Real results | Jokes | More enthusiasm
 Qu'a fait Sam de concret ? | Il a formé son chef à l'imprimante | Il a réduit les coûts | Il a réparé un serveur`),
         r: redac("Ma lettre pour Alder Health", 120, "Write the letter for the job at Alder Health (administrateur systèmes et réseaux). Formule d'ouverture, présentation avec have been + -ing, un résultat chiffré, ta pire journée avec un serveur, pourquoi eux, et formule de fin. Pas de contractions !", [
           ["Ouverture formelle", "\\b(i am writing to apply|i would like to apply|i wish to apply)\\b", "I am writing to apply for the position."],
@@ -191,7 +191,7 @@ learn from | apprendre de | I learn from my mistakes. | J'apprends de mes erreur
 night shift | service de nuit | I was on the night shift. | J'étais de service de nuit.
 on call | d'astreinte | I'm on call this weekend. | Je suis d'astreinte ce week-end.
 go the extra mile | se surpasser, en faire plus | She'll always go the extra mile. | Elle en fera toujours plus que demandé.`,
-        d: dial("Le vendredi noir", 1.55, "A=manon,B=nadia", `
+        d: dial("Le vendredi noir", 1.55, "A=emilie,B=nadia", `
 A | Tell me about a time when everything went wrong. | Racontez-moi une fois où tout est allé de travers.
 B | It was a Friday, at five to six. The whole network went down. | C'était un vendredi, à six heures moins cinq. Tout le réseau est tombé.
 A | What was your role? | Quel était votre rôle ?
@@ -202,7 +202,7 @@ A | What was the outcome? | Et l'issue ?
 B | I plugged it back in, and I bought her a radio with batteries. | Je l'ai rebranché, et je lui ai acheté une radio à piles.
 A | You're hired. I mean… we'll call you. | Vous êtes embauchée. Enfin… on vous rappellera.`,
           `Why did the network stop? | Someone unplugged the switch | A virus | A storm
-Qu'est-ce qui impressionne Kristen ? | Nadia a réglé la cause, avec gentillesse | Elle a travaillé vite | Elle connaît la musique`),
+Qu'est-ce qui impressionne Émilie ? | Nadia a réglé la cause, avec gentillesse | Elle a travaillé vite | Elle connaît la musique`),
         l: lect("L'erreur qui m'a fait embaucher", "I had prepared stories about my successes. Then the interviewer closed my CV and said: 'Tell me about the worst mistake you've ever made at work.' I could have invented a small one. Instead, I told the truth. In my second month as a technician, I had deleted the wrong folder. It contained eleven years of plans belonging to an architect. For about a minute, I sat there and thought about running away to Portugal. Then I called my manager. I said, 'I've done something terrible, I know exactly what it is, and I've stopped touching things.' We recovered almost everything from an old backup by midnight. The following week, I wrote a procedure that is, as far as I know, still used today. The interviewer didn't say anything for a while. 'Do you know what the last four candidates told me?' she asked. 'That they work too hard.' I started on the first of the month.", "J'avais préparé des histoires sur mes réussites. Puis la recruteuse a fermé mon CV et a dit : « Parlez-moi de la pire erreur que vous ayez jamais faite au travail. » J'aurais pu en inventer une petite. Au lieu de ça, j'ai dit la vérité. Pendant mon deuxième mois comme technicien, j'avais supprimé le mauvais dossier. Il contenait onze ans de plans appartenant à un architecte. Pendant une minute environ, je suis resté assis là à penser à m'enfuir au Portugal. Puis j'ai appelé mon responsable. J'ai dit : « J'ai fait quelque chose de terrible, je sais exactement quoi, et j'ai arrêté de toucher à quoi que ce soit. » À minuit, on avait presque tout récupéré depuis une vieille sauvegarde. La semaine suivante, j'ai écrit une procédure qui est, pour autant que je sache, encore utilisée aujourd'hui. La recruteuse n'a rien dit pendant un moment. « Vous savez ce que m'ont dit les quatre derniers candidats ? » a-t-elle demandé. « Qu'ils travaillent trop. » J'ai commencé le premier du mois.",
           `What was the mistake? | Deleting the wrong folder | Losing a client | Arriving late
 Pourquoi a-t-il été embauché ? | Pour son honnêteté | Pour son diplôme | Parce qu'il travaille trop`),
@@ -239,7 +239,7 @@ good question | bonne question | That's a good question. | C'est une bonne quest
 let me think | laissez-moi réfléchir | Let me think about it. | Laissez-moi y réfléchir.
 panel | jury, comité | There were four people on the panel. | Il y avait quatre personnes dans le jury.
 on the spot | sur-le-champ | They hired her on the spot. | Ils l'ont embauchée sur-le-champ.`,
-        d: dial("Vous avez des questions ?", 1.6, "A=manon,B=marcus", `
+        d: dial("Vous avez des questions ?", 1.6, "A=emilie,B=marcus", `
 A | Do you have any questions for me? | Avez-vous des questions pour moi ?
 B | Yes. Could you tell me what a typical day looks like? | Oui. Pourriez-vous me dire à quoi ressemble une journée type ?
 A | Tea, tickets, tea, a crisis, and home at half past five. | Thé, tickets, thé, une crise, et à la maison à cinq heures et demie.
@@ -291,7 +291,7 @@ underpaid | sous-payé | Nurses are underpaid. | Les infirmiers sont sous-payés
 well-paid | bien payé | It's a well-paid job. | C'est un travail bien payé.
 in writing | par écrit | I'd like that in writing. | J'aimerais ça par écrit.
 sign the contract | signer le contrat | When can I sign the contract? | Quand puis-je signer le contrat ?`,
-        d: dial("Le silence en or", 1.6, "A=manon,B=ruby", `
+        d: dial("Le silence en or", 1.6, "A=emilie,B=ruby", `
 A | We'd like to offer you the job, at thirty-eight thousand a year. | Nous aimerions vous proposer le poste, à trente-huit mille par an.
 B | Thank you. I'm delighted. | Merci. Je suis ravie.
 A | … | …
@@ -302,7 +302,7 @@ A | That's the top of our range. If we said forty-two, would you sign today? | C
 B | If you could add two days from home, I'd sign right now. | Si vous pouviez ajouter deux jours de télétravail, je signerais tout de suite.
 A | You're very good at this. | Vous êtes très douée.
 B | I've been practising on my cat. | Je me suis entraînée sur mon chat.`,
-          `What made Kristen mention flexibility? | Ruby's silence | Ruby's anger | Another offer
+          `What made Émilie mention flexibility? | Ruby's silence | Ruby's anger | Another offer
 Qu'obtient Ruby en plus du salaire ? | Deux jours de télétravail | Une voiture | Une prime`),
         l: lect("Pourquoi nous détestons parler d'argent", "Ask a British person about their health, their divorce or their feet, and they'll answer. Ask them how much they earn, and they'll look for the door. According to a survey, almost half of employees have never asked for a pay rise. The main reason isn't fear of hearing no. It's embarrassment. And yet the people who do ask get something about seventy percent of the time. Experts recommend three things. First, know the number: find out what the job is worth elsewhere. Second, talk about results rather than needs. Your boss doesn't care about your new kitchen, but she may care about the eleven clients you've kept. Third, say the figure and stop talking. 'Silence is uncomfortable,' says negotiation coach Iris Lamb. 'That's why it works. The first person who fills it usually pays for it.'", "Interrogez un Britannique sur sa santé, son divorce ou ses pieds, et il vous répondra. Demandez-lui combien il gagne, et il cherchera la porte. Selon un sondage, presque la moitié des employés n'ont jamais demandé d'augmentation. La raison principale n'est pas la peur d'entendre non. C'est la gêne. Et pourtant, ceux qui demandent obtiennent quelque chose environ sept fois sur dix. Les experts recommandent trois choses. D'abord, connaître le chiffre : renseignez-vous sur ce que vaut le poste ailleurs. Ensuite, parler de résultats plutôt que de besoins. Votre cheffe se moque de votre nouvelle cuisine, mais elle s'intéressera peut-être aux onze clients que vous avez gardés. Enfin, dites le chiffre et taisez-vous. « Le silence est inconfortable », dit la coach en négociation Iris Lamb. « C'est pour ça que ça marche. La première personne qui le remplit, c'est en général elle qui paie. »",
           `Why don't people ask for more money? | They feel embarrassed | They earn enough | It is forbidden
@@ -392,8 +392,8 @@ over the moon | aux anges | I'm over the moon! | Je suis aux anges !
 celebrate with | fêter avec | Who will you celebrate with? | Avec qui vas-tu fêter ça ?
 hand over my keys | rendre mes clés | I had to hand over my keys. | J'ai dû rendre mes clés.
 farewell | adieu, pot de départ | We organised a farewell party. | On a organisé un pot de départ.`,
-        d: dial("Le coup de fil", 1.6, "A=manon,B=leo", `
-A | Leo? It's Kristen, from Alder Health. Is this a good time? | Leo ? C'est Kristen, d'Alder Health. Je ne vous dérange pas ?
+        d: dial("Le coup de fil", 1.6, "A=emilie,B=leo", `
+A | Leo? It's Émilie, from Alder Health. Is this a good time? | Leo ? C'est Émilie, d'Alder Health. Je ne vous dérange pas ?
 B | Yes! No! I mean, yes, it's a good time. | Oui ! Non ! Enfin, si, c'est le bon moment.
 A | We had some very strong candidates. | Nous avons eu de très bons candidats.
 B | Oh. I see. You'll keep my details on file. | Ah. Je vois. Vous allez garder mon dossier.
@@ -417,7 +417,7 @@ Pourquoi se tait-il à la fin ? | Son téléphone est tombé dans la soupe | Il 
     mission: {
       titre: "Mission : le vrai entretien", lieu: "Alder Health, 7e étage, 9 h 58", role: "recruteuse",
       lignes: [
-        dit("Good morning. I'm Kristen Alder. Well, today I am. Please, take a seat. Did you find us easily?", "Bonjour. Je suis Kristen Alder. Enfin, aujourd'hui. Je vous en prie, asseyez-vous. Vous nous avez trouvés facilement ?"),
+        dit("Good morning. I'm Émilie Alder. Well, today I am. Please, take a seat. Did you find us easily?", "Bonjour. Je suis Émilie Alder. Enfin, aujourd'hui. Je vous en prie, asseyez-vous. Vous nous avez trouvés facilement ?"),
         choix(["Yes, thank you. It's a pleasure to meet you.", "The pleasure is mine. And you're two minutes early. I like that very much.", "Tout le plaisir est pour moi. Et vous avez deux minutes d'avance. J'aime beaucoup."],
           ["!Yeah, no big deal. What's up?", "Oh dear. We're in an interview, not on a sofa.", "Trop familier : Yes, thank you. It's a pleasure to meet you."],
           ["Yes, although the lift was full of doctors.", "Welcome to Alder Health! Humour is useful here.", "Bienvenue chez Alder Health ! L'humour est utile, ici."]),

@@ -3,11 +3,11 @@
 (function () {
   (window.QUARTIERS_C1 ||= []).push({
     id: "studio", nom: "Le Studio TV", situation: "Boss final : un épisode sans aucun texte", niveau: "C1", boss: true,
-    guide: "kira", guides: ["emilie", "manon", "meghane", "kira"], dessin: "studio", couleur: "#4a3aa8",
-    bonjour: ["This is it. No text, no help, no safety net. You're ready.", "Tu te souviens de ton premier « a coffee, please » ? Ce soir, on éteint les sous-titres pour de bon. Un épisode entier, la fin de The Night Desk, puis des questions sur l'histoire, sur ce que les gens veulent vraiment dire, et sur l'humour. Écoute d'abord les épisodes, dans Histoires : ici, c'est leur fin. On est toutes les quatre derrière la vitre."],
+    guide: "kira", guides: ["emilie", "kira"], dessin: "studio", couleur: "#4a3aa8",
+    bonjour: ["This is it. No text, no help, no safety net. You're ready.", "Tu te souviens de ton premier « a coffee, please » ? Ce soir, on éteint les sous-titres pour de bon. Un épisode entier, la fin de The Night Desk, puis des questions sur l'histoire, sur ce que les gens veulent vraiment dire, et sur l'humour. Écoute d'abord les épisodes, dans Histoires : ici, c'est leur fin. On est toutes les deux derrière la vitre."],
     lecons: [],
     mission: {
-      titre: "Boss final : The Last Call", lieu: "Le Studio TV", role: "les quatre guides", boss: true, lignes: [],
+      titre: "Boss final : The Last Call", lieu: "Le Studio TV", role: "tes deux guides", boss: true, lignes: [],
       episode: {
         titre: "The Last Call", fr: "Le dernier appel", allure: 1.35, voix: "D=dani, F=frank, S=sol, G=grace, E=caller, V=vane, H=hale, P=pike",
         noms: { caller: "Eddie", vane: "Robert Vane", pike: "Edith Pike" }, // au générique et dans le texte
@@ -174,14 +174,14 @@ S | …Phone. | …Téléphone.
 F | Dani. It's yours. | Dani. C'est pour toi.
 D | …Night Desk. We're still here. | …Night Desk. On est toujours là.` },
         ],
-        // Trois parties, posées par trois guides : [guide, phrase, traduction, questions].
+        // Trois parties, posées par les guides : [guide, phrase, traduction, questions].
         parties: [
-          ["manon", "Part one: the story. What happened?", "Première partie : l'histoire. Que s'est-il passé ?", `Who is on the phone at 2:17? | Vane, on his boat in the dark | Eddie, from the harbour | The coastguard
+          ["emilie", "Part one: the story. What happened?", "Première partie : l'histoire. Que s'est-il passé ?", `Who is on the phone at 2:17? | Vane, on his boat in the dark | Eddie, from the harbour | The coastguard
 Who is with him on the boat? | Eddie | Nobody | Inspector Hale
 Why can't they switch the light on at first? | A fuse is missing | There's no power | Frank has lost his keys
 Where does the missing part come from? | The museum | A shop | Vane's boat
 How is Vane's confession kept? | The Night Desk records every call | He writes a letter | Hale hears it on the radio`],
-          ["meghane", "Part two: what they really mean.", "Deuxième partie : ce qu'ils veulent vraiment dire.", `Vane says: « He's been very decent about it, considering. » Considering what? | That Vane destroyed Eddie's life | That the sea is rough | That Eddie is a bad sailor
+          ["kira", "Part two: what they really mean.", "Deuxième partie : ce qu'ils veulent vraiment dire.", `Vane says: « He's been very decent about it, considering. » Considering what? | That Vane destroyed Eddie's life | That the sea is rough | That Eddie is a bad sailor
 Frank wants to « put the kettle on and let him wait ». Then he asks for his keys. Why? | He's angry, but he'll save him anyway | He wants to go home | He's making tea for Vane
 « It's one thing to know it. » What does Frank leave unsaid? | Feeling it is another thing | He doesn't believe it | He's forgotten it
 Vane says « No. It isn't. Not any more. » What isn't? | It isn't dark, thanks to Frank's light | It isn't his fault | It isn't late
@@ -193,11 +193,11 @@ What do the coat jokes hide? | How much they missed each other | An argument abo
 « It's always been terrible. That's how you know you're home. » The tea stands for… | belonging somewhere | bad cooking | English weather`],
         ],
         roles: ["Dani | stayed on the line", "Frank | climbed the stairs", "Sol | found the sausage", "Grace | counted the steps", "Edith Pike | brought the shortbread", "Inspector Hale | had waited long enough", "Robert Vane | held a sleeve", "Eddie | came home", "Biscuit the dog | slept through it all"],
-        // Le générique : une phrase de chaque guide, après la victoire.
+        // Le générique : deux phrases par guide, après la victoire.
         generique: [
           ["emilie", "You ordered your first coffee with me. Look at you now.", "Tu as commandé ton premier café avec moi. Regarde-toi, maintenant."],
-          ["manon", "This is the end of the line. All the trains leave from here.", "C'est le terminus. D'ici, tous les trains repartent."],
-          ["meghane", "No subtitles! Not one! I'm not crying, it's the glitter.", "Pas de sous-titres ! Pas un seul ! Je ne pleure pas, ce sont les paillettes."],
+          ["emilie", "This is the end of the line. All the trains leave from here.", "C'est le terminus. D'ici, tous les trains repartent."],
+          ["kira", "No subtitles! Not one! I'm not crying, it's the glitter.", "Pas de sous-titres ! Pas un seul ! Je ne pleure pas, ce sont les paillettes."],
           ["kira", "Now go and choose a series. A real one. We're still here.", "Maintenant, va choisir une série. Une vraie. Nous, on est toujours là."],
         ],
       },

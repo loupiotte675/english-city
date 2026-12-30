@@ -347,7 +347,7 @@ shed | cabane de jardin | The bikes are in the shed. | Les vélos sont dans la c
 fence | clôture | There's a hole in the fence. | Il y a un trou dans la clôture.
 ground | sol, terre (dehors) | The ground is very wet. | Le sol est très mouillé.`,
         dialogue: {
-          titre: "Le mystère du colis", allure: 1.14, voix: { A: "manon", B: "mark" },
+          titre: "Le mystère du colis", allure: 1.14, voix: { A: "emilie", B: "mark" },
           lignes: lignes(`A | Mark, did anybody ring my doorbell today? | Mark, est-ce que quelqu'un a sonné chez moi aujourd'hui ?
 B | I didn't hear anything. Why? | Je n'ai rien entendu. Pourquoi ?
 A | The app says my parcel is here, but there's nothing in the hall. | L'appli dit que mon colis est là, mais il n'y a rien dans l'entrée.
@@ -388,7 +388,7 @@ A | Yes. And my cat is asleep on it. | Oui. Et mon chat dort dessus.`),
         choix(["Some tea, some biscuits and an old photo.", "She's going to love it! Is anything fragile?", "Elle va adorer ! Il y a quelque chose de fragile ?"],
           ["It contains a teapot and two cups.", "She's going to love it! Is it fragile?", "Elle va adorer ! C'est fragile ?"],
           ["!It contains nothing something.", "A magic parcel?", "Choisis : nothing (rien) ou something (quelque chose), pas les deux."]),
-        choix(["Yes, but I wrapped everything carefully.", "Good job. It's like Kristen's trains: first class or second class?", "Bien joué. C'est comme les trains de Kristen : première ou deuxième classe ? Ici, ça veut dire tarif rapide ou normal."],
+        choix(["Yes, but I wrapped everything carefully.", "Good job. It's like my trains: first class or second class?", "Bien joué. C'est comme mes trains : première ou deuxième classe ? Ici, ça veut dire tarif rapide ou normal."],
           ["No, there isn't anything fragile.", "Good. First class or second class?", "Bien. Tarif rapide ou tarif normal ?"],
           ["!No, there isn't nothing fragile.", "Two negatives? Now I'm lost!", "Une seule négation : there isn't anything, ou there's nothing."]),
         libre("Demande combien de temps ça prend", "how long|when (will|does|is)|how many days", "How long does it take?", "First class takes three working days. Second class takes ten.", "Le tarif rapide prend trois jours ouvrés. Le normal, dix."),

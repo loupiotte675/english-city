@@ -31,7 +31,7 @@
     q("Complete: I hardly ___ him.", "know | don't know | knowing"),
     q("Complete: The police ___ arrived.", "have | has | is"),
     q("« Eventually » means:", "finalement | éventuellement | évidemment"),
-    ecoute(dial("Listen: the wrong interview", 1.5, "A=manon,B=callum", `
+    ecoute(dial("Listen: the wrong interview", 1.5, "A=emilie,B=callum", `
 A | Thanks for coming in, Callum. I've been looking forward to meeting you. | Merci d'être venu, Callum. J'avais hâte de vous rencontrer.
 B | Thank you. I must admit, I'm slightly nervous. | Merci. J'avoue que je suis légèrement nerveux.
 A | There's no need. So, how long have you been working with lions? | Il n'y a pas de quoi. Alors, depuis combien de temps travaillez-vous avec des lions ?

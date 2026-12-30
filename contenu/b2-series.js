@@ -1,9 +1,9 @@
-// Vague 5, Brightwell (B2), quartier 2 : les séries. Bell en regarde six en même temps.
+// Vague 5, Brightwell (B2), quartier 2 : les séries. Kira en regarde six en même temps.
 (function () {
   const { lecon, note, t, q, o, e, dial, lect, redac, dit, choix, libre } = window.EC;
   (window.QUARTIERS_B2 ||= []).push({
     id: "series", nom: "Les Séries", situation: "Comprendre les vraies voix, sans texte", niveau: "B2",
-    guide: "meghane", dessin: "series", couleur: "#9b51e0",
+    guide: "kira", dessin: "series", couleur: "#9b51e0",
     bonjour: ["Just one more episode. I promise!", "Je dis ça depuis lundi. Installe-toi sur le canapé : ici, on apprend à comprendre les gens qui parlent vite, avec tous les mots qu'ils avalent. C'est LE quartier pour ton but."],
     lecons: [
       lecon("series-1", "Encore un épisode", "I'm used to staying up late", {
@@ -36,7 +36,7 @@ back-to-back | à la suite | I watched three back-to-back. | J'en ai regardé tr
 background noise | bruit de fond | I use it as background noise. | Je m'en sers comme bruit de fond.
 willpower | volonté | I have no willpower at all. | Je n'ai aucune volonté.
 pyjama day | journée en pyjama | Let's have a pyjama day. | Faisons une journée en pyjama.`,
-        d: dial("Trois heures du matin", 1.45, "A=meghane,B=sam", `
+        d: dial("Trois heures du matin", 1.45, "A=kira,B=sam", `
 A | One more? | Encore un ?
 B | Meg, it's three in the morning. | Meg, il est trois heures du matin.
 A | I'm used to it. I don't need much sleep. | J'ai l'habitude. Je n'ai pas besoin de beaucoup dormir.
@@ -46,7 +46,7 @@ B | You're always saying that! You missed the murder. | Tu dis toujours ça ! Tu
 A | What murder? Who died? | Quel meurtre ? Qui est mort ?
 B | You'd know if you hadn't been snoring. | Tu le saurais si tu n'avais pas ronflé.
 A | Right. Play it again. From the beginning. | Bon. Remets-le. Depuis le début.`,
-          `What did Bell miss? | The murder | The beginning | Nothing
+          `What did Kira miss? | The murder | The beginning | Nothing
 Que va-t-il se passer ensuite ? | Ils vont revoir l'épisode | Ils vont dormir | Sam va partir`),
         l: lect("Pourquoi « encore un » ?", "Why is it so hard to stop at one episode? The answer is in the last ninety seconds. Writers have known for a century that people hate an unfinished story. In the 1930s, radio shows ended with the hero hanging from a cliff, and listeners came back the following week. Now there is no following week. The next episode starts by itself after five seconds, and our tired brain has to make an effort to say no, instead of making an effort to say yes. The trick is simple: stop in the middle. If you turn it off twenty minutes into an episode, nothing is hanging from anything. You'll sleep better, and the cliff will still be there tomorrow.", "Pourquoi est-ce si dur de s'arrêter à un épisode ? La réponse est dans les quatre-vingt-dix dernières secondes. Les scénaristes savent depuis un siècle que les gens détestent les histoires inachevées. Dans les années 1930, les feuilletons radio se terminaient avec le héros accroché à une falaise, et les auditeurs revenaient la semaine suivante. Aujourd'hui, il n'y a plus de semaine suivante. L'épisode d'après démarre tout seul au bout de cinq secondes, et notre cerveau fatigué doit faire un effort pour dire non, au lieu de faire un effort pour dire oui. L'astuce est simple : s'arrêter au milieu. Si vous éteignez au bout de vingt minutes d'épisode, personne n'est accroché à rien. Vous dormirez mieux, et la falaise sera encore là demain.",
           `What is the author's advice? | Stop in the middle of an episode | Watch only old shows | Turn off your phone
@@ -134,7 +134,7 @@ blackmail | faire chanter, chantage | It's blackmail! | C'est du chantage !
 inherit | hériter | She'll inherit the hotel. | Elle va hériter de l'hôtel.
 half-brother | demi-frère | I have a half-brother in Texas. | J'ai un demi-frère au Texas.
 long-lost | perdu de vue depuis longtemps | He's her long-lost cousin. | C'est son cousin perdu de vue depuis longtemps.`,
-        d: dial("Previously on Silver Lake", 1.45, "A=meghane,B=liam", `
+        d: dial("Previously on Silver Lake", 1.45, "A=kira,B=liam", `
 A | OK, quick summary. Vanessa accused Brad of stealing the will. | Bon, petit résumé. Vanessa a accusé Brad d'avoir volé le testament.
 B | And did he? | Et il l'a fait ?
 A | He denied it. But his half-brother admitted hiding it in a boat. | Il a nié. Mais son demi-frère a avoué l'avoir caché dans un bateau.
@@ -182,17 +182,17 @@ look forward | attendre avec impatience | We look forward to seeing you. | On a 
 procrastinate | remettre à plus tard | I procrastinate all day. | Je remets tout à plus tard toute la journée.
 resist | résister | I can't resist chocolate. | Je ne résiste pas au chocolat.
 temptation | tentation | The temptation was too strong. | La tentation était trop forte.`,
-        d: dial("Le four de Kira", 1.45, "A=meghane,B=kira", `
-A | Kira, do you remember locking the door? | Kira, tu te souviens d'avoir fermé la porte à clé ?
+        d: dial("Le four d'Émilie", 1.45, "A=kira,B=emilie", `
+A | Émilie, do you remember locking the door? | Émilie, tu te souviens d'avoir fermé la porte à clé ?
 B | Yes. I even stopped to check. | Oui. Je me suis même arrêtée pour vérifier.
 A | And did you remember to turn off the oven? | Et tu as pensé à éteindre le four ?
 B | I remember thinking about it. | Je me souviens d'y avoir pensé.
-A | Kira! | Kira !
+A | Émilie! | Émilie !
 B | Try calling the neighbour. | Essaie d'appeler le voisin.
 A | I've tried to call him. He never answers. | J'ai essayé de l'appeler. Il ne répond jamais.
 B | We're gonna miss the finale, aren't we? | On va rater le dernier épisode, hein ?
 A | Run. I'll never forget missing it because of a lasagne. | Cours. Je n'oublierai jamais de l'avoir raté à cause de lasagnes.`,
-          `What did Kira probably forget? | To turn off the oven | To lock the door | To call the neighbour
+          `What did Émilie probably forget? | To turn off the oven | To lock the door | To call the neighbour
 Où vont-elles aller ? | Elles rentrent vérifier le four | Au cinéma | Chez le voisin`),
         r: redac("Mes mauvaises habitudes", 70, "Write about your bad habits. Dis ce que tu n'arrives pas à t'empêcher de faire (can't help + -ing), ce que tu as arrêté de faire (stop / give up + -ing), ce que tu oublies souvent de faire (forget to), et une solution à tester (try + -ing).", [
           ["Can't help ou can't resist + -ing", "\\b(can ?not help|can ?not stop|can ?not resist|keep) \\w+ing\\b", "I can't help checking my phone."],
@@ -335,13 +335,13 @@ second chance | deuxième chance | Everyone deserves a second chance. | Tout le 
 parallel | parallèle | In a parallel world, I'm a chef. | Dans un monde parallèle, je suis chef.
 meant to be | fait pour ça, écrit | It wasn't meant to be. | Ce n'était pas écrit.
 move on | tourner la page | It's time to move on. | Il est temps de tourner la page.`,
-        d: dial("Le train de 8 h 04", 1.5, "A=meghane,B=owen", `
+        d: dial("Le train de 8 h 04", 1.5, "A=kira,B=owen", `
 A | If you had missed that train, where would you be now? | Si tu avais raté ce train, tu serais où maintenant ?
 B | At home, asleep. Not here watching romantic comedies with you. | Chez moi, au lit. Pas ici à regarder des comédies romantiques avec toi.
 A | But you wouldn't have met Clara! | Mais tu n'aurais pas rencontré Clara !
 B | Clara left me in May. | Clara m'a quitté en mai.
 A | OK, but if she hadn't left you, you wouldn't have a dog. | D'accord, mais si elle ne t'avait pas quitté, tu n'aurais pas de chien.
-B | The dog bites me, Bell. | Le chien me mord, Bell.
+B | The dog bites me, Kira. | Le chien me mord, Kira.
 A | If I were you, I'd stop taking trains. | À ta place, j'arrêterais de prendre le train.
 B | Thank you. That's very helpful. | Merci. C'est très utile.`,
           `What happened with Clara? | She left Owen | She took the dog | She missed the train
@@ -382,7 +382,7 @@ grin | large sourire | He had a big grin on his face. | Il avait un grand sourir
 gasp | sursauter, avoir le souffle coupé | I heard someone gasp. | J'ai entendu quelqu'un avoir le souffle coupé.
 chuckle | petit rire | It made me chuckle. | Ça m'a fait rire doucement.
 overhear | entendre par hasard | I didn't mean to overhear you. | Je ne voulais pas vous écouter.`,
-        d: dial("Le test sans sous-titres", 1.55, "A=meghane,B=leo", `
+        d: dial("Le test sans sous-titres", 1.55, "A=kira,B=leo", `
 A | Subtitles off. Ready? What did he just say? | Sans sous-titres. Prêt ? Qu'est-ce qu'il vient de dire ?
 B | Something about a horse. | Un truc sur un cheval.
 A | A house, Leo. He's selling his house. | Une maison, Leo. Il vend sa maison.
@@ -392,7 +392,7 @@ B | He's sad. He sighed, and there was an awkward silence. | Il est triste. Il a
 A | See? You don't need every word. | Tu vois ? Tu n'as pas besoin de chaque mot.
 B | I still think there should be a horse. | Je pense quand même qu'il devrait y avoir un cheval.`,
           `What word did Leo misunderstand? | House | Ride | Sad
-Comment a-t-il compris l'émotion ? | Avec le soupir et le silence | Avec les sous-titres | Bell lui a dit`),
+Comment a-t-il compris l'émotion ? | Avec le soupir et le silence | Avec les sous-titres | Kira lui a dit`),
         r: redac("Ma série préférée", 90, "Recommend a series to someone who learns English (real or invented). Présente la série, dis pourquoi elle est bien pour apprendre, donne un conseil d'écoute, raconte un moment où tu as compris (ou pas) sans sous-titres, et dis ce que tu auras fait d'ici un an.", [
           ["Présente la série", "\\b(is about|set in|it is a|series|show|sitcom|drama|comedy|tells)\\b", "It's a sitcom about a bad hotel."],
           ["Dis pourquoi elle aide", "\\b(because|since|so that|which|helps?|useful|easy|clear)\\b", "It's useful because the actors speak clearly."],
@@ -403,7 +403,7 @@ Comment a-t-il compris l'émotion ? | Avec le soupir et le silence | Avec les so
       }),
     ],
     mission: {
-      titre: "Mission : la soirée du grand final", lieu: "Le canapé de Bell, 20 h 55", role: "fan numéro un",
+      titre: "Mission : la soirée du grand final", lieu: "Le canapé de Kira, 20 h 55", role: "fan numéro un",
       lignes: [
         dit("You're late! The finale starts in five minutes. Sit down, take a blanket, and tell me your theory. Who pushed Dolores into the lake?", "Tu es en retard ! Le dernier épisode commence dans cinq minutes. Assieds-toi, prends un plaid, et donne-moi ta théorie. Qui a poussé Dolores dans le lac ?"),
         choix(["I reckon it was the gardener.", "The gardener! He refused to answer, remember? Good point.", "Le jardinier ! Il a refusé de répondre, tu te souviens ? Bien vu."],

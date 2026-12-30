@@ -17,7 +17,7 @@ PWA installable sur Android, fonctionne hors ligne. Zéro pub, aucun compte : to
 
 ## Photos des guides
 
-`img/guides/` : `emilie.jpg`, `kristen.jpg`, `bell.jpg`, `kira.jpg` (carrées, 600 px), crédits dans `credits.js`. Si une photo ne charge pas, le prénom s'affiche sur un rond de couleur.
+`img/guides/` : `emilie.jpg`, `kira.jpg` (carrées, 600 px), crédits dans `credits.js`. Si une photo ne charge pas, le prénom s'affiche sur un rond de couleur.
 
 `img/guides/entier/` : les guides debout (détourées, 1000 px de haut), montrées à l'entrée des quartiers, au début et à la fin des missions. La liste « quartier → image » et le mode d'emploi pour en ajouter une sont en haut de `contenu/entrees.js`.
 

@@ -3,7 +3,7 @@
 //     { titre, consigne, mots: longueur minimale, points: [[ce qu'il faut dire, ce qu'on cherche (sur le texte normalisé), exemple]], modele, modeleFr }
 //   dialogue.allure : vitesse des voix par rapport au réglage (1.1 = un peu plus rapide qu'en A1)
 //   quartier.bonjour : ce que dit la guide à la première visite ; quartier.guides : quand elles sont plusieurs (la fête)
-// Les guides sont les mêmes que dans les autres villes : Émilie, Kristen, Bell et Kira (quartiers.js).
+// Les guides sont les mêmes que dans les autres villes : Émilie et Kira (quartiers.js).
 // Ce fichier : de petites fonctions pour écrire le contenu plus court.
 
 // Raccourcis d'écriture : ils fabriquent les mêmes exercices que ceux écrits en entier dans a1-*.js.

@@ -1,9 +1,9 @@
-// Vague 3, Maplewood (A2), quartier 2 : le cabinet médical, où Kristen est médecin. Format : voir a2-base.js.
+// Vague 3, Maplewood (A2), quartier 2 : le cabinet médical, où Émilie est médecin. Format : voir a2-base.js.
 (function () {
   const { trou, qcm, ordre, ecrire, lignes, dit, choix, libre } = window.A2;
   window.QUARTIERS_A2.push({
     id: "medecin", nom: "Le Cabinet médical", situation: "Le corps, dire ce qui ne va pas", niveau: "A2",
-    guide: "manon", dessin: "medecin", couleur: "#1c8f73",
+    guide: "emilie", dessin: "medecin", couleur: "#1c8f73",
     bonjour: ["Don't worry, I'm a good doctor!", "Ma blouse est neuve, mais j'ai toujours autant de patience. Ici, on apprend à dire où on a mal, à comprendre un conseil et à lire une ordonnance."],
     lecons: [
       {
@@ -41,7 +41,7 @@ knee | genou | This knee is bigger. | Ce genou est plus gros.
 foot | pied | My left foot hurts. | J'ai mal au pied gauche.
 hurt | faire mal | Does it hurt here? | Ça fait mal ici ?`,
         dialogue: {
-          titre: "Où est-ce que ça fait mal ?", allure: 1.1, voix: { A: "manon", B: "jack" },
+          titre: "Où est-ce que ça fait mal ?", allure: 1.1, voix: { A: "emilie", B: "jack" },
           lignes: lignes(`A | Good morning, Jack. Yes, it's me: no trains today! What's the problem? | Bonjour, Jack. Oui, c'est moi : pas de trains aujourd'hui ! Quel est le problème ?
 B | My back hurts, and my neck hurts too. | J'ai mal au dos, et au cou aussi.
 A | Does it hurt here, between the shoulders? | Ça fait mal ici, entre les épaules ?
@@ -99,7 +99,7 @@ tissue | mouchoir en papier | Do you need a tissue? | Tu as besoin d'un mouchoir
 worried | inquiet | I'm worried about my son. | Je suis inquiet pour mon fils.
 catch | attraper | Children often catch colds. | Les enfants attrapent souvent des rhumes.`,
         dialogue: {
-          titre: "Au téléphone avec le cabinet", allure: 1.1, voix: { A: "manon", B: "priya" },
+          titre: "Au téléphone avec le cabinet", allure: 1.1, voix: { A: "emilie", B: "priya" },
           lignes: lignes(`B | Hello, doctor. I'm worried about my daughter. She's ill. | Bonjour, docteur. Je suis inquiète pour ma fille. Elle est malade.
 A | I'm sorry to hear that. What are her symptoms? | Je suis désolée. Quels sont ses symptômes ?
 B | She's got a sore throat and a runny nose. And she sneezes all the time. | Elle a mal à la gorge et le nez qui coule. Et elle éternue tout le temps.
@@ -161,11 +161,11 @@ try | essayer | Try this tea, it helps. | Essaie ce thé, ça aide.
 instead | à la place | Drink water instead. | Bois de l'eau à la place.
 asleep | endormi | The children are asleep. | Les enfants sont endormis.`,
         dialogue: {
-          titre: "Ben ne dort plus", allure: 1.1, voix: { A: "manon", B: "ben" },
+          titre: "Ben ne dort plus", allure: 1.1, voix: { A: "emilie", B: "ben" },
           lignes: lignes(`B | Doctor, I can't sleep. I'm awake until three every night. | Docteur, je n'arrive pas à dormir. Je suis réveillé jusqu'à trois heures toutes les nuits.
 A | Do you drink a lot of coffee? | Vous buvez beaucoup de café ?
 B | Yes, six or seven cups a day. | Oui, six ou sept tasses par jour.
-A | Seven? Don't tell Émilie, but you should drink less, and you shouldn't have any after lunch. | Sept ? Ne le dites pas à Émilie, mais vous devriez en boire moins, et ne pas en prendre après le déjeuner.
+A | Seven? I love coffee too, but you should drink less, and you shouldn't have any after lunch. | Sept ? Moi aussi, j'adore le café, mais vous devriez en boire moins, et ne pas en prendre après le déjeuner.
 B | OK. What should I do in the evening? I usually look at my phone. | D'accord. Qu'est-ce que je devrais faire le soir ? D'habitude, je regarde mon téléphone.
 A | Try a book instead. Train timetables work well too! And open the window: fresh air helps. | Essayez un livre à la place. Les horaires de train, ça marche bien aussi ! Et ouvrez la fenêtre : l'air frais, ça aide.
 B | Thank you for the advice. Can I have a coffee now? | Merci pour les conseils. Je peux avoir un café maintenant ?
@@ -342,7 +342,7 @@ recover | se remettre, guérir | She recovered in two weeks. | Elle s'est remise
 ladder | échelle | The ladder moved. | L'échelle a bougé.
 helmet | casque | Always wear a helmet on your bike. | Porte toujours un casque à vélo.`,
         dialogue: {
-          titre: "Une échelle et un chat", allure: 1.1, voix: { A: "manon", B: "mark" },
+          titre: "Une échelle et un chat", allure: 1.1, voix: { A: "emilie", B: "mark" },
           lignes: lignes(`A | Hello, Mark. What happened? | Salut, Mark. Qu'est-ce qui s'est passé ?
 B | I had an accident in the garden. I was on a ladder. | J'ai eu un accident dans le jardin. J'étais sur une échelle.
 A | And you slipped? | Et tu as glissé ?
@@ -373,7 +373,7 @@ B | Nobody helped me. But the cat watched me for an hour. | Personne ne m'a aid�
     mission: {
       titre: "Mission : chez le médecin", lieu: "Cabinet médical de Maplewood", role: "ta médecin",
       lignes: [
-        dit("Hello again! Here, people call me Doctor Kristen. Please sit down. How do you feel today?", "Re-bonjour ! Ici, on m'appelle docteur Kristen. Assieds-toi, je t'en prie. Comment te sens-tu aujourd'hui ?"),
+        dit("Hello again! Here, people call me Doctor Émilie. Please sit down. How do you feel today?", "Re-bonjour ! Ici, on m'appelle docteur Émilie. Assieds-toi, je t'en prie. Comment te sens-tu aujourd'hui ?"),
         choix(["Not very well. I feel weak and I've got a headache.", "I'm sorry to hear that. In Rosebury, you were never ill! Have you got a fever?", "Désolée de l'apprendre. À Rosebury, tu n'étais jamais malade ! Tu as de la fièvre ?"],
           ["!I am headache.", "You are… a headache?", "I am = je suis. Pour une douleur : I've got a headache."],
           ["!I feel me bad.", "Hmm, I think I understand.", "Feel n'a pas besoin de « me » : I feel ill, ou I don't feel well."]),

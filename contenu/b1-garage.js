@@ -323,7 +323,7 @@ layer | couche | Remove the first layer. | Retirez la première couche.
 edge | bord | Lift the edge of the screen. | Soulevez le bord de l'écran.
 damp | humide | Use a damp cloth. | Utilisez un chiffon humide.
 cloth | chiffon | Clean it with a soft cloth. | Nettoyez-le avec un chiffon doux.`,
-        d: dial("Une étagère en kit", 1.25, "A=meghane,B=kira", `
+        d: dial("Une étagère en kit", 1.25, "A=emilie,B=kira", `
 A | Kira, do you know how to read this diagram? | Kira, tu sais lire ce schéma ?
 B | Easy. Make sure the long part is facing up. | Facile. Vérifie que la longue pièce est tournée vers le haut.
 A | Which one's the long part? | C'est laquelle, la longue pièce ?
@@ -331,15 +331,15 @@ B | The one you're standing on. | Celle sur laquelle tu marches.
 A | Oh. And what do I do with this? | Oh. Et je fais quoi avec ça ?
 B | Insert it gently, then turn it clockwise. Gently! | Insère-la doucement, puis tourne dans le sens des aiguilles d'une montre. Doucement !
 A | It's finished! It's a beautiful shelf. | C'est fini ! C'est une belle étagère.
-B | Bell, the picture on the box is a chair. | Bell, sur la boîte, c'est une chaise.`,
-          `Qu'est-ce que Bell devait monter ? | Une chaise | Une étagère | Un lit
+B | Émilie, the picture on the box is a chair. | Émilie, sur la boîte, c'est une chaise.`,
+          `Qu'est-ce qu'Émilie devait monter ? | Une chaise | Une étagère | Un lit
 Sur quoi marche-t-elle ? | Sur une des pièces | Sur la boîte | Sur le schéma`),
         r: redac("Écrire un mode d'emploi", 40, "Explique à quelqu'un comment utiliser un appareil de ton choix (une machine à café, une imprimante, une box…). Donne au moins trois étapes dans l'ordre, un avertissement, et une chose à vérifier avec « make sure ».", [
           ["Commence par la première étape", "\\bfirst\\b", "First, open the lid."],
           ["Continue avec au moins deux étapes", "\\b(then|next|after that|secondly|now)\\b.*\\b(then|next|after that|finally|when|wait|press|turn|close)\\b", "Then press the button. Finally, wait."],
           ["Mets une chose à vérifier", "\\bmake sure\\b", "Make sure there's enough water."],
           ["Donne un avertissement", "\\b(do not|never|be careful|must not)\\b", "Never open it when it's hot."],
-        ], "How to use the coffee machine. First, make sure there is enough water in it. Then put the coffee in the top part and close the lid properly. Next, press and hold the green button for two seconds. Finally, wait for one minute. Be careful: the cup is very hot. Never ask for a coffee before Bell.", "Comment utiliser la machine à café. D'abord, vérifiez qu'il y a assez d'eau dedans. Puis mettez le café dans la partie du haut et fermez bien le couvercle. Ensuite, maintenez le bouton vert appuyé pendant deux secondes. Enfin, attendez une minute. Attention : la tasse est très chaude. Ne demandez jamais un café avant Bell."),
+        ], "How to use the coffee machine. First, make sure there is enough water in it. Then put the coffee in the top part and close the lid properly. Next, press and hold the green button for two seconds. Finally, wait for one minute. Be careful: the cup is very hot. Never ask for a coffee before Émilie.", "Comment utiliser la machine à café. D'abord, vérifiez qu'il y a assez d'eau dedans. Puis mettez le café dans la partie du haut et fermez bien le couvercle. Ensuite, maintenez le bouton vert appuyé pendant deux secondes. Enfin, attendez une minute. Attention : la tasse est très chaude. Ne demandez jamais un café avant Émilie."),
       }),
       lecon("garage-8", "Réparer ou racheter ?", "It should last for years", {
         n: [

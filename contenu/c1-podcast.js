@@ -1,10 +1,10 @@
-// Vague 6, Studio City (C1), quartier 5 : la radio. Kristen anime, tout le monde se coupe la parole, et il faut suivre.
+// Vague 6, Studio City (C1), quartier 5 : la radio. Émilie anime, tout le monde se coupe la parole, et il faut suivre.
 (function () {
   const { lecon, note, t, q, o, e, dial, lect, redac, dit, choix, libre } = window.EC;
   (window.QUARTIERS_C1 ||= []).push({
     id: "podcast", nom: "La Radio", situation: "Suivre un podcast", niveau: "C1",
-    guide: "manon", dessin: "podcast", couleur: "#5b6ee1",
-    bonjour: ["Good evening, and welcome back to the show. I'm Kristen, and tonight's guest is you.", "Bonsoir, et bienvenue dans l'émission. Oui, moi, derrière un micro ! Après des années d'annonces en gare, on m'a donné une radio. Ici, pas d'image, pas de sous-titres, et les gens se coupent la parole. C'est le dernier entraînement avant le Studio."],
+    guide: "emilie", dessin: "podcast", couleur: "#5b6ee1",
+    bonjour: ["Good evening, and welcome back to the show. I'm Émilie, and tonight's guest is you.", "Bonsoir, et bienvenue dans l'émission. Oui, moi, derrière un micro ! Après des années d'annonces en gare, on m'a donné une radio. Ici, pas d'image, pas de sous-titres, et les gens se coupent la parole. C'est le dernier entraînement avant le Studio."],
     lecons: [
       lecon("podcast-1", "Bienvenue dans l'émission", "Wherever you get your podcasts", {
         n: [
@@ -34,7 +34,7 @@ yawn | bâiller | Don't yawn into the microphone. | Ne bâille pas dans le micro
 clear your throat | se racler la gorge | Clear your throat before you speak. | Racle-toi la gorge avant de parler.
 throat | gorge | My throat hurts. | J'ai mal à la gorge.
 dead air | blanc à l'antenne | Say something! We can't have dead air! | Dis quelque chose ! Pas de blanc à l'antenne !`,
-        d: dial("Le premier épisode", 2.0, "A=manon,B=dex", `
+        d: dial("Le premier épisode", 2.0, "A=emilie,B=dex", `
 A | Welcome to Small Hours, the show for people who can't sleep. | Bienvenue dans Small Hours, l'émission pour ceux qui n'arrivent pas à dormir.
 B | I sleep fine, actually. | Moi, je dors bien, en fait.
 A | Then why are you here, Dex? | Alors pourquoi tu es là, Dex ?
@@ -80,7 +80,7 @@ slippery | glissant | The floor is slippery. | Le sol est glissant.
 draw the line | fixer la limite | Where do you draw the line? | Où est-ce que tu fixes la limite ?
 clear-cut | net, évident | It isn't a clear-cut case. | Ce n'est pas un cas évident.
 backtrack | faire marche arrière | Too late to backtrack now! | Trop tard pour faire marche arrière !`,
-        d: dial("Pour ou contre l'ananas", 2.1, "A=manon,B=hamish,C=sinead", `
+        d: dial("Pour ou contre l'ananas", 2.1, "A=emilie,B=hamish,C=sinead", `
 A | Tonight's question: should pineapple be allowed on pizza? | La question de ce soir : faut-il autoriser l'ananas sur la pizza ?
 B | It's a crime, and I'll tell you why. | C'est un crime, et je vais vous dire pourquoi.
 C | Sorry to cut in, but have you ever tried it? | Pardon de te couper, mais tu as déjà goûté ?
@@ -92,7 +92,7 @@ A | Hamish? We've got dead air. | Hamish ? On a un blanc à l'antenne.
 B | Be that as it may! | Quoi qu'il en soit !
 C | I'll take that as a yes. | Je prends ça pour un oui.
 A | And if you'd eaten before the show, we wouldn't be having this conversation. | Et si vous aviez mangé avant l'émission, on n'aurait pas cette conversation.`,
-          `What defeats Hamish's argument? | Tomatoes are fruit too | He likes pineapple | Kristen stops him
+          `What defeats Hamish's argument? | Tomatoes are fruit too | He likes pineapple | Émilie stops him
 "That's beside the point" lets Hamish… | avoid admitting he hasn't tried it | explain his point | ask for pizza`),
         r: redac("The most useless debate", 120, "Write a short, passionate opinion on a very small subject (socks in bed, milk before tea…). Concede one point, reject another as « beside the point », and use one mixed conditional (If… had…, … would… now).", [
           ["A clear opinion", "\\b(should|must|believe|in my view|convinced|adamant|crime|never|nobody should|opinion|simply)\\b", "I am adamant that socks don't belong in bed."],
@@ -130,7 +130,7 @@ make amends | se racheter | It's never too late to make amends. | Il n'est jamai
 unsung hero | héros de l'ombre | My mum is the unsung hero of this story. | Ma mère est l'héroïne de l'ombre de cette histoire.
 pour your heart out | vider son cœur | You can pour your heart out to me. | Tu peux vider ton cœur avec moi.
 take for granted | tenir pour acquis | We take for granted what we have. | On tient pour acquis ce qu'on a.`,
-        d: dial("Une chaise pour deux", 2.0, "A=manon,B=frank", `
+        d: dial("Une chaise pour deux", 2.0, "A=emilie,B=frank", `
 A | You used to be a famous cook. Then you stopped. | Vous étiez un cuisinier célèbre. Puis vous avez arrêté.
 B | That's a good question. | C'est une bonne question.
 A | I haven't asked one yet. | Je n'en ai pas encore posé.
@@ -174,7 +174,7 @@ tip-off | tuyau, dénonciation | The police got a tip-off. | La police a reçu u
 stakeout | planque (surveillance) | It was a boring stakeout. | C'était une planque ennuyeuse.
 foul play | acte criminel | The police suspect foul play. | La police soupçonne un acte criminel.
 cover-up | affaire étouffée | It smells like a cover-up. | Ça sent l'affaire étouffée.`,
-        d: dial("Le mystère de la statue", 2.1, "A=manon,B=walter,C=dex", `
+        d: dial("Le mystère de la statue", 2.1, "A=emilie,B=walter,C=dex", `
 A | In May 1984, a two-ton statue vanished from the park. | En mai 1984, une statue de deux tonnes a disparu du parc.
 C | How do you lose two tons? | Comment on perd deux tonnes ?
 A | The thieves are believed to have used a crane. | On pense que les voleurs ont utilisé une grue.
@@ -220,7 +220,7 @@ rule of nature | loi de la nature | It's a rule of nature: toast lands butter si
 inconclusive | peu concluant | The test was inconclusive. | Le test n'était pas concluant.
 layman's terms | mots simples (non spécialiste) | Explain it in layman's terms. | Explique-le avec des mots simples.
 mind-boggling | ahurissant | The numbers are mind-boggling. | Les chiffres sont ahurissants.`,
-        d: dial("Le professeur et le toast", 2.1, "A=manon,B=anjali,C=dex", `
+        d: dial("Le professeur et le toast", 2.1, "A=emilie,B=anjali,C=dex", `
 A | Doctor, in layman's terms: why does toast land butter side down? | Docteur, avec des mots simples : pourquoi la tartine tombe-t-elle côté beurre ?
 B | It turns out it's about the height of the table. | Il s'avère que c'est une question de hauteur de table.
 C | Not my bad luck? | Pas ma malchance ?
@@ -232,7 +232,7 @@ B | What was your sample size? | Quelle était la taille de votre échantillon ?
 C | One loaf. And then the dog ate the evidence. | Un pain. Et ensuite le chien a mangé les preuves.
 A | That's what I call peer-reviewed. | Voilà ce que j'appelle une validation par les pairs.`,
           `Why does toast land butter side down? | It only has time for half a turn | Butter is heavy | Bad luck
-Kristen's joke compares the dog to… | a scientist checking the work | a thief | a cook`),
+Émilie's joke compares the dog to… | a scientist checking the work | a thief | a cook`),
         l: lect("The man who drank it", "In the early 1980s, nearly every doctor on Earth knew what caused stomach ulcers: stress, coffee, and worrying about having an ulcer. Barry Marshall, a young Australian, had a different hypothesis. He and a colleague, Robin Warren, suspected a bacterium. It was thought to be ridiculous. Nothing could live in the acid of a human stomach; it was like suggesting that fish might be nesting in a volcano. His experiments on animals were inconclusive, and he wasn't allowed to infect a patient. So, one morning in 1984, having told nobody at home, he mixed the bacteria into a glass of warm soup, and drank it. Within days, he was tired, sick, and, by his own account, delighted. The tests showed it: he had made himself ill, and could then cure himself with cheap antibiotics. It took ten more years for the world to be convinced, and twenty-one for the Nobel Prize to arrive. When you next hear that everybody knows something, think of that glass.", "Au début des années 1980, presque tous les médecins de la Terre savaient ce qui causait les ulcères de l'estomac : le stress, le café, et la peur d'avoir un ulcère. Barry Marshall, un jeune Australien, avait une autre hypothèse. Lui et un collègue, Robin Warren, soupçonnaient une bactérie. On trouvait ça ridicule. Rien ne pouvait vivre dans l'acide d'un estomac humain ; autant dire que des poissons faisaient leur nid dans un volcan. Ses expériences sur les animaux n'étaient pas concluantes, et il n'avait pas le droit d'infecter un patient. Alors, un matin de 1984, sans rien dire à personne chez lui, il a mélangé la bactérie à un verre de bouillon tiède, et il l'a bu. En quelques jours, il était fatigué, malade et, de son propre aveu, ravi. Les tests l'ont montré : il s'était rendu malade, et pouvait ensuite se soigner avec des antibiotiques bon marché. Il a fallu dix ans de plus pour convaincre le monde, et vingt et un pour que le prix Nobel arrive. La prochaine fois que tu entendras que « tout le monde sait » quelque chose, pense à ce verre.",
           `Why was he "delighted" to be sick? | It supported his theory | He got a day off | He liked the soup
 What is the lesson? | Common knowledge can be wrong | Never drink soup | Doctors are liars`),
@@ -270,7 +270,7 @@ chant | scander, chanter (en chœur) | The fans chant his name. | Les supporters
 trounce | écraser, battre à plate couture | They'll trounce us. | Ils vont nous écraser.
 unbeaten | invaincu | We're still unbeaten. | On est toujours invaincus.
 overjoyed | fou de joie | The fans are overjoyed. | Les supporters sont fous de joie.`,
-        d: dial("Le chien sur le terrain", 2.3, "A=hamish,B=manon", `
+        d: dial("Le chien sur le terrain", 2.3, "A=hamish,B=emilie", `
 A | Martins, on the left, looks up, crosses… oh, what a tackle! | Martins, à gauche, lève la tête, centre… oh, quel tacle !
 B | Is that good? | C'est bien ?
 A | Ninety minutes gone, still nil-nil. This is nail-biting! | Quatre-vingt-dix minutes de jeu, toujours zéro à zéro. C'est haletant !
@@ -281,7 +281,7 @@ A | Past one, past two, the goalkeeper comes out… | Il en passe un, il en pass
 B | What I love about him is his calm. | Ce que j'aime chez lui, c'est son calme.
 A | He shoots! Well, he sneezes… and it's IN! | Il tire ! Enfin, il éternue… et c'est DEDANS !
 B | Does it count? | Ça compte ?
-A | It does in my heart, Kristen. It does in my heart. | Dans mon cœur, oui, Kristen. Dans mon cœur, oui.`,
+A | It does in my heart, Émilie. It does in my heart. | Dans mon cœur, oui, Émilie. Dans mon cœur, oui.`,
           `Who "scores"? | A dog | Martins | The goalkeeper
 What is the score before the dog? | Nil-nil | One-nil | Nobody knows`),
         r: redac("Live from the kitchen", 110, "Comment on an everyday scene (making breakfast, parking a car, a queue) as if it were a cup final. Use the present simple, short sentences without a subject, one « What a…! » and one « What he/she… is… ».", [
@@ -320,7 +320,7 @@ limited edition | édition limitée | It's a limited edition. | C'est une éditi
 while stocks last | dans la limite des stocks disponibles | Free socks, while stocks last! | Chaussettes offertes, dans la limite des stocks !
 money-back guarantee | satisfait ou remboursé | There's a money-back guarantee. | C'est satisfait ou remboursé.
 con | arnaquer, arnaque | It's a con! | C'est une arnaque !`,
-        d: dial("Le matelas du futur", 2.2, "A=dex,B=manon", `
+        d: dial("Le matelas du futur", 2.2, "A=dex,B=emilie", `
 A | This episode is brought to you by CloudNap. Softer. Smarter. Sleepier. | Cet épisode vous est offert par CloudNap. Plus doux. Plus malin. Plus dormeur.
 B | Do I have to read this? | Je dois vraiment lire ça ?
 A | They're paying for the heating. | C'est eux qui paient le chauffage.
@@ -331,8 +331,8 @@ A | It doesn't say. Mistakes were made. | Ce n'est pas précisé. Des erreurs on
 B | "Money-back guarantee. Terms and conditions apply." | « Satisfait ou remboursé. Voir conditions. »
 A | Now say you love it. | Maintenant, dis que tu l'adores.
 B | I've never been so tired in all my life. | Je n'ai jamais été aussi fatiguée de toute ma vie.`,
-          `"Mistakes were made" suggests that… | something went wrong in the test | Dex is sorry | Kristen misread
-Kristen's last line is clever because… | it's true, and sounds like an advert | she bought one | she's asleep`),
+          `"Mistakes were made" suggests that… | something went wrong in the test | Dex is sorry | Émilie misread
+Émilie's last line is clever because… | it's true, and sounds like an advert | she bought one | she's asleep`),
         l: lect("A translation service", "I've listened to politicians for thirty years, and I'd like to offer a small translation service, free of charge, while stocks last. 'I'm glad you asked me that' means that the speaker isn't. 'Let me be clear' announces fog. 'What people really care about is…' means that your question was good, and that you'll never hear of it again. When someone says 'hard-working families', check your wallet. When someone says 'difficult decisions', check who they'll be difficult for. 'I take full responsibility' means that somebody else is leaving on Friday. None of these sentences is a lie. That's what makes them so well built. They're like hotel art: chosen with great care so that nobody will notice it. I don't blame them entirely. The one candidate I ever met who answered every question with 'yes', 'no' or 'I don't know' was charming, honest, and came fourth.", "J'écoute les politiques depuis trente ans, et j'aimerais proposer un petit service de traduction, gratuit, dans la limite des stocks disponibles. « Je suis content que vous me posiez la question » veut dire que la personne ne l'est pas. « Soyons clairs » annonce du brouillard. « Ce qui compte vraiment pour les gens, c'est… » veut dire que ta question était bonne, et que tu n'en entendras plus jamais parler. Quand quelqu'un dit « les familles qui travaillent dur », vérifie ton portefeuille. Quand quelqu'un dit « des décisions difficiles », vérifie pour qui elles le seront. « J'assume l'entière responsabilité » veut dire que quelqu'un d'autre s'en va vendredi. Aucune de ces phrases n'est un mensonge. C'est ce qui les rend si bien construites. Elles sont comme les tableaux d'hôtel : choisies avec grand soin pour que personne ne les remarque. Je ne leur en veux pas complètement. Le seul candidat que j'aie rencontré qui répondait à tout par « oui », « non » ou « je ne sais pas » était charmant, honnête, et il est arrivé quatrième.",
           `"'Let me be clear' announces fog" means… | the answer will be vague | the weather is bad | it will be clear
 What does the last sentence suggest? | Voters don't reward honesty | Honest people win | He was unlucky with numbers`),
@@ -368,7 +368,7 @@ narrate | raconter (en voix off) | Who's going to narrate the story? | Qui va ra
 spellbound | envoûté, captivé | The children were spellbound. | Les enfants étaient captivés.
 unravel | se dénouer, démêler | The mystery began to unravel. | Le mystère a commencé à se dénouer.
 sign off | rendre l'antenne | It's time to sign off. | Il est temps de rendre l'antenne.`,
-        d: dial("La dernière demi-heure", 1.9, "A=manon,B=grace,C=dex", `
+        d: dial("La dernière demi-heure", 1.9, "A=emilie,B=grace,C=dex", `
 A | Our last caller tonight. What's your story? | Notre dernier appel de la nuit. Quelle est votre histoire ?
 B | So I'm alone in the hospital, it's three in the morning… | Alors je suis seule à l'hôpital, il est trois heures du matin…
 C | I've already got goosebumps. | J'ai déjà la chair de poule.

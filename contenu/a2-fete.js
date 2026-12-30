@@ -1,10 +1,10 @@
-// Vague 3, Maplewood (A2), quartier 7 : la grande fête chez Kristen, avec les quatre guides. Format : voir a2-base.js.
+// Vague 3, Maplewood (A2), quartier 7 : la grande fête chez Émilie, avec les deux guides. Format : voir a2-base.js.
 (function () {
   const { trou, qcm, ordre, ecrire, lignes, dit, choix, libre, par } = window.A2;
   window.QUARTIERS_A2.push({
     id: "fete", nom: "La Grande Fête", situation: "Inviter, raconter son week-end", niveau: "A2",
-    guide: "manon", dessin: "fete", couleur: "#d63f6c",
-    guides: ["manon", "emilie", "meghane", "kira"], bonjour: ["We're all here!", "Le café, la gare, la boutique, le parc… On a vécu tout ça ensemble, et ce soir on fête ça chez moi. Tu apprends à inviter, à décrire les gens et à raconter ton week-end."],
+    guide: "emilie", dessin: "fete", couleur: "#d63f6c",
+    guides: ["emilie", "kira"], bonjour: ["We're both here!", "Le café, la gare, la boutique, le parc… On a vécu tout ça ensemble, et ce soir on fête ça chez moi. Tu apprends à inviter, à décrire les gens et à raconter ton week-end."],
     lecons: [
       {
         id: "fete-1", titre: "Inviter des amis", sousTitre: "Let's have a party!",
@@ -30,7 +30,7 @@ how about | et si on…, que dirais-tu de | How about a pizza tonight? | Que dir
 accept | accepter | She accepted my invitation. | Elle a accepté mon invitation.
 refuse | refuser | He refused to dance. | Il a refusé de danser.
 pity | dommage | What a pity! | Quel dommage !
-host | hôte, hôtesse (qui reçoit) | Kristen is a great host. | Kristen est une super hôtesse.
+host | hôte, hôtesse (qui reçoit) | Émilie is a great host. | Émilie est une super hôtesse.
 theme | thème | What's the theme of the party? | Quel est le thème de la fête ?
 costume | déguisement | I haven't got a costume. | Je n'ai pas de déguisement.
 celebrate | fêter, célébrer | Let's celebrate! | Fêtons ça !
@@ -42,13 +42,13 @@ couple | couple | They're a lovely couple. | C'est un très joli couple.
 Christmas | Noël | We always spend Christmas together. | On passe toujours Noël ensemble.
 New Year | Nouvel An | Happy New Year! | Bonne année !`,
         dialogue: {
-          titre: "Une surprise pour Mark", allure: 1.2, voix: { A: "manon", B: "liam" },
+          titre: "Une surprise pour Mark", allure: 1.2, voix: { A: "emilie", B: "liam" },
           lignes: lignes(`A | It's Mark's birthday on Saturday. Let's have a surprise party! | C'est l'anniversaire de Mark samedi. Faisons une fête surprise !
 B | Great idea! Shall we do it at your flat? | Super idée ! On la fait chez toi ?
 A | Yes. But he lives downstairs, so we have to be very quiet. | Oui. Mais il habite en dessous, alors on doit être très discrets.
 B | How about a theme? Everyone in a costume! | Et si on mettait un thème ? Tout le monde déguisé !
 A | Mark hates costumes. How about music from the eighties? | Mark déteste les déguisements. Et de la musique des années quatre-vingt ?
-B | Perfect. Would Émilie, Bell and Kira like to come? | Parfait. Émilie, Bell et Kira aimeraient venir ?
+B | Perfect. Would Kira and Zoe like to come? | Parfait. Kira et Zoe aimeraient venir ?
 A | I've already invited them. They'd love to! | Je les ai déjà invitées. Avec grand plaisir !
 B | And what do we tell Mark? | Et qu'est-ce qu'on dit à Mark ?
 A | That my cat is lost. He'll come immediately! | Que mon chat est perdu. Il viendra tout de suite !`),
@@ -59,8 +59,8 @@ A | That my cat is lost. He'll come immediately! | Que mon chat est perdu. Il vi
         },
         lecture: {
           titre: "L'invitation secrète",
-          en: "Shh, it's a secret! You are invited to a surprise party for Mark. When? Saturday, at seven thirty. Please don't be late: Mark is coming at eight! Where? Kristen's flat, second floor. Theme: the eighties. Costumes aren't necessary, but big hair is welcome! Bring something to drink or something sweet. Please don't call Mark and don't talk about it on the stairs. Can you come? Answer before Thursday. Kristen",
-          fr: "Chut, c'est un secret ! Tu es invité à une fête surprise pour Mark. Quand ? Samedi, à sept heures et demie. Ne sois pas en retard, s'il te plaît : Mark arrive à huit heures ! Où ? Chez Kristen, deuxième étage. Thème : les années quatre-vingt. Les déguisements ne sont pas obligatoires, mais les grosses coiffures sont les bienvenues ! Apporte quelque chose à boire ou quelque chose de sucré. N'appelle pas Mark et n'en parle pas dans l'escalier. Tu peux venir ? Réponds avant jeudi. Kristen",
+          en: "Shh, it's a secret! You are invited to a surprise party for Mark. When? Saturday, at seven thirty. Please don't be late: Mark is coming at eight! Where? Émilie's flat, second floor. Theme: the eighties. Costumes aren't necessary, but big hair is welcome! Bring something to drink or something sweet. Please don't call Mark and don't talk about it on the stairs. Can you come? Answer before Thursday. Émilie",
+          fr: "Chut, c'est un secret ! Tu es invité à une fête surprise pour Mark. Quand ? Samedi, à sept heures et demie. Ne sois pas en retard, s'il te plaît : Mark arrive à huit heures ! Où ? Chez Émilie, deuxième étage. Thème : les années quatre-vingt. Les déguisements ne sont pas obligatoires, mais les grosses coiffures sont les bienvenues ! Apporte quelque chose à boire ou quelque chose de sucré. N'appelle pas Mark et n'en parle pas dans l'escalier. Tu peux venir ? Réponds avant jeudi. Émilie",
           questions: [
             ["À quelle heure les invités doivent-ils arriver ?", ["À 19 h 30", "À 20 h", "À 7 h"]],
             ["Que faut-il apporter ?", ["Une boisson ou un dessert", "Un déguisement", "De la musique"]],
@@ -103,7 +103,7 @@ interesting | intéressant | She has an interesting job. | Elle a un travail int
 smile | sourire | He has a lovely smile. | Il a un très beau sourire.
 personality | personnalité, caractère | She has a strong personality. | Elle a une forte personnalité.`,
         dialogue: {
-          titre: "C'est lequel, Leo ?", allure: 1.2, voix: { A: "manon", B: "zoe" },
+          titre: "C'est lequel, Leo ?", allure: 1.2, voix: { A: "emilie", B: "zoe" },
           lignes: lignes(`B | There are so many people here! I don't know anybody. | Il y a tellement de monde ! Je ne connais personne.
 A | You should talk to Leo. He's really interesting. | Tu devrais parler à Leo. Il est vraiment intéressant.
 B | What does he look like? | À quoi il ressemble ?
@@ -173,7 +173,7 @@ B | Really good! On Saturday, we went to a concert. My cousin's band played. | S
 A | Were they good? | Ils étaient bons ?
 B | No, they were terrible! But we danced the whole night. | Non, ils étaient nuls ! Mais on a dansé toute la nuit.
 A | And on Sunday? | Et dimanche ?
-B | I slept until noon. After that, I met Kristen and we ate a huge breakfast. | J'ai dormi jusqu'à midi. Après ça, j'ai retrouvé Kristen et on a mangé un énorme petit-déjeuner.
+B | I slept until noon. After that, I met Émilie and we ate a huge breakfast. | J'ai dormi jusqu'à midi. Après ça, j'ai retrouvé Émilie et on a mangé un énorme petit-déjeuner.
 A | At two o'clock? | À deux heures ?
 B | Of course! And you? | Évidemment ! Et toi ?
 A | I bought a tent, and I slept in the garden. In the end, it rained. | J'ai acheté une tente, et j'ai dormi dans le jardin. Finalement, il a plu.`),
@@ -228,12 +228,12 @@ cheers | santé ! | Cheers, everyone! | Santé, tout le monde !
 blow out | souffler, éteindre (une bougie) | Blow out the candles! | Souffle les bougies !
 unwrap | déballer | Unwrap your present! | Déballe ton cadeau !`,
         dialogue: {
-          titre: "Une heure avant la fête", allure: 1.2, voix: { A: "manon", B: "meghane" },
+          titre: "Une heure avant la fête", allure: 1.2, voix: { A: "emilie", B: "kira" },
           lignes: lignes(`A | One hour left, and we're on time! Is the cake ready? | Plus qu'une heure, et on est dans les temps ! Le gâteau est prêt ?
 B | I baked it, but… it isn't big enough for twenty people. | Je l'ai fait, mais… il n'est pas assez grand pour vingt personnes.
 A | How big is it? | Il est grand comment ?
 B | Like a biscuit. I didn't add enough flour. | Comme un biscuit. Je n'ai pas ajouté assez de farine.
-A | Bell! OK, I'll make another one. You do the decorations. | Bell ! Bon, j'en fais un autre. Toi, tu fais les décorations.
+A | Kira! OK, I'll make another one. You do the decorations. | Kira ! Bon, j'en fais un autre. Toi, tu fais les décorations.
 B | I've already bought balloons! A hundred, in every colour! | J'ai déjà acheté des ballons ! Cent, de toutes les couleurs !
 A | A hundred? That's too many! And have we got enough plates? | Cent ? C'est trop ! Et on a assez d'assiettes ?
 B | Yes, but there are only six forks. | Oui, mais il n'y a que six fourchettes.
@@ -292,7 +292,7 @@ pretend | faire semblant | He pretended to be asleep. | Il a fait semblant de do
 secret | secret | Can you keep a secret? | Tu sais garder un secret ?
 guess | deviner | Guess who I saw yesterday! | Devine qui j'ai vu hier !`,
         dialogue: {
-          titre: "La surprise de Mark", allure: 1.22, voix: { A: "manon", B: "priya" },
+          titre: "La surprise de Mark", allure: 1.22, voix: { A: "emilie", B: "priya" },
           lignes: lignes(`B | So, was Mark surprised? I missed everything! | Alors, Mark a été surpris ? J'ai tout raté !
 A | Listen. We were all hiding in the dark, Kira was behind the sofa, and Liam was whispering jokes. | Écoute. On était tous cachés dans le noir, Kira était derrière le canapé, et Liam chuchotait des blagues.
 B | Of course he was. | Évidemment.
@@ -354,8 +354,8 @@ difficult | difficile | It's difficult to say goodbye. | C'est difficile de dire
 matter | compter, avoir de l'importance | It doesn't matter! | Ça n'a pas d'importance !
 seem | sembler, avoir l'air | You seem happy tonight. | Tu as l'air heureux ce soir.`,
         dialogue: {
-          titre: "Deux heures du matin", allure: 1.22, voix: { A: "manon", B: "mark" },
-          lignes: lignes(`B | What a party! I'm exhausted. I really appreciate it, Kristen. | Quelle fête ! Je suis épuisé. J'ai vraiment apprécié, Kristen.
+          titre: "Deux heures du matin", allure: 1.22, voix: { A: "emilie", B: "mark" },
+          lignes: lignes(`B | What a party! I'm exhausted. I really appreciate it, Émilie. | Quelle fête ! Je suis épuisé. J'ai vraiment apprécié, Émilie.
 A | It was fun! You seem happier now. | C'était amusant ! Tu as l'air plus heureux maintenant.
 B | I am. You know, I used to hate parties. | Oui. Tu sais, avant, je détestais les fêtes.
 A | Really? Why? | Vraiment ? Pourquoi ?
@@ -371,31 +371,31 @@ B | …Text me. We'll see. | …Envoie-moi un message. On verra.`),
         },
         redaction: {
           titre: "Merci pour la fête !", mots: 35,
-          consigne: "C'est le lendemain de la fête. Écris à Kristen : remercie-la, raconte ton meilleur moment au passé, dis ce qui a changé pour toi (I used to…), et propose de vous revoir.",
+          consigne: "C'est le lendemain de la fête. Écris à Émilie : remercie-la, raconte ton meilleur moment au passé, dis ce qui a changé pour toi (I used to…), et propose de vous revoir.",
           points: [
-            ["Commence par Dear ou Hi Kristen", "^(dear|hi|hello|hey)\\b", "Dear Kristen,"],
+            ["Commence par Dear ou Hi Émilie", "^(dear|hi|hello|hey)\\b", "Dear Émilie,"],
             ["Remercie-la", "\\b(thank you|thanks|appreciate)\\b", "Thank you for the party!"],
-            ["Raconte un moment au passé", "\\b(i|we|you|liam|mark|kristen|emilie|bell|kira|everyone|it) (was|were|danced|laughed|ate|met|loved|had|sang|drank|talked|enjoyed|told|saw|made)\\b", "We danced until midnight."],
+            ["Raconte un moment au passé", "\\b(i|we|you|liam|mark|emilie|kira|zoe|everyone|it) (was|were|danced|laughed|ate|met|loved|had|sang|drank|talked|enjoyed|told|saw|made)\\b", "We danced until midnight."],
             ["Dis ce qui a changé, avec used to", "\\bused to\\b", "I used to be shy, but now I talk to everyone."],
             ["Propose de vous revoir", "\\b(let us|let's|shall we|how about|would you like|see you|come to|keep in touch|next (week|time|month|weekend))\\b", "Would you like to come to dinner next week?"],
           ],
-          modele: "Dear Kristen, thank you for the party! I met so many nice people. We danced until midnight, and Liam's jokes were hilarious. I used to be shy, but last night I talked to everyone, in English! Would you like to come to dinner next week? Best wishes, Alex",
-          modeleFr: "Chère Kristen, merci pour la fête ! J'ai rencontré tellement de gens sympas. On a dansé jusqu'à minuit, et les blagues de Liam étaient hilarantes. Avant, j'étais timide, mais hier soir j'ai parlé à tout le monde, en anglais ! Ça te dirait de venir dîner la semaine prochaine ? Amitiés, Alex",
+          modele: "Dear Émilie, thank you for the party! I met so many nice people. We danced until midnight, and Liam's jokes were hilarious. I used to be shy, but last night I talked to everyone, in English! Would you like to come to dinner next week? Best wishes, Alex",
+          modeleFr: "Chère Émilie, merci pour la fête ! J'ai rencontré tellement de gens sympas. On a dansé jusqu'à minuit, et les blagues de Liam étaient hilarantes. Avant, j'étais timide, mais hier soir j'ai parlé à tout le monde, en anglais ! Ça te dirait de venir dîner la semaine prochaine ? Amitiés, Alex",
         },
       },
     ],
     mission: {
-      titre: "Mission : la fête de Maplewood", lieu: "Chez Kristen, samedi soir", role: "elles t'attendaient !",
+      titre: "Mission : la fête de Maplewood", lieu: "Chez Émilie, samedi soir", role: "elles t'attendaient !",
       lignes: [
-        dit("You came! We're all here: Émilie, Bell, Kira and me. Give me your coat. How are you?", "Tu es venu ! On est toutes là : Émilie, Bell, Kira et moi. Donne-moi ton manteau. Comment vas-tu ?"),
+        dit("You came! We're both here: Kira and me. Give me your coat. How are you?", "Tu es venu ! On est là toutes les deux : Kira et moi. Donne-moi ton manteau. Comment vas-tu ?"),
         choix(["I'm great, thank you for inviting me! This is for you.", "A present? You shouldn't have! Can I unwrap it now?", "Un cadeau ? Il ne fallait pas ! Je peux le déballer maintenant ?"],
           ["Really well! I brought some crisps and a cake.", "Perfect, we don't have enough food! Come and meet everyone.", "Parfait, on n'a pas assez à manger ! Viens, je te présente tout le monde."],
           ["!I'm great. I bringed a cake.", "Mmm, cake! And a small mistake!", "Bring est irrégulier : I brought a cake."]),
-        par("meghane", dit("Look, that's Leo, near the window. The one with the great shirt! He used to live in France!", "Regarde, c'est Leo, près de la fenêtre. Celui avec la super chemise ! Avant, il habitait en France !")),
-        par("meghane", choix(["The tall man with curly hair? What's he like?", "He's a bit shy, but really funny. Go and say hello!", "Il est un peu timide, mais vraiment drôle. Va lui dire bonjour !"],
+        par("kira", dit("Look, that's Leo, near the window. The one with the great shirt! He used to live in France!", "Regarde, c'est Leo, près de la fenêtre. Celui avec la super chemise ! Avant, il habitait en France !")),
+        par("kira", choix(["The tall man with curly hair? What's he like?", "He's a bit shy, but really funny. Go and say hello!", "Il est un peu timide, mais vraiment drôle. Va lui dire bonjour !"],
           ["!How is he like?", "I think I know what you mean!", "Pour le caractère : What is he like? Pour le physique : What does he look like?"])),
-        par("meghane", libre("Présente-toi à Leo et dis une chose sur toi", "\\b(my name is|i am|i live|i work|i like|i love|nice to meet)\\b", "Hi, I'm Alex. I live near Kristen.", "Leo likes you already! So, how was your week?", "Leo t'apprécie déjà ! Alors, comment s'est passée ta semaine ?")),
-        par("kira", libre("Raconte une chose que tu as faite cette semaine (au passé)", "\\b(i|we) (\\w+ed|was|were|went|had|saw|ate|drank|met|made|bought|told|gave|slept|spent|took|came|got|did|read|ran|swam|wrote|found)\\b", "I went to the gym and I met Kira.", "Sounds good! Oh, I love this song! Shall we dance?", "Pas mal ! Oh, j'adore cette chanson ! On danse ?")),
+        par("kira", libre("Présente-toi à Leo et dis une chose sur toi", "\\b(my name is|i am|i live|i work|i like|i love|nice to meet)\\b", "Hi, I'm Alex. I live near Émilie.", "Leo likes you already! So, how was your week?", "Leo t'apprécie déjà ! Alors, comment s'est passée ta semaine ?")),
+        par("kira", libre("Raconte une chose que tu as faite cette semaine (au passé)", "\\b(i|we) (\\w+ed|was|were|went|had|saw|ate|drank|met|made|bought|told|gave|slept|spent|took|came|got|did|read|ran|swam|wrote|found)\\b", "I went to the gym and I met a new friend.", "Sounds good! Oh, I love this song! Shall we dance?", "Pas mal ! Oh, j'adore cette chanson ! On danse ?")),
         par("kira", choix(["I'd love to! But I'm a terrible dancer.", "Me too! While we were dancing last year, I broke a lamp!", "Moi aussi ! L'année dernière, pendant qu'on dansait, j'ai cassé une lampe !"],
           ["Maybe later. I'm still eating!", "Ha! Good idea. While we were dancing last year, I broke a lamp!", "Ha ! Bonne idée. L'année dernière, pendant qu'on dansait, j'ai cassé une lampe !"],
           ["!Yes, let's to dance!", "Yes! Almost!", "Après let's, le verbe tout simple : Let's dance!"])),

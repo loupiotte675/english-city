@@ -1,6 +1,6 @@
 // Contrôle du roman, de la série et des packs de mots ; fabrique contenu/sommaire-histoires.js et contenu/lexique.js.
 // Chapitre : { titre, fr, texte, mots, questions } (voir l'en-tête de contenu/roman-a1.js).
-// Épisode  : { titre, fr, resume, allure, voix: "A=manon, B=owen", scenes: [{ lieu: "EN | FR", lignes: "A | en | fr" }], questions, mots }.
+// Épisode  : { titre, fr, resume, allure, voix: "A=emilie, B=owen", scenes: [{ lieu: "EN | FR", lignes: "A | en | fr" }], questions, mots }.
 import fs from "node:fs"; import path from "node:path"; import { fabriquer, MOT } from "./lexique.mjs";
 export function controler({ window, charger, lire, existe, faute, alerte, vus, cle, plein, RACINE, G, VOIX }) {
   const NIVEAUX = ["A1", "A2", "B1", "B2", "C1"], info = { roman: [], serie: [] }, textes = [], bilan = { chapitres: 0, episodes: 0, motsHistoires: 0, packs: 0, motsPacks: 0, parNiveau: {} };

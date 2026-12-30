@@ -4,7 +4,7 @@ window.QUARTIERS_A1 = window.QUARTIERS_A1 || [];
 // ───────────────────────────── 6. L'HÔTEL ─────────────────────────────
 window.QUARTIERS_A1.push({
   id: "hotel", nom: "L'Hôtel Bellevue", situation: "Réserver, la chambre, régler un problème", niveau: "A1",
-  guide: "manon", dessin: "hotel", couleur: "#5b6ee1",
+  guide: "emilie", dessin: "hotel", couleur: "#5b6ee1",
   lecons: [
     {
       id: "hotel-1", titre: "Réserver une chambre", sousTitre: "I'd like to book",
@@ -39,7 +39,7 @@ from | de, depuis | From Monday to Friday. | Du lundi au vendredi.
 until | jusqu'à | We're here until Sunday. | Nous sommes là jusqu'à dimanche.
 for | pour, pendant | For three nights. | Pour trois nuits.`,
       dialogue: {
-        titre: "Au téléphone avec l'hôtel", voix: { A: "manon", B: "ben" },
+        titre: "Au téléphone avec l'hôtel", voix: { A: "emilie", B: "ben" },
         lignes: [
           ["A", "Hotel Bellevue, good afternoon. How can I help you?", "Hôtel Bellevue, bonjour. Que puis-je faire pour vous ?"],
           ["B", "Hello. I'd like to book a double room, please.", "Bonjour. Je voudrais réserver une chambre double, s'il vous plaît."],
@@ -85,7 +85,7 @@ fifth | cinquième | Room fifty, fifth floor. | Chambre cinquante, cinquième é
 view | vue | What a beautiful view! | Quelle belle vue !
 comfortable | confortable | The room is very comfortable. | La chambre est très confortable.`,
       dialogue: {
-        titre: "La clé de la chambre 42", voix: { A: "manon", B: "lucy" },
+        titre: "La clé de la chambre 42", voix: { A: "emilie", B: "lucy" },
         lignes: [
           ["A", "Here's your key. Room forty-two, on the fourth floor.", "Voici votre clé. Chambre quarante-deux, au quatrième étage."],
           ["B", "Thank you. Is there wifi in the room?", "Merci. Il y a le wifi dans la chambre ?"],
@@ -128,7 +128,7 @@ at | à (une heure) | At eight o'clock. | À huit heures.
 on | le (un jour), sur | On Saturday. | Samedi.
 in | en, dans | In the morning. | Le matin.`,
       dialogue: {
-        titre: "Les infos de Kristen", voix: { A: "manon", B: "jack" },
+        titre: "Les infos d'Émilie", voix: { A: "emilie", B: "jack" },
         lignes: [
           ["B", "What time is breakfast?", "Le petit-déjeuner est à quelle heure ?"],
           ["A", "Breakfast is served from seven until ten, on the ground floor.", "Le petit-déjeuner est servi de sept à dix heures, au rez-de-chaussée."],
@@ -182,7 +182,7 @@ someone | quelqu'un | Someone is in my room! | Il y a quelqu'un dans ma chambre 
 upset | contrarié | I'm a bit upset. | Je suis un peu contrarié.
 sorry about that | désolé pour ça | Sorry about that! | Désolée pour ça !`,
       dialogue: {
-        titre: "La douche froide", voix: { A: "manon", B: "sam" },
+        titre: "La douche froide", voix: { A: "emilie", B: "sam" },
         lignes: [
           ["B", "Excuse me, there's a problem with my room.", "Excusez-moi, il y a un problème avec ma chambre."],
           ["A", "Oh, I'm sorry. What's wrong?", "Oh, je suis désolée. Qu'est-ce qui ne va pas ?"],
@@ -191,7 +191,7 @@ sorry about that | désolé pour ça | Sorry about that! | Désolée pour ça !`
         ],
         questions: [
           ["Quels sont les problèmes ?", ["Pas d'eau chaude et la lumière ne marche pas", "La fenêtre est cassée", "La chambre est sale"]],
-          ["Que fait Kristen ?", ["Elle envoie quelqu'un tout de suite", "Elle change de chambre", "Elle appelle le directeur"]],
+          ["Que fait Émilie ?", ["Elle envoie quelqu'un tout de suite", "Elle change de chambre", "Elle appelle le directeur"]],
         ],
       },
     },
@@ -206,7 +206,7 @@ sorry about that | désolé pour ça | Sorry about that! | Désolée pour ça !`
           ] },
         { texte: "Autre façon de dire à qui c'est : le nom + <b>'s</b>. <b>Tom's bag</b> = le sac de Tom. Et pour demander : <b>Whose bag is this?</b> (À qui est ce sac ?)", exemple: { en: "Is this Ben's phone?", fr: "C'est le téléphone de Ben ?" },
           exos: [
-            { type: "ecrire", consigne: "Écris en anglais", fr: "la clé de Kristen", reponses: ["Kristen's key"], indice: "Kristen's…" },
+            { type: "ecrire", consigne: "Écris en anglais", fr: "la clé d'Émilie", reponses: ["Émilie's key"], indice: "Émilie's…" },
           ] },
       ],
       mots: `my | mon, ma, mes | Where's my key? | Où est ma clé ?
@@ -226,7 +226,7 @@ heavy | lourd | This bag is heavy. | Ce sac est lourd.
 mine | le mien, la mienne | No, it's not mine. | Non, ce n'est pas le mien.
 children | enfants | We have two children. | Nous avons deux enfants.`,
       dialogue: {
-        titre: "Le téléphone oublié", voix: { A: "manon", B: "tom" },
+        titre: "Le téléphone oublié", voix: { A: "emilie", B: "tom" },
         lignes: [
           ["A", "Excuse me, is this your phone? It's at reception.", "Excusez-moi, c'est votre téléphone ? Il est à la réception."],
           ["B", "No, it's not mine. My phone is in my pocket.", "Non, ce n'est pas le mien. Mon téléphone est dans ma poche."],
@@ -235,7 +235,7 @@ children | enfants | We have two children. | Nous avons deux enfants.`,
         ],
         questions: [
           ["Le téléphone est-il à Tom ?", ["Non", "Oui", "On ne sait pas"]],
-          ["À qui est peut-être le téléphone ?", ["À Lucy", "À Kristen", "Au directeur"]],
+          ["À qui est peut-être le téléphone ?", ["À Lucy", "À Émilie", "Au directeur"]],
         ],
       },
     },

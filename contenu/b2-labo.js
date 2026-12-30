@@ -389,7 +389,7 @@ wrap up | conclure | I'll wrap up in two minutes. | Je conclus dans deux minutes
 any questions | des questions | Are there any questions? | Y a-t-il des questions ?
 to the best of my knowledge | à ma connaissance | To the best of my knowledge, it's safe. | À ma connaissance, c'est sans danger.
 approve | approuver, valider | Will they approve the budget? | Vont-ils valider le budget ?`,
-        d: dial("Le projecteur est mort", 1.65, "A=kira,B=manon,C=mark", `
+        d: dial("Le projecteur est mort", 1.65, "A=kira,B=emilie,C=mark", `
 A | I'd like to start by thanking you all for… Ah. The projector's dead. | J'aimerais commencer par vous remercier tous d'être… Ah. Le projecteur est mort.
 C | Should we come back tomorrow? | On revient demain ?
 A | No need. Imagine a slide. It's blue. It says: "Our servers are fifteen years old." | Pas la peine. Imaginez une diapositive. Elle est bleue. Elle dit : « Nos serveurs ont quinze ans. »

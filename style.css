@@ -792,13 +792,13 @@ select.champ { font-size: 17px; margin-bottom: 14px; }
 @keyframes souffle { 0%, 100% { transform: none; } 50% { transform: scale(1.004, 1.009); } }
 /* Dans la rue, les maisons sont posées sur le trottoir. */
 .degage.lieu-rue .dl-haut { top: auto; bottom: calc(clamp(412px, 100vw, 560px) * .364); }
-/* Quatre guides côte à côte */
-.debouts.n4 .debout { flex: none; height: min(100%, 86vw, 560px); margin: 0 -1.6vw; } .debouts.n4 .debout img { max-width: none; } /* les quatre à la même taille, épaule contre épaule */
+/* Les deux guides côte à côte */
+.debouts.n2 .debout { flex: none; height: min(100%, 132vw, 560px); margin: 0 1vw; } .debouts.n2 .debout img { max-width: none; } /* les deux à la même taille */
 /* Image pas encore arrivée : le rond avec le visage */
 .debouts.en-rond { align-items: center; }
 .portrait.taille-geant { --t: min(50vw, 34vh, 250px); }
-.debouts.n4.en-rond { flex-wrap: wrap; align-content: center; gap: 22px 26px; }
-.debouts.n4 .taille-geant { --t: min(36vw, 19vh, 170px); }
+.debouts.n2.en-rond { flex-wrap: wrap; align-content: center; gap: 22px 26px; }
+.debouts.n2 .taille-geant { --t: min(36vw, 19vh, 170px); }
 /* Fin de mission : la guide à gauche (le sol y est vide), le bilan à droite */
 .scene-fin .objet-g { display: none; }
 .scene-fin .scene-bulle span { font-family: var(--titre); font-size: 24px; font-weight: 600; color: color-mix(in srgb, var(--c) 62%, #17123a); }
@@ -808,9 +808,9 @@ select.champ { font-size: 17px; margin-bottom: 14px; }
 .bilan div { display: grid; gap: 1px; padding: 11px 15px; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 rgba(29, 26, 58, .16); animation: monte .5s .25s both; }
 .bilan b { font-family: var(--titre); font-size: 25px; font-weight: 600; line-height: 1.15; color: color-mix(in srgb, var(--c) 62%, #17123a); }
 .bilan span { font-size: 16px; line-height: 1.3; color: var(--encre-douce); }
-.scene-bilan.n4 { flex-direction: column-reverse; }
-.scene-bilan.n4 .debouts { flex: 1 1 0; }
-.scene-bilan.n4 .bilan { flex: none; align-self: stretch; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.scene-bilan.n2 { flex-direction: column-reverse; }
+.scene-bilan.n2 .debouts { flex: 1 1 0; }
+.scene-bilan.n2 .bilan { flex: none; align-self: stretch; grid-auto-flow: column; grid-auto-columns: 1fr; }
 @media (max-height: 700px) { .scene { gap: 8px; } .scene-bulle { padding: 10px 16px 12px; } .scene-bulle b { font-size: 20px; } .bilan div { padding: 8px 12px; } .bilan b { font-size: 21px; } }
 
 /* La fête : les quatre guides dans la même mission */

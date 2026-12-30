@@ -289,7 +289,7 @@
       <div class="portrait-in"><b class="prenom">${esc(g.nom)}</b>${g.photo ? `<div class="photo"><img src="${g.photo}" alt="" onload="photoGuide(this)" onerror="this.parentElement.remove()">${paupieres(g)}</div>` : ""}</div>
     </div>`;
   }
-  // Les guides d'un quartier : une seule en général, les quatre à la fête.
+  // Les guides d'un quartier : une seule en général, les deux à la fête.
   const guidesDe = (q) => q.guides || [q.guide];
   const nomsDe = (q) => { const n = guidesDe(q).map((k) => G[k].nom); return n.length > 1 ? `${n.slice(0, -1).join(", ")} et ${n[n.length - 1]}` : n[0]; };
   const ronds = (cles, taille) => cles.map((k) => portrait(k, taille)).join("");
@@ -1235,7 +1235,7 @@
           ${boutonSon()}
           <button class="bascule" id="traduire" aria-pressed="false">FR</button>
         </div>
-        <div class="mission-scene">${decorLieu(q.dessin)}${q.guides ? `<div class="mission-groupe">${ronds(q.guides, "m")}</div>` : portrait(q.guide, "xl")}<div class="mission-nom"><b>${q.guides ? "Toutes les quatre" : g.nom}</b><small>${esc(q.mission.role || g.role)}</small></div></div>
+        <div class="mission-scene">${decorLieu(q.dessin)}${q.guides ? `<div class="mission-groupe">${ronds(q.guides, "m")}</div>` : portrait(q.guide, "xl")}<div class="mission-nom"><b>${q.guides ? "Toutes les deux" : g.nom}</b><small>${esc(q.mission.role || g.role)}</small></div></div>
         ${reprise ? bandeReprise() : ""}
         <div class="fil" aria-live="polite"></div>
         <div class="mission-bas"></div>

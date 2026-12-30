@@ -1,6 +1,6 @@
 // Hors ligne : tout le code, les polices et les images sont mis en cache à l'installation.
 // Change VERSION à chaque mise à jour de l'appli pour que le téléphone la récupère.
-const VERSION = "anglais-v56";
+const VERSION = "anglais-v57";
 const ETAT = "anglais-etat"; // dernier jour pratiqué, écrit par l'appli pour le rappel du soir
 const VOIX = "anglais-voix"; // les voix enregistrées (voix.js les range elle-même) : gardées d'une version à l'autre
 const FICHIERS = [ // liste écrite par outils/construire.mjs
@@ -86,20 +86,13 @@ const FICHIERS = [ // liste écrite par outils/construire.mjs
   "icones/icone-192.png",
   "icones/icone-512.png",
   "icones/icone-maskable-512.png",
-  "img/guides/entier/bell-bureau.webp",
-  "img/guides/entier/bell-hotesse.webp",
-  "img/guides/entier/bell.webp",
   "img/guides/entier/emilie-banque.webp",
   "img/guides/entier/emilie-cafe.webp",
   "img/guides/entier/kira-coach.webp",
   "img/guides/entier/kira-fete.webp",
   "img/guides/entier/kira.webp",
-  "img/guides/entier/kristen-gare.webp",
-  "img/guides/entier/kristen-location.webp",
-  "img/guides/entier/kristen-medecin.webp",
-  "img/guides/entier/kristen.webp",
 ];
-const PHOTOS = ["img/guides/emilie.jpg", "img/guides/kristen.jpg", "img/guides/bell.jpg", "img/guides/kira.jpg"];
+const PHOTOS = ["img/guides/emilie.jpg", "img/guides/kira.jpg"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then(async (c) => {

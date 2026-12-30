@@ -4,7 +4,7 @@ window.QUARTIERS_A1 = window.QUARTIERS_A1 || [];
 // ───────────────────────────── 4. LE SUPERMARCHÉ ─────────────────────────────
 window.QUARTIERS_A1.push({
   id: "supermarche", nom: "Le Supermarché Fresh & Co", situation: "Faire les courses, quantités, trouver un produit", niveau: "A1",
-  guide: "meghane", dessin: "supermarche", couleur: "#2e9e5b",
+  guide: "kira", dessin: "supermarche", couleur: "#2e9e5b",
   lecons: [
     {
       id: "super-1", titre: "Fruits et légumes", sousTitre: "tomatoes, I need",
@@ -38,7 +38,7 @@ vegetable | légume | I eat vegetables every day. | Je mange des légumes tous l
 fresh | frais | Are these strawberries fresh? | Ces fraises sont fraîches ?
 need | avoir besoin de | I need potatoes. | J'ai besoin de pommes de terre.`,
       dialogue: {
-        titre: "La liste de Tom", voix: { A: "meghane", B: "tom" },
+        titre: "La liste de Tom", voix: { A: "kira", B: "tom" },
         lignes: [
           ["B", "Hi! I need tomatoes and onions.", "Bonjour ! J'ai besoin de tomates et d'oignons."],
           ["A", "The vegetables are here. Anything else?", "Les légumes sont ici. Autre chose ?"],
@@ -85,7 +85,7 @@ some | du, de la, des | I need some eggs. | J'ai besoin d'œufs.
 any | du, des (questions, négations) | Do you have any ham? | Vous avez du jambon ?
 eat | manger | I eat fish on Friday. | Je mange du poisson le vendredi.`,
       dialogue: {
-        titre: "Au comptoir boucherie", voix: { A: "meghane", B: "priya" },
+        titre: "Au comptoir boucherie", voix: { A: "kira", B: "priya" },
         lignes: [
           ["B", "Hello! Do you have any chicken today?", "Bonjour ! Vous avez du poulet aujourd'hui ?"],
           ["A", "Sorry, we don't have any chicken. But the fish is very fresh.", "Désolée, on n'a pas de poulet. Mais le poisson est très frais."],
@@ -185,7 +185,7 @@ bottom | bas | On the bottom shelf. | Sur l'étagère du bas.
 find | trouver | I can't find the salt. | Je ne trouve pas le sel.
 excuse me | excusez-moi | Excuse me, where is the rice? | Excusez-moi, où est le riz ?`,
       dialogue: {
-        titre: "Où est le miel ?", voix: { A: "meghane", B: "jack" },
+        titre: "Où est le miel ?", voix: { A: "kira", B: "jack" },
         lignes: [
           ["B", "Excuse me, where can I find the honey?", "Excusez-moi, où puis-je trouver le miel ?"],
           ["A", "It's in aisle four, next to the jam.", "C'est dans l'allée quatre, à côté de la confiture."],
@@ -229,7 +229,7 @@ cashier | caissier, caissière | The cashier is very nice. | La caissière est t
 that's all | c'est tout | That's all, thank you. | C'est tout, merci.
 here's | voici | Here's your change. | Voici votre monnaie.`,
       dialogue: {
-        titre: "À la caisse", voix: { A: "meghane", B: "sam" },
+        titre: "À la caisse", voix: { A: "kira", B: "sam" },
         lignes: [
           ["A", "Hi! Do you have a loyalty card?", "Bonjour ! Vous avez une carte de fidélité ?"],
           ["B", "No, I don't.", "Non."],

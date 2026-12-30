@@ -11,7 +11,7 @@ import { RACINE, textesDe } from "./voix-textes.mjs";
 
 // Une voix Kokoro par personnage, toujours la même. b = britannique, a = américaine ; f = femme, m = homme.
 const KOKORO = {
-  emilie: "bf_emma", manon: "bf_isabella", meghane: "af_heart", kira: "bf_alice",
+  emilie: "bf_emma", kira: "bf_alice",
   tom: "bm_george", lucy: "bf_lily", sam: "am_puck", jack: "bm_daniel", priya: "af_bella", ben: "am_michael",
   theo: "bm_lewis", ecran: "am_onyx",
   // À partir d'A2 : trop de monde pour les voix britanniques de Kokoro, alors beaucoup sont un mélange de deux voix (« voix:part+voix:part »).

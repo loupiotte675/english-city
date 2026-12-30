@@ -153,7 +153,7 @@ morning | matin | The train is in the morning. | Le train est le matin.
 afternoon | après-midi | Good afternoon! | Bon après-midi !
 night | nuit | Good night! | Bonne nuit !`,
       dialogue: {
-        titre: "Au guichet", voix: { A: "manon", B: "jack" },
+        titre: "Au guichet", voix: { A: "emilie", B: "jack" },
         lignes: [
           ["B", "Hello! Is there a train to Brighton today?", "Bonjour ! Il y a un train pour Brighton aujourd'hui ?"],
           ["A", "Sorry, not today. There are no trains on Sunday.", "Désolée, pas aujourd'hui. Il n'y a pas de train le dimanche."],
@@ -201,7 +201,7 @@ early | en avance, tôt | You're early! | Tu es en avance !
 delayed | retardé | The train to Leeds is delayed. | Le train pour Leeds est retardé.
 cancelled | annulé | Sorry, the train is cancelled. | Désolé, le train est annulé.`,
       dialogue: {
-        titre: "Annonce en gare", voix: { A: "manon", B: "tom" },
+        titre: "Annonce en gare", voix: { A: "emilie", B: "tom" },
         lignes: [
           ["A", "The quarter past ten train to Oxford is delayed. It now leaves at half past ten.", "Le train de 10 h 15 pour Oxford est retardé. Il part maintenant à 10 h 30."],
           ["B", "Excuse me, is the Oxford train late?", "Excusez-moi, le train pour Oxford est en retard ?"],
@@ -262,7 +262,7 @@ that | ce, cette (là-bas) | I like that dress. | J'aime cette robe-là.
 beautiful | beau, belle | It's a beautiful coat. | C'est un beau manteau.
 new | nouveau, neuf | My new shoes! | Mes nouvelles chaussures !`,
       dialogue: {
-        titre: "Lucy fait du shopping", voix: { A: "meghane", B: "lucy" },
+        titre: "Lucy fait du shopping", voix: { A: "kira", B: "lucy" },
         lignes: [
           ["B", "Hi! How much is that dress?", "Bonjour ! Combien coûte cette robe-là ?"],
           ["A", "The green one? It's thirty pounds.", "La verte ? Elle fait trente livres."],
@@ -309,7 +309,7 @@ nice | joli, sympa | That's a nice hat. | C'est un joli chapeau.
 buy | acheter | I'd like to buy a coat. | Je voudrais acheter un manteau.
 sale | soldes | Everything is on sale! | Tout est en soldes !`,
       dialogue: {
-        titre: "Dans la cabine", voix: { A: "meghane", B: "ben" },
+        titre: "Dans la cabine", voix: { A: "kira", B: "ben" },
         lignes: [
           ["B", "Excuse me, can I try on this jacket?", "Excusez-moi, je peux essayer cette veste ?"],
           ["A", "Sure! The fitting room is over there.", "Bien sûr ! La cabine est là-bas."],

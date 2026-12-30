@@ -1,9 +1,9 @@
-// Vague 3, Maplewood (A2), quartier 6 : l'aéroport, où Bell est hôtesse de l'air. Format : voir a2-base.js.
+// Vague 3, Maplewood (A2), quartier 6 : l'aéroport, où Kira est hôtesse de l'air. Format : voir a2-base.js.
 (function () {
   const { trou, qcm, ordre, ecrire, lignes, dit, choix, libre } = window.A2;
   window.QUARTIERS_A2.push({
     id: "aeroport", nom: "L'Aéroport", situation: "Voyager, l'enregistrement, la douane", niveau: "A2",
-    guide: "meghane", dessin: "aeroport", couleur: "#5b6ee1",
+    guide: "kira", dessin: "aeroport", couleur: "#5b6ee1",
     bonjour: ["Ready for take-off?", "Tu as déjà ta tenue, elle vient de ma boutique ! Il te manque juste les mots pour l'enregistrement, la sécurité et l'avion."],
     lecons: [
       {
@@ -41,12 +41,12 @@ confirm | confirmer | Please confirm your booking. | Confirmez votre réservatio
 sun cream | crème solaire | You need sun cream at the beach. | Il te faut de la crème solaire à la plage.
 camera | appareil photo | This camera is very old. | Cet appareil photo est très vieux.`,
         dialogue: {
-          titre: "La valise de Kira", allure: 1.16, voix: { A: "kira", B: "meghane" },
+          titre: "La valise d'Émilie", allure: 1.16, voix: { A: "emilie", B: "kira" },
           lignes: lignes(`A | We're flying to Lisbon tomorrow! Have you packed? | On s'envole pour Lisbonne demain ! Tu as fait ta valise ?
 B | Of course. One small backpack, and my uniform. And you? | Bien sûr. Un petit sac à dos, et mon uniforme. Et toi ?
-A | Two suitcases. I need my trainers, my weights… | Deux valises. J'ai besoin de mes baskets, de mes haltères…
-B | Your weights? Kira, we're going for four days! | Tes haltères ? Kira, on part quatre jours !
-A | OK, OK. No weights. What time are we leaving? | OK, OK. Pas d'haltères. On part à quelle heure ?
+A | Two suitcases. I need my books, my coffee machine… | Deux valises. J'ai besoin de mes livres, de ma machine à café…
+B | Your coffee machine? Émilie, we're going for four days! | Ta machine à café ? Émilie, on part quatre jours !
+A | OK, OK. No coffee machine. What time are we leaving? | OK, OK. Pas de machine à café. On part à quelle heure ?
 B | At five in the morning. The flight is at eight. | À cinq heures du matin. Le vol est à huit heures.
 A | Five? I'm sleeping at the airport tonight, then. | Cinq heures ? Alors ce soir, je dors à l'aéroport.
 B | Just don't forget your passport! And one nice dress! | N'oublie pas ton passeport, c'est tout ! Et une jolie robe !`),
@@ -225,7 +225,7 @@ nap | sieste | I had a short nap. | J'ai fait une petite sieste.
 life jacket | gilet de sauvetage | The life jacket is under your seat. | Le gilet de sauvetage est sous votre siège.
 beside | à côté de | Can I sit beside you? | Je peux m'asseoir à côté de toi ?`,
         dialogue: {
-          titre: "Place 14A", allure: 1.18, voix: { A: "manon", B: "jack" },
+          titre: "Place 14A", allure: 1.18, voix: { A: "emilie", B: "jack" },
           lignes: lignes(`A | Excuse me, I think you're in my seat. I'm in 14A. I checked twice. | Excusez-moi, je crois que vous êtes à ma place. Je suis en 14A. J'ai vérifié deux fois.
 B | Oh, sorry! Is this row fourteen? I'm in row fifteen. | Oh, pardon ! C'est la rangée quatorze ? Je suis à la quinze.
 A | No problem. Would you mind helping me with my bag? | Pas de problème. Ça vous dérangerait de m'aider avec mon sac ?
@@ -358,7 +358,7 @@ B | Three hundred! That's the best news I've ever heard! | Trois cents ! C'est l
 A | Really? Most tourists take the bus. | Vraiment ? La plupart des touristes prennent le bus.
 B | Not me! And where can we eat? | Pas moi ! Et où est-ce qu'on peut manger ?
 A | There's a small market near the river, where local people have lunch. | Il y a un petit marché près du fleuve, où les gens du coin déjeunent.
-B | Perfect. My friend Kristen is going to hate the steps, and love the market. | Parfait. Mon amie Kristen va détester les marches, et adorer le marché.`),
+B | Perfect. My friend Émilie is going to hate the steps, and love the market. | Parfait. Mon amie Émilie va détester les marches, et adorer le marché.`),
           questions: [
             ["Pourquoi Kira est-elle contente ?", ["Il y a trois cents marches", "Il y a un bus", "Le château est gratuit"]],
             ["Où mangent les gens du coin ?", ["Au marché près du fleuve", "Au château", "Dans le bus"]],
@@ -397,7 +397,7 @@ B | Perfect. My friend Kristen is going to hate the steps, and love the market. 
           ["Never mind, we can have a coffee!", "I like your attitude! There's a café near gate nine. Don't tell Émilie!", "J'aime ton état d'esprit ! Il y a un café près de la porte neuf. Ne le dis pas à Émilie !"],
           ["!Oh no! It is cancelled!", "No, no! Don't scare me!", "Delayed = retardé. Cancelled = annulé."]),
         libre("Dans l'avion, quelqu'un est à ta place (14A). Dis-le poliment", "\\b(my seat|14a|fourteen a)\\b", "Excuse me, I think this is my seat.", "He's moving. Well done, very polite! Fasten your seat belt, we're leaving!", "Il se déplace. Bravo, très poli ! Attache ta ceinture, on part !"),
-        libre("Dis à Bell ce que tu vas faire à Lisbonne (going to…)", "\\b(going to|want to|would like to|will)\\b", "I'm going to visit the castle.", "Me too! And then, I'm going to visit all the shops!", "Moi aussi ! Et après, je vais faire toutes les boutiques !"),
+        libre("Dis à Kira ce que tu vas faire à Lisbonne (going to…)", "\\b(going to|want to|would like to|will)\\b", "I'm going to visit the castle.", "Me too! And then, I'm going to visit all the shops!", "Moi aussi ! Et après, je vais faire toutes les boutiques !"),
         choix(["You're the craziest guide I've ever met!", "Ha! Thank you! Now sleep, we land in two hours.", "Ha ! Merci ! Maintenant dors, on atterrit dans deux heures."],
           ["Would you mind waiting for me?", "Of course not! We'll go slowly. But not in the shops!", "Bien sûr que non ! On ira doucement. Mais pas dans les boutiques !"],
           ["!You are the more crazy guide!", "The craziest!", "« La plus » : the + -est : the craziest."]),

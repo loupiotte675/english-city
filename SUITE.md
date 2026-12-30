@@ -16,7 +16,7 @@ Puis captures en 360 × 640 et 412 × 915, relecture de l'anglais, et envoi sur 
 - [x] Contenu chargé ville par ville (`VILLES[].fichiers`, `contenu/sommaire.js`), hors ligne vérifié
 - [x] Rappel du soir : départ tous les quarts d'heure, attend la bonne minute, un seul envoi par soir
 - [x] Parade aux 60 jours : `.github/workflows/vivant.yml`
-- [x] Images en entier : toutes installées (emilie-cafe, kristen, bell, kira, kira-fete pour la fête, kira-coach pour la salle de sport)
+- [x] Images en entier : toutes installées (emilie-cafe, emilie-banque, kira, kira-fete pour la fête, kira-coach pour la salle de sport)
 
 ### 2. B1 Harbourton (≈ 1 050 mots)
 - [x] Le Bureau
@@ -24,7 +24,7 @@ Puis captures en 360 × 640 et 412 × 915, relecture de l'anglais, et envoi sur 
 - [x] Le Dépanneur
 - [x] Raconter ses vacances
 - [x] La Location de voitures
-- [x] Les Infos (Laurine si son image arrive, sinon Bell)
+- [x] Les Infos (Kira)
 - [x] Test de niveau B1 (texte + écoute)
 
 ### 3. Le roman
