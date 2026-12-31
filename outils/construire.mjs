@@ -135,7 +135,7 @@ for (const v of V) {
 
 // ───────────── Le service worker : tous les fichiers de l'appli ─────────────
 const parcourir = (d) => fs.readdirSync(path.join(RACINE, d), { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? parcourir(`${d}/${f.name}`) : [`${d}/${f.name}`]));
-const fichiers = ["./", "index.html", "style.css", ...fs.readdirSync(RACINE).filter((f) => /\.js$/.test(f) && f !== "sw.js").sort(), ...parcourir("contenu").sort(), "manifest.webmanifest", ...parcourir("polices").sort(), ...parcourir("icones").sort(), ...parcourir("img/guides/entier").sort()];
+const fichiers = ["./", "index.html", "style.css", ...fs.readdirSync(RACINE).filter((f) => /\.js$/.test(f) && f !== "sw.js").sort(), ...parcourir("contenu").sort(), "manifest.webmanifest", ...parcourir("polices").sort(), ...parcourir("icones").sort(), ...parcourir("img/guides/entier").sort(), ...parcourir("img/lieux").sort()];
 let sw = lire("sw.js");
 sw = sw.replace(/const FICHIERS = \[[\s\S]*?\];/, `const FICHIERS = [ // liste écrite par outils/construire.mjs\n${fichiers.map((f) => `  ${JSON.stringify(f)},`).join("\n")}\n];`);
 if (process.argv.includes("--version")) sw = sw.replace(/"anglais-v(\d+)"/, (_, n) => `"anglais-v${+n + 1}"`);

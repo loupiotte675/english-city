@@ -531,5 +531,14 @@
   });
   function drapeauPlat(x, y, c) { return `<path d="M${x - 24} ${y}q12 -7 24 0t24 0v28q-12 7 -24 0t-24 0z" fill="${c}"/><path d="M${x - 24} ${y + 9}q12 -7 24 0t24 0v9q-12 7 -24 0t-24 0z" fill="#fff" opacity=".85"/>`; }
   const murHaut = (dessin, haut) => haut.replace(/V2(60|56)\b/g, "V900").replace(/v160/g, "v800").replace(/height="172"/g, 'height="900"') + (dessin === "medecin" ? `<path d="${Array.from({ length: 22 }, (_, j) => `M0 ${270 + j * 30}H412`).join("")}" stroke="#fff" stroke-width="2" opacity=".3"/>` : "");
-  window.decorLieu = (dessin, debout) => { N = false; const d = (DECORS[dessin] || DECORS.salon)(); return `<div class="decor-lieu${debout ? ` degage lieu-${dessin}` : ""}" aria-hidden="true"><svg class="dl-haut" viewBox="0 0 412 260">${debout ? murHaut(dessin, d.haut) : d.haut}</svg><svg class="dl-bas" viewBox="0 0 412 250">${debout ? (SOLS[dessin] || SOLS.rue)() : d.bas}</svg></div>`; };
+  const decorDessine = (dessin, debout) => { N = false; const d = (DECORS[dessin] || DECORS.salon)(); return `<div class="decor-lieu${debout ? ` degage lieu-${dessin}` : ""}" aria-hidden="true"><svg class="dl-haut" viewBox="0 0 412 260">${debout ? murHaut(dessin, d.haut) : d.haut}</svg><svg class="dl-bas" viewBox="0 0 412 250">${debout ? (SOLS[dessin] || SOLS.rue)() : d.bas}</svg></div>`; };
+  // Lieux en photo réaliste (img/lieux/, fabriqués par outils/decors/) ; les autres gardent leur dessin, et le dessin revient si la photo manque.
+  const PHOTOS = ["cafe", "gare", "boutique", "supermarche", "rue", "hotel", "restaurant", "meteo"];
+  window.decorLieu = (dessin, debout) => {
+    if (dessin === "train") dessin = "gare";
+    if (!PHOTOS.includes(dessin)) return decorDessine(dessin, debout);
+    const img = (c) => `<img class="${c}" src="img/lieux/${dessin}.webp" alt="" decoding="async" onerror="sansPhoto(this, '${dessin}', ${!!debout})">`;
+    return `<div class="decor-lieu en-photo${debout ? " degage" : ""}" aria-hidden="true">${img("lp-flou")}${img("lp-net")}</div>`;
+  };
+  window.sansPhoto = (img, dessin, debout) => { const d = img.closest(".decor-lieu"); if (d) d.outerHTML = decorDessine(dessin, debout); };
 })();

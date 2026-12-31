@@ -99,6 +99,7 @@ Photos : `img/guides/emilie.jpg`, `kira.jpg` (photos libres de droits, carrées,
 - Carte de la ville vivante : ciel qui change avec l'heure (aube, jour, soir, nuit étoilée), nuages qui passent, ville en 3D isométrique (`dessins.js` : mini moteur `vol`, `toit`, `store`…), voitures, route animée. Les quartiers verrouillés gardent leurs couleurs (cadenas, un peu moins saturés).
 - La carte se voit dès l'ouverture ; la prochaine leçon et le mode flemme restent accessibles en bas de l'écran.
 - Écrans de leçon : décor du lieu aux couleurs du quartier (`DECORS` dans `dessins.js`), grandes cartes, jamais de grand vide blanc.
+- **Décors réalistes** (31 décembre 2026) : les 8 lieux de la ville A1 sont des images en 3D réaliste (`img/lieux/`, fabriquées par `outils/decors/`, mode d'emploi dans son README) : nettes derrière la guide debout, un peu floues derrière les exercices. Les villes A2 à C1 gardent les dessins en attendant les leurs.
 - Tout réagit tout de suite au toucher (enfoncement des boutons, petits sons, vibration courte).
 - Gros boutons (58 px), bon contraste, textes lisibles (18 px minimum pour le corps), pensé pour Android en portrait.
 - Polices : Fredoka (titres) et Nunito (texte), embarquées dans `polices/` pour le hors ligne.

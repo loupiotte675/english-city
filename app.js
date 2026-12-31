@@ -1659,7 +1659,7 @@
     const c = window.CREDITS || {};
     app.innerHTML = `<header class="entete"><a class="bouton-rond" href="#/plus" aria-label="Retour">${ICONE.retour}</a><div><h1>Crédits</h1></div></header>
       <section class="carte-blanche">
-        <p>Polices : Fredoka et Nunito (SIL Open Font License). Bâtiments et décors dessinés pour l'appli. Liste de mots courants : SCOWL, de Kevin Atkinson (<a class="lien" href="contenu/dico-licence.txt">mention légale</a>).</p>
+        <p>Polices : Fredoka et Nunito (SIL Open Font License). Bâtiments et décors faits pour l'appli. Liste de mots courants : SCOWL, de Kevin Atkinson (<a class="lien" href="contenu/dico-licence.txt">mention légale</a>).</p>
         ${Object.keys(c).length ? Object.entries(c).map(([k, v]) => `<p><b>${esc(v.nom || (G[k] ? G[k].nom : k))}</b> : ${v.auteur ? `photo de ${esc(v.auteur)}, ` : ""}${esc(v.licence)}.${v.page ? ` <a class="lien" href="${esc(v.page)}" target="_blank" rel="noopener">Source</a>` : ""}</p>`).join("") : "<p>Photos des guides : à ajouter dans img/guides/ (voir README).</p>"}
       </section>`;
   }
