@@ -1,6 +1,6 @@
 // Hors ligne : tout le code, les polices et les images sont mis en cache à l'installation.
 // Change VERSION à chaque mise à jour de l'appli pour que le téléphone la récupère.
-const VERSION = "anglais-v63";
+const VERSION = "anglais-v64";
 const ETAT = "anglais-etat"; // dernier jour pratiqué, écrit par l'appli pour le rappel du soir
 const VOIX = "anglais-voix"; // les voix enregistrées (voix.js les range elle-même) : gardées d'une version à l'autre
 const FICHIERS = [ // liste écrite par outils/construire.mjs
@@ -92,27 +92,39 @@ const FICHIERS = [ // liste écrite par outils/construire.mjs
   "img/guides/entier/kira-coach.webp",
   "img/guides/entier/kira-fete.webp",
   "img/guides/entier/kira.webp",
+  "img/lieux/accents.webp",
+  "img/lieux/actus.webp",
   "img/lieux/aeroport.webp",
   "img/lieux/appart.webp",
   "img/lieux/appels.webp",
+  "img/lieux/argot.webp",
   "img/lieux/banque.webp",
+  "img/lieux/bar.webp",
   "img/lieux/boutique.webp",
   "img/lieux/bureau.webp",
   "img/lieux/cafe.webp",
+  "img/lieux/cinema.webp",
+  "img/lieux/debat.webp",
+  "img/lieux/entretien.webp",
   "img/lieux/fete.webp",
   "img/lieux/garage.webp",
   "img/lieux/gare.webp",
   "img/lieux/hotel.webp",
+  "img/lieux/humour.webp",
   "img/lieux/infos.webp",
+  "img/lieux/labo.webp",
   "img/lieux/location.webp",
   "img/lieux/medecin.webp",
   "img/lieux/meteo.webp",
   "img/lieux/plage.webp",
+  "img/lieux/podcast.webp",
   "img/lieux/poste.webp",
   "img/lieux/restaurant.webp",
   "img/lieux/rue.webp",
   "img/lieux/salon.webp",
+  "img/lieux/series.webp",
   "img/lieux/sport.webp",
+  "img/lieux/studio.webp",
   "img/lieux/supermarche.webp",
 ];
 const PHOTOS = ["img/guides/emilie.jpg", "img/guides/kira.jpg"];

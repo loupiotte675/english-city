@@ -13,7 +13,6 @@ def humour():
     mx, my = -.88, .95; cyl(mx, my, 0, .15, .025, noir); cyl(mx, my, .02, .013, 1.35, ch); tube([(mx, my, 1.36), (mx + .06, my - .06, 1.42)], .012, noir); o = cyl(mx + .085, my - .085, 1.4, .02, .15, noir, rot=(.75, 0, .78)); boule(mx + .14, my - .14, 1.535, .038, M('#9aa0a8', .45, .8)); tube([(mx, my, .3), (mx + .12, my + .1, .06), (mx + .5, my + .5, .012), (mx - .3, my + 1.0, .012)], .007, noir)
     objet(F, 'wooden_stool_01', .98, 1.1, taille=.68); tour(.98, 1.08, .68, [(0, 0), (.032, 0), (.036, .11), (.033, .11), (.029, .01), (0, .01)], M('#ffffff', .03, verre=True), 32); cyl(.98, 1.08, .69, .029, .07, M('#e4f3fa', .02, verre=True))
     # Rampe et projecteurs
-    boite(0, .2, 0, 5, 6, .001, noir, 0)
     for s in (-1, 1):
         X = s * .85; tube([(X, 1.2, 3.3), (X, 1.2, 3.12)], .012, noir); cyl(X, 1.2, 2.92, .1, .2, noir, .13); cyl(X, 1.2, 2.905, .095, .01, M('#fff0cf', .4, lum=22))
         l = bpy.data.lights.new('s', 'SPOT'); l.energy = 260; l.color = lin(['#ffd9a0', '#ffc0c8'][s > 0])[:3]; l.spot_size = .75; l.spot_blend = .5; l.shadow_soft_size = .08; o = bpy.data.objects.new('s', l); o.location = (X, 1.0, 2.9); o.rotation_euler = (Vector((-X * .3, .6, 0)) - Vector((X, 1.0, 2.9))).to_track_quat('-Z', 'Y').to_euler(); bpy.context.collection.objects.link(o)
