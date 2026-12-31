@@ -4,7 +4,7 @@
 //   1. la mettre dans img/guides/entier/ ;
 //   2. ajouter son nom dans ENTIERS_PRETES ci-dessous, et le fichier dans FICHIERS de sw.js.
 // Les quartiers l'utilisent alors tout seuls. Tant qu'elle manque, c'est le rond avec le visage qui s'affiche.
-window.ENTIERS_PRETES = ["emilie-banque", "emilie-cafe", "kira", "kira-fete", "kira-coach"];
+window.ENTIERS_PRETES = ["emilie-banque", "emilie-medecin", "emilie-cafe", "kira", "kira-fete", "kira-coach"];
 // Toutes les images attendues sont là.
 
 // quartier → image, phrase d'entrée [anglais, français], phrase de début de mission [anglais, français].
@@ -21,7 +21,7 @@ window.ENTREES = {
   meteo: { image: "kira", entree: ["Sun or rain? In England, take both!", "Soleil ou pluie ? En Angleterre, prévois les deux !"], mission: ["Let's talk about the weather. It's very English!", "Parlons de la météo. C'est très anglais !"] },
   // Maplewood (A2)
   appart: { image: "emilie-cafe", entree: ["Hi! I'm your neighbour. Come in!", "Salut ! Je suis ta voisine. Entre !"], mission: ["There's a free flat opposite mine. Come and see!", "Il y a un appartement libre en face du mien. Viens voir !"] },
-  medecin: { image: "emilie-banque", entree: ["Yes, it's me again! Today, I'm your doctor.", "Oui, c'est encore moi ! Aujourd'hui, je suis ta médecin."], mission: ["Next, please! Oh, it's you. What's wrong?", "Au suivant ! Oh, c'est toi. Qu'est-ce qui ne va pas ?"] },
+  medecin: { image: "emilie-medecin", entree: ["Yes, it's me again! Today, I'm your doctor.", "Oui, c'est encore moi ! Aujourd'hui, je suis ta médecin."], mission: ["Next, please! Oh, it's you. What's wrong?", "Au suivant ! Oh, c'est toi. Qu'est-ce qui ne va pas ?"] },
   banque: { image: "emilie-banque", entree: ["No coffee today. Let's open your account!", "Pas de café aujourd'hui. On ouvre ton compte !"], mission: ["Have you got your passport? Let's do this!", "Tu as ton passeport ? C'est parti !"] },
   poste: { image: "emilie-banque", entree: ["Me again! I never stop, you know.", "Encore moi ! Je n'arrête jamais, tu sais."], mission: ["A parcel for your grandmother? I can help!", "Un colis pour ta grand-mère ? Je peux t'aider !"] },
   sport: { image: "kira-coach", entree: ["New shoes, same coach! Are you ready?", "Nouvelles baskets, même coach ! Tu es prêt ?"], mission: ["It's your first session. Easy, I promise!", "C'est ta première séance. Facile, promis !"] },
