@@ -533,7 +533,7 @@
   const murHaut = (dessin, haut) => haut.replace(/V2(60|56)\b/g, "V900").replace(/v160/g, "v800").replace(/height="172"/g, 'height="900"') + (dessin === "medecin" ? `<path d="${Array.from({ length: 22 }, (_, j) => `M0 ${270 + j * 30}H412`).join("")}" stroke="#fff" stroke-width="2" opacity=".3"/>` : "");
   const decorDessine = (dessin, debout) => { N = false; const d = (DECORS[dessin] || DECORS.salon)(); return `<div class="decor-lieu${debout ? ` degage lieu-${dessin}` : ""}" aria-hidden="true"><svg class="dl-haut" viewBox="0 0 412 260">${debout ? murHaut(dessin, d.haut) : d.haut}</svg><svg class="dl-bas" viewBox="0 0 412 250">${debout ? (SOLS[dessin] || SOLS.rue)() : d.bas}</svg></div>`; };
   // Lieux en photo réaliste (img/lieux/, fabriqués par outils/decors/) ; les autres gardent leur dessin, et le dessin revient si la photo manque.
-  const PHOTOS = "aeroport appart banque boutique cafe fete gare hotel medecin meteo poste restaurant rue salon sport supermarche".split(" ");
+  const PHOTOS = "aeroport appart appels banque boutique bureau cafe fete garage gare hotel infos location medecin meteo plage poste restaurant rue salon sport supermarche".split(" ");
   window.decorLieu = (dessin, debout) => {
     if (dessin === "train") dessin = "gare";
     if (!PHOTOS.includes(dessin)) return decorDessine(dessin, debout);
