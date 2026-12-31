@@ -174,3 +174,114 @@ def copie(g, x, y, z=0, rz=0, e=1):
     for o in list(g.children_recursive):
         if o.type != 'MESH': continue
         c = bpy.data.objects.new('i', o.data); bpy.context.collection.objects.link(c); c.matrix_world = T @ o.matrix_world
+
+# ---------- Petits ensembles qui resservent d'un lieu à l'autre ----------
+def ecran(x, y, z, l, h, fond='#10263c', rz=0, lum=1, textes=(), pied=True, cadre='#17181c', taille=.045):
+    """Écran allumé. textes = [(texte, dx de -.5 à .5, dz de 0 à 1, couleur)…]. z = bas de la dalle."""
+    ca, sa = math.cos(rz), math.sin(rz); P = lambda dx, dy: (x + dx * ca - dy * sa, y + dx * sa + dy * ca); n = M(cadre, .35)
+    boite(x, y, z - .012, l + .03, .035, h + .03, n, .008, rz); a = P(0, -.0185); boite(a[0], a[1], z, l, .003, h, M(fond, .4, lum=lum), 0, rz)
+    for t, dx, dz, c in textes: a = P(dx * l, -.022); texte(t, a[0], a[1], z + dz * h, taille, M(c, .5, lum=1.6), rz=rz, centre=False, ep=0)
+    if pied: a = P(0, .03); boite(a[0], a[1], z - .15, .05, .03, .2, n, .004, rz); boite(a[0], a[1], z - .165, .26, .17, .014, n, .005, rz)
+
+def clavier(x, y, z, rz=0, c='#e9ebee'):
+    boite(x, y, z, .4, .13, .014, M(c, .5), .004, rz); ca, sa = math.cos(rz), math.sin(rz); t = M('#ffffff' if c != '#e9ebee' else '#cfd3d8', .6)
+    for i in range(12):
+        for j in range(4): dx = -.176 + i * .032; dy = -.045 + j * .03; boite(x + dx * ca - dy * sa, y + dx * sa + dy * ca, z + .014, .026, .024, .006, t, .002, rz)
+
+def livres(x0, x1, y, z, h=.24, cou=('#c8553d', '#2f5d8a', '#e8b84a', '#3f8a6a', '#7a4a9a', '#f0ece2', '#26364a', '#d98a5a')):
+    x = x0
+    while x < x1 - .02:
+        w = al.uniform(.018, .042); k = h * al.uniform(.72, 1); boite(x + w / 2, y, z, w * .94, .16 * al.uniform(.85, 1.05), k, M(cou[al.randrange(len(cou))], .7), .003); al.random() < .5 and boite(x + w / 2, y - .086, z + k * .7, w * .7, .004, k * .1, M('#f3e6c4', .6), 0); x += w
+
+def cadre(x, y, z, l, h, fond, formes=(), bord='#2a2320'):
+    """Tableau au mur : formes = [(sorte, dx, dz, taille, couleur)…]."""
+    boite(x, y, z, l, .03, h, M(bord, .4), .004); boite(x, y - .014, z + .025, l - .05, .006, h - .05, M(fond, .8), 0)
+    for i, (s, dx, dz, t, c) in enumerate(formes):
+        a, b = x + dx * l, z + dz * h; e = y - .018 - i * .0012
+        if s == 'rond': cyl(a, e, b - .0005, t, .001, M(c, .8), arrondi=0, rot=(math.pi / 2, 0, 0))
+        elif s == 'texte': pass
+        else: boite(a, e, b, t[0], .001, t[1], M(c, .8), 0)
+
+def vue(x, y, z, l, h, cadre_='#ffffff', n=(2, 2), force=2.2, sorte='collines', haut_c='#8fc7f2', bas_c='#e6f4fd'):
+    """Fenêtre qui donne sur le dehors (paysage lumineux)."""
+    m = M('#ffffff', 1); N = m.node_tree.nodes; L = m.node_tree.links; g = N.new('ShaderNodeNewGeometry'); s = N.new('ShaderNodeSeparateXYZ'); L.new(g.outputs['Position'], s.inputs[0]); r = N.new('ShaderNodeMapRange'); r.inputs[1].default_value = z; r.inputs[2].default_value = z + h; L.new(s.outputs['Z'], r.inputs[0])
+    q = N.new('ShaderNodeValToRGB'); q.color_ramp.elements[0].color = lin(bas_c); q.color_ramp.elements[1].color = lin(haut_c); L.new(r.outputs[0], q.inputs[0]); L.new(q.outputs[0], N['Principled BSDF'].inputs['Emission Color']); N['Principled BSDF'].inputs['Emission Strength'].default_value = force; N['Principled BSDF'].inputs['Base Color'].default_value = (0, 0, 0, 1)
+    boite(x, y, z, l, .01, h, m, 0); e = y - .008; lu = force * .5
+    if sorte == 'collines':
+        for i, (dx, r_, c) in enumerate(((-.3, .55, '#9cc98a'), (.35, .62, '#7fb870'), (0, .5, '#5fa257'))): d = min(l, h * 1.4) * r_; o = cyl(x + dx * l, e - i * .001, z - d * .72, d, .001, M(c, 1, lum=lu * .6), arrondi=0, rot=(math.pi / 2, 0, 0)); decoupe(o, x, z, l, h)
+    if sorte == 'ville':
+        a = x - l / 2; i = 0
+        while a < x + l / 2 - .02:
+            w = min(l * al.uniform(.08, .17), x + l / 2 - a); k = h * al.uniform(.25, .72); boite(a + w / 2, e, z, w * .97, .002, k, M(['#7f9bb8', '#93adc6', '#6d89a6', '#a9bfd3'][i % 4], 1, lum=lu * .55), 0)
+            for u in range(int(w / .05)):
+                for v in range(int(k / .07)): al.random() < .6 and boite(a + .03 + u * .05, e - .002, z + .03 + v * .07, .022, .001, .032, M('#fff3cf', 1, lum=lu * .9), 0)
+            a += w; i += 1
+    if sorte == 'mer': boite(x, e, z, l, .002, h * .42, M('#2f9bc4', .4, lum=lu * .55), 0); boite(x, e - .002, z, l, .002, h * .1, M('#f0dcae', .9, lum=lu * .7), 0)
+    b = M(cadre_, .4)
+    for s_ in (-1, 1): boite(x + s_ * (l / 2 + .03), y - .03, z - .06, .07, .09, h + .12, b, .008)
+    for zz in (z - .06, z + h): boite(x, y - .03, zz, l + .06, .09, .07, b, .008)
+    for i in range(1, n[0]): boite(x - l / 2 + i * l / n[0], y - .035, z, .03, .05, h, b, .004)
+    for j in range(1, n[1]): boite(x, y - .035, z + j * h / n[1] - .015, l, .05, .03, b, .004)
+
+def decoupe(o, x, z, l, h):
+    """Garde seulement ce qui tient dans la fenêtre."""
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(x, o.location.y, z + h / 2)); c = bpy.context.object; c.scale = (l, 1, h); c.hide_render = True; c.display_type = 'WIRE'; b = o.modifiers.new('d', 'BOOLEAN'); b.operation = 'INTERSECT'; b.object = c; b.solver = 'EXACT'
+
+def rideau(x, y, z, l, h, c, plis=7):
+    m = M(c, .95); v = []; f = []; n = plis * 8
+    for i in range(n + 1): t = i / n; dy = math.sin(t * plis * math.tau) * .035; v += [(x - l / 2 + t * l, y + dy, z), (x - l / 2 + t * l, y + dy * .7, z + h)]
+    for i in range(n): f.append((2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1))
+    me = bpy.data.meshes.new('r'); me.from_pydata(v, [], f); o = bpy.data.objects.new('r', me); bpy.context.collection.objects.link(o); _fin(o, m); o.modifiers.new('s', 'SOLIDIFY').thickness = .008; return o
+
+def tapis(x, y, l, p, c, bord=None, rond=False):
+    if rond: cyl(x, y, 0, l / 2, .012, M(c, .98)); bord and cyl(x, y, 0, l / 2 + .05, .008, M(bord, .98)); return
+    boite(x, y, 0, l, p, .012, M(c, .98), .004); bord and boite(x, y, 0, l + .1, p + .1, .008, M(bord, .98), .004)
+
+def suspension(x, y, z, c='#b8402a', force=16, haut=3.3, r=.17, chaud='#ffd9ae'):
+    n = M('#1d1c1f', .4); tube([(x, y, haut), (x, y, z + .2)], .006, n); tour(x, y, z, [(r, 0), (r * .97, .03), (r * .6, .13), (.035, .19), (.03, .23), (0, .23)], M(c, .35, vernis=.5)); boule(x, y, z + .04, .045, M('#ffe2b8', .3, lum=12)); lampe(x, y, z - .06, force, chaud, .06)
+
+def spots(xs, y, z=3.3, force=20, couleur='#fff4e6'):
+    for x in xs: tour(x, y, z - .12, [(0, 0), (.055, 0), (.06, .12), (0, .12)], M('#ffffff', .4)); boule(x, y, z - .12, .034, M('#fff7ea', .3, lum=16)); lampe(x, y, z - .25, force, couleur, .05)
+
+def neon(t, x, y, z, taille, c, lum=5, police='fredoka'):
+    texte(t, x, y, z, taille, M(c, .4, lum=lum), ep=.012, police=police); lampe(x, y - .35, z + taille * .3, 8, c, .25)
+
+def ballon(x, y, z, c, r=.14, fil=.7):
+    boule(x, y, z, r, M(c, .12, vernis=1), (1, 1, 1.18)); cyl(x, y, z - r * 1.24, .014, .03, M(c, .3), .006); fil and tube([(x, y, z - r * 1.22), (x + .02, y, z - r * 1.2 - fil * .5), (x - .01, y, z - r * 1.2 - fil)], .0022, M('#f5f0ea', .8))
+
+def bureau_(x, y, l=1.3, p=.62, h=.74, bois=None, pieds='#2a2c30', rz=0):
+    b = bois or M('#d9b98c', .45); ca, sa = math.cos(rz), math.sin(rz); boite(x, y, h - .035, l, p, .035, b, .006, rz); n = M(pieds, .4)
+    for dx in (-l / 2 + .06, l / 2 - .06):
+        for dy in (-p / 2 + .06, p / 2 - .06): boite(x + dx * ca - dy * sa, y + dx * sa + dy * ca, 0, .045, .045, h - .035, n, .004, rz)
+
+def micro(x, y, z, h=.3, socle=True, c='#1a1b1f'):
+    n = M(c, .35, .4); socle and cyl(x, y, z, .07, .015, n); tube([(x, y, z), (x, y, z + h * .7), (x + .03, y - .02, z + h * .9)], .007, n); cyl(x + .04, y - .03, z + h * .82, .028, .1, n, rot=(.5, 0, 0)); boule(x + .04, y - .055, z + h * .82 + .1, .036, M('#8f949b', .5, .8))
+
+def carton(x, y, z, l, p, h, rz=0, c='#c99b62'):
+    boite(x, y, z, l, p, h, M(c, .85), .004, rz); boite(x, y, z + .001, .05, p + .003, h + .001, M('#e6cfa4', .4), 0, rz); ca, sa = math.cos(rz), math.sin(rz); dx, dy = l * .25, -p / 2 - .002; boite(x + dx * ca - dy * sa, y + dx * sa + dy * ca, z + h * .45, l * .28, .002, h * .3, M('#ffffff', .6), 0, rz)
+
+def voiture(x, y, c, rz=0, e=1):
+    """Petite citadine, avant vers -x. Longueur 3,8 m."""
+    g = []; avant = set(bpy.data.objects); m = M(c, .22, vernis=1); v = M('#18222b', .04, vernis=1); n = M('#17181b', .6); ch = M('#d6dade', .15, 1)
+    def profil(P, l, mat, b):
+        me = bpy.data.meshes.new('p'); k = len(P); me.from_pydata([(a, -l / 2, z) for a, z in P] + [(a, l / 2, z) for a, z in P], [], [tuple(range(k)), tuple(range(2 * k - 1, k - 1, -1))] + [(i, i + k, (i + 1) % k + k, (i + 1) % k) for i in range(k)]); o = bpy.data.objects.new('p', me); bpy.context.collection.objects.link(o); import bmesh; bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); return _fin(o, mat, b)
+    profil([(-1.88, .32), (-1.9, .62), (-1.72, .8), (-.95, .93), (1.55, .96), (1.84, .86), (1.88, .32)], 1.68, m, .09); profil([(-1.02, .9), (-.42, 1.4), (-.1, 1.47), (1.0, 1.45), (1.42, 1.3), (1.62, .92)], 1.44, v, .08); profil([(-.44, 1.42), (-.1, 1.5), (1.0, 1.48), (1.4, 1.35), (1.36, 1.31), (1.0, 1.43), (-.1, 1.45), (-.42, 1.38)], 1.46, m, .02)
+    for s in (-1, 1):
+        for a in (.35, 1.36): profil([(a - .04, .9), (a - .06, 1.44), (a + .03, 1.44), (a + .05, .9)], .02, m, .004).location.y = s * .725
+        for a in (-1.2, 1.18): cyl(a, s * .76, .22, .33, .2, n, rot=(math.pi / 2, 0, 0), arrondi=.03); cyl(a, s * .868, .315, .21, .012, ch, rot=(math.pi / 2, 0, 0)); [boite(a + math.cos(k * 1.257) * .11, s * .876, .315 + math.sin(k * 1.257) * .11 - .02, .035, .006, .04, n, 0) for k in range(5)]; cyl(a, s * .8, .16, .39, .1, n, rot=(math.pi / 2, 0, 0))
+        boite(.2, s * .846, .72, .16, .02, .025, ch, .004); boite(-.62, s * .92, .95, .1, .16, .11, m, .03); boite(-1.86, s * .56, .62, .1, .34, .14, M('#f4f8fb', .05, lum=.4, vernis=1), .04); boite(1.85, s * .6, .68, .07, .28, .12, M('#c8202a', .15, vernis=1), .03)
+    boite(-1.89, 0, .42, .05, .9, .14, n, .02); boite(-1.91, 0, .47, .02, .44, .09, M('#ffffff', .5), .004)
+    from mathutils import Matrix
+    bpy.context.view_layer.update(); T = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(rz, 4, 'Z') @ Matrix.Scale(e, 4)
+    for o in [o for o in bpy.data.objects if o not in avant]: o.matrix_world = T @ o.matrix_world
+
+def lattes(x, y, z, l, h, mat, pas=.09, w=.055, p=.03):
+    for i in range(int(l / pas)): boite(x - l / 2 + pas / 2 + i * pas, y, z, w, p, h, mat, .005)
+
+def jour(force=110, c='#ffffff', d=55, amb=.35):
+    """Lumière de jour habituelle : une grande fenêtre à gauche hors champ, une plus douce de face."""
+    panneau(-2.7, -1.8, 2.2, 2.2, 2.2, force, c, (.2, 1.2, .9)); panneau(2.5, -3, 2.8, 2, 1.5, d, '#ffffff', (0, 1.2, .8)); ciel('#ffffff', amb)
+
+def coussin(x, y, z, mat, rz=0, t=.36):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(x, y, z + t * .48), rotation=(-.18, 0, rz)); o = bpy.context.object; o.scale = (t * 1.12, .2, t * 1.12); m = o.modifiers.new('s', 'SUBSURF'); m.levels = m.render_levels = 4
+    bv = o.modifiers.new('b', 'BEVEL'); bv.width = .05; bv.segments = 2; o.modifiers.move(1, 0); return _fin(o, mat)
