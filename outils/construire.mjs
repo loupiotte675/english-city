@@ -23,6 +23,7 @@ V.forEach((v) => (v.fichiers || []).forEach(charger));
 const G = window.GUIDES, VOIX = window.VOIX;
 
 // ───────────── Les quartiers et les leçons ─────────────
+let passages = 0, missionsPlus = 0;
 const vus = new Map(), idsLecon = new Set(), sommaire = [], motsParVille = {};
 const cle = (s) => s.toLowerCase().replace(/[’]/g, "'").replace(/[?!…]/g, "").trim();
 const plein = (x) => typeof x === "string" && x.trim().length > 0;
@@ -44,6 +45,8 @@ function verifierEtape(e, ou) {
   else if (e.type === "dialogue") { besoin(e.lignes.length >= 3, "trop court"); e.lignes.forEach((l) => { besoin(l.length === 3 && l.every(plein), `réplique incomplète : ${l.join(" | ")}`); besoin(G[e.voix[l[0]]] || VOIX[e.voix[l[0]]], `voix inconnue : ${l[0]}`); }); }
   else if (e.type === "lecture") besoin(plein(e.titre) && plein(e.en) && plein(e.fr), "texte ou traduction vide");
   else if (e.type === "redaction") verifierRedaction(e, ou);
+  else if (e.type === "repondre") { besoin([e.en, e.fr, e.consigne, e.modele, e.cles].every(plein), `question incomplète : ${e.en}`); if (plein(e.cles)) besoin(window.LECONS.contient(norm, e.modele, e.cles), `le modèle ne passe pas : ${e.modele} [${e.cles}]`); }
+  else if (e.type === "doublage") besoin(e.lignes.some((l) => l[0] === e.role) && e.lignes.some((l) => l[0] !== e.role), "un seul personnage");
   else faute(ou, `type inconnu : ${e.type}`);
 }
 // Le modèle d'un petit texte doit cocher tous ses points.
@@ -102,11 +105,20 @@ V.forEach((v) => {
       motsParVille[v.id] += mots.length;
       l.etapes.forEach((e) => verifierEtape(e, l.id));
       l.n = mots.length;
+      if ((window.PASSAGES || {})[v.id]) {
+        if (!l.passages) faute(l.id, "pas de passages 2 et 3 (contenu/passages-*.js)");
+        else { [2, 3].forEach((n) => l.passages[n].forEach((e) => verifierEtape(e, `${l.id} passage ${n}`))); passages += 2; }
+        const lignes = (window.PASSAGES[v.id][l.id] || "").trim().split("\n"); if (lignes.filter((x) => x[0] !== "?").length !== 6 || lignes.filter((x) => x[0] === "?").length !== 3 || lignes.some((x) => x.split("|").length !== (x[0] === "?" ? 5 : 2))) faute(l.id, "il faut 6 phrases et 3 questions complètes");
+      }
     });
     verifierMission(q);
+    const plus = window.LECONS.missionPlus(q);
+    if (plus) plus.forEach((l) => { if (!plein(l.qui === "guide" ? l.fr : l.libre.cles)) faute(id, `mission difficile, ligne incomplète : ${l.en || l.libre.exemple}`); else if (l.libre && !window.LECONS.contient(norm, l.libre.exemple, l.libre.cles)) faute(id, `mission difficile, le modèle ne passe pas : ${l.libre.exemple} [${l.libre.cles}]`); });
+    else if (!q.boss && (window.MISSIONS_PLUS || {})[v.id]) faute(id, "pas de mission difficile");
+    if (plus) missionsPlus++;
     sommaire.push({ id, nom: q.nom, situation: q.situation, niveau: q.niveau, guide: q.guide, ...(q.guides ? { guides: q.guides } : {}), ...(q.boss ? { boss: true } : {}), dessin: q.dessin, couleur: q.couleur, ville: v.id,
       mission: { titre: q.mission.titre, lieu: q.mission.lieu, role: q.mission.role },
-      lecons: lecons.map((l) => ({ id: l.id, titre: l.titre, sousTitre: l.sousTitre })) });
+      lecons: lecons.map((l) => ({ id: l.id, titre: l.titre, sousTitre: l.sousTitre, ...(l.p ? { p: 1 } : {}) })) });
   });
 });
 Object.entries(window.TESTS).forEach(([id, t]) => t.forEach((e) => verifierEtape(e, `test ${id}`)));
@@ -144,6 +156,7 @@ fs.writeFileSync(path.join(RACINE, "sw.js"), sw);
 
 alertes.slice(0, 60).forEach((a) => console.log("  attention ·", a));
 console.log(`\n${sommaire.length} quartiers, ${sommaire.reduce((a, q) => a + q.lecons.length, 0)} leçons, ${Object.values(motsParVille).reduce((a, n) => a + n, 0)} mots dans les leçons (${Object.entries(motsParVille).map(([k, n]) => `${k} ${n}`).join(", ")})`);
+console.log(`${passages} passages en plus (s'entraîner, se débrouiller), ${missionsPlus} missions difficiles`);
 Object.entries(bilan).forEach(([k, n]) => console.log(`${k} : ${typeof n === "object" ? JSON.stringify(n) : n}`));
 console.log(`sw.js : ${sw.match(/anglais-v\d+/)[0]}, ${fichiers.length} fichiers`);
 if (erreurs.length) { console.error(`\n${erreurs.length} erreur(s) :`); erreurs.slice(0, 80).forEach((e) => console.error("  ✗", e)); process.exit(1); }

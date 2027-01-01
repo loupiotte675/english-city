@@ -1,6 +1,6 @@
 // Hors ligne : tout le code, les polices et les images sont mis en cache à l'installation.
 // Change VERSION à chaque mise à jour de l'appli pour que le téléphone la récupère.
-const VERSION = "anglais-v64";
+const VERSION = "anglais-v65";
 const ETAT = "anglais-etat"; // dernier jour pratiqué, écrit par l'appli pour le rappel du soir
 const VOIX = "anglais-voix"; // les voix enregistrées (voix.js les range elle-même) : gardées d'une version à l'autre
 const FICHIERS = [ // liste écrite par outils/construire.mjs
@@ -62,6 +62,11 @@ const FICHIERS = [ // liste écrite par outils/construire.mjs
   "contenu/packs-b1.js",
   "contenu/packs-b2.js",
   "contenu/packs-c1.js",
+  "contenu/passages-a1.js",
+  "contenu/passages-a2.js",
+  "contenu/passages-b1.js",
+  "contenu/passages-b2.js",
+  "contenu/passages-c1.js",
   "contenu/quartiers.js",
   "contenu/roman-a1.js",
   "contenu/roman-a2.js",

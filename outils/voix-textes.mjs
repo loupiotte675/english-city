@@ -44,6 +44,8 @@ function chercherTextes(niveau) {
     if (e.type === "paires") e.paires.forEach(([en]) => dit(p, g, en));
     if (e.type === "dialogue") e.lignes.forEach(([qui, en]) => dit(p, e.voix[qui], en));
     if (e.type === "lecture") phrasesLecture(e.en).forEach((x) => dit(p, g, x));
+    if (e.type === "repondre") { dit(p, g, e.en); dit(p, g, e.modele); }
+    if (e.type === "doublage") e.lignes.forEach(([qui, en]) => dit(p, e.voix[qui], en));
     if (e.type === "redaction") phrasesLecture(e.modele).forEach((x) => dit(p, g, x));
   }
   // Ce qui sert partout : accueils, bravo, oups, essai des réglages.
@@ -57,13 +59,16 @@ function chercherTextes(niveau) {
     const E = window.ENTREES[q.id], p = q.id;
     if (E) { dit(p, q.guide, E.entree[0]); dit(p, q.guide, E.mission[0]); }
     if (q.bonjour) dit(p, q.guide, q.bonjour[0]);
-    window.LECONS.preparer({ ...q, niveau }).forEach((l) => l.etapes.forEach((e) => etape(p, q.guide, e)));
+    const lecons = window.LECONS.preparer({ ...q, niveau }); lecons.forEach((l) => l.etapes.forEach((e) => etape(p, q.guide, e)));
     ((q.mission || {}).lignes || []).forEach((l) => {
       const g = l.par || q.guide;
       if (l.qui === "guide") dit(p, g, l.en);
       (l.choix || []).forEach((c) => { dit(p, "kira", c.en); dit(p, g, c.reaction); });
       if (l.libre) dit(p, g, l.libre.reaction);
     });
+    // Les passages 2 et 3 et la mission difficile : dans un paquet à part, pour ne pas retélécharger le reste du quartier.
+    lecons.forEach((l) => [2, 3].forEach((n) => ((l.passages || {})[n] || []).forEach((e) => etape(`${p}-plus`, q.guide, e))));
+    (window.LECONS.missionPlus({ ...q, niveau }) || []).forEach((l) => { if (l.qui === "guide") dit(`${p}-plus`, q.guide, l.en); });
   });
   (window.TESTS[niveau] || []).forEach((e) => etape(`test-${nv}`, "kira", e));
   ((window.ROMAN || {})[niveau] || []).forEach((c, i) => {

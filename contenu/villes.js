@@ -4,16 +4,16 @@
 window.VILLES = [
   { id: "A1", nom: "Rosebury", sousTitre: "La petite ville où tout commence", couleur: "#ff7a59", mots: 600,
     quartiers: ["cafe", "gare", "boutique", "supermarche", "rue", "hotel", "restaurant", "meteo"],
-    fichiers: ["contenu/quartiers.js", "contenu/a1-base.js", "contenu/a1-quartiers-1.js", "contenu/a1-quartiers-2.js"] },
+    fichiers: ["contenu/passages-a1.js", "contenu/quartiers.js", "contenu/a1-base.js", "contenu/a1-quartiers-1.js", "contenu/a1-quartiers-2.js"] },
   { id: "A2", nom: "Maplewood", sousTitre: "La vie de tous les jours", couleur: "#f2a93b", fonce: "#b8650a", mots: 1500,
     quartiers: ["appart", "medecin", "banque", "poste", "sport", "aeroport", "fete"],
-    fichiers: ["contenu/a2-base.js", "contenu/a2-appart.js", "contenu/a2-medecin.js", "contenu/a2-banque.js", "contenu/a2-poste.js", "contenu/a2-sport.js", "contenu/a2-aeroport.js", "contenu/a2-fete.js"] },
+    fichiers: ["contenu/passages-a2.js", "contenu/a2-base.js", "contenu/a2-appart.js", "contenu/a2-medecin.js", "contenu/a2-banque.js", "contenu/a2-poste.js", "contenu/a2-sport.js", "contenu/a2-aeroport.js", "contenu/a2-fete.js"] },
   { id: "B1", nom: "Harbourton", sousTitre: "Le port, le travail, les histoires", couleur: "#5b6ee1", mots: 2500,
-    quartiers: ["bureau", "appels", "garage", "vacances", "location", "infos"], fichiers: ["contenu/outils-contenu.js", "contenu/b1-bureau.js", "contenu/b1-appels.js", "contenu/b1-garage.js", "contenu/b1-plage.js", "contenu/b1-location.js", "contenu/b1-infos.js", "contenu/b1-test.js"] },
+    quartiers: ["bureau", "appels", "garage", "vacances", "location", "infos"], fichiers: ["contenu/passages-b1.js", "contenu/outils-contenu.js", "contenu/b1-bureau.js", "contenu/b1-appels.js", "contenu/b1-garage.js", "contenu/b1-plage.js", "contenu/b1-location.js", "contenu/b1-infos.js", "contenu/b1-test.js"] },
   { id: "B2", nom: "Brightwell", sousTitre: "La ville des écrans et des débats", couleur: "#e2557a", mots: 4000,
-    quartiers: ["cinema", "series", "debat", "actus", "entretien", "labo"], fichiers: ["contenu/outils-contenu.js", "contenu/b2-cinema.js", "contenu/b2-series.js", "contenu/b2-debat.js", "contenu/b2-actus.js", "contenu/b2-entretien.js", "contenu/b2-labo.js", "contenu/b2-test.js"] },
+    quartiers: ["cinema", "series", "debat", "actus", "entretien", "labo"], fichiers: ["contenu/passages-b2.js", "contenu/outils-contenu.js", "contenu/b2-cinema.js", "contenu/b2-series.js", "contenu/b2-debat.js", "contenu/b2-actus.js", "contenu/b2-entretien.js", "contenu/b2-labo.js", "contenu/b2-test.js"] },
   { id: "C1", nom: "Studio City", sousTitre: "Comprendre comme un natif", couleur: "#4a3aa8", mots: 8000,
-    quartiers: ["humour", "accents", "argot", "bar", "podcast", "studio"], fichiers: ["contenu/outils-contenu.js", "contenu/c1-humour.js", "contenu/c1-accents.js", "contenu/c1-argot.js", "contenu/c1-bar.js", "contenu/c1-podcast.js", "contenu/c1-studio.js", "contenu/c1-test.js"] },
+    quartiers: ["humour", "accents", "argot", "bar", "podcast", "studio"], fichiers: ["contenu/passages-c1.js", "contenu/outils-contenu.js", "contenu/c1-humour.js", "contenu/c1-accents.js", "contenu/c1-argot.js", "contenu/c1-bar.js", "contenu/c1-podcast.js", "contenu/c1-studio.js", "contenu/c1-test.js"] },
 ];
 
 // Test de niveau de fin de ville : questions de grammaire écrites à la main (le reste est tiré des leçons).

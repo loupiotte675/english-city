@@ -17,7 +17,7 @@ window.PROGRESSION = (function () {
     };
     const recent = (a, b) => (String(objet(b).date || "") > String(objet(a).date || ""));
     const score = (ici, k, v) => { const s = Math.max(objet(ici[k]).score || 0, objet(v).score || 0); if (recent(ici[k], v)) ici[k] = v; if (s) ici[k].score = s; };
-    union("lecons", score); union("tests", score);
+    union("lecons", score); union("tests", score); union("passages", score);
     union("missions", (ici, k, v) => { score(ici, k, v); });
     union("cartes", (ici, k, v) => { if ((v.vues || 0) > (ici[k].vues || 0)) Object.assign(ici[k], v); });
     union("textes", (ici, k, v) => { if (recent(ici[k], v)) ici[k] = v; });

@@ -45,7 +45,7 @@ const aDire = (t) => t
 // Des mots que la voix lirait mal. [si le texte contient, dans les sons, remplacer par, sauf si le texte contient]
 const EN_DIRECT = /\blive in (ten|five)\b|\bonly live tel|\bmatch live\b|\blive on the radio\b|\bgo live\b|reporter, live\b|\bwire is live\b|\bsaves lives\b|\b(their|our) lives\b|\bwe're live!/i;
 // « read » au passé (« red »). La voix ne peut pas le deviner : nouvelle phrase au passé, l'ajouter ici.
-const LU = /\bi read (the whole|an article|it (from the beg|by|out loud)|them the|two books|the terms|my notebook)|\b(we|she) read (it|the line)|\bhe read (my palm|novels)|\bold man read it twice|\bon read\b/i;
+const LU = /\bi read (the whole|an article|it (from the beg|by|out loud)|them the|two books|the terms|my notebook)|\b(we|she) read (it|the line)|\bhe read (my palm|novels)|\bold man read it twice|\bon read\b|\b(should have|had) read\b/i;
 const SONS = [
   [/\blives?\b/i, "lˈaɪv", "lˈɪv", EN_DIRECT],                          // I live in Paris (le verbe, jamais « en direct »)
   [/\bclose\b/i, "klˈ(əʊ|oʊ)s", "klˈ\\1z", /^close!|\b(so|stay) close\b|\bclose to (me|bankruptcy)/i],     // close the door ; « Close! » (presque !) garde le s
@@ -56,7 +56,7 @@ const SONS = [
   [/\bpriya\b/i, "pɹˈɪjə", "pɹˈiːjə"],
   [/\bshh+\b/i, "ˌɛsˌeɪtʃˈeɪtʃ", "ʃːː"],
   [EN_DIRECT, "lˈɪv", "lˈaɪv"],
-  [/\bused to\b/i, "jˈuːzd t", "jˈuːst t"], [/\bdid you use to\b/i, "jˈuːz t", "jˈuːs t"],
+  [/\bused to\b/i, "jˈuːzd t", "jˈuːst t", /\bused to detect\b/i], [/\bdid you use to\b/i, "jˈuːz t", "jˈuːs t"],
   [LU, "ɹˈiːd", "ɹˈɛd"], [/\b(have|is) to read\b/i, "ɹˈɛd", "ɹˈiːd"],
   [/^wind him up$/i, "wˈɪnd", "wˈaɪnd"], [/^bow$/i, "bˈəʊ", "bˈaʊ"], [/^polish your/i, "pˈəʊlɪʃ", "pˈɒlɪʃ"], [/records every call/i, "ɹˈɛkɔːdz", "ɹɪkˈɔːdz"],
   [/\blyon\b/i, "lˈaɪɒn", "liːˈɒn"],

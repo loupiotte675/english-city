@@ -3,6 +3,7 @@
 Apprendre l'anglais en explorant une ville, quartier par quartier, de A1 à C1. Boss final : un épisode de série sans sous-titres.
 
 - **Les villes** : 5 villes (A1 → C1) reliées par le train. Chaque quartier est une situation de la vie, avec sa guide, 5 à 8 leçons de 5 minutes et une mission (une vraie conversation). Test de niveau à la fin de chaque ville. Les 5 villes sont complètes : 33 quartiers, 218 leçons, 5 tests de niveau et le boss final.
+- **3 passages par leçon** : découvrir, s'entraîner, se débrouiller, à quelques jours d'écart (654 séances en tout), plus 32 missions difficiles sans réponses proposées.
 - **Révision** : les mots appris reviennent juste avant d'être oubliés (répétition espacée), sous forme de jeu.
 - **8 040 mots** : dans les leçons, les histoires et 154 packs de 20 mots par thème.
 - **Histoires** : un roman de 65 chapitres (un par jour) et une série audio de 22 épisodes, du niveau A1 au C1. Chaque mot se touche pour être compris.

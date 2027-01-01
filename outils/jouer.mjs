@@ -27,7 +27,7 @@ await page.goto(url); await page.waitForSelector(".ville");
 // Tout est ouvert : on fait comme si tout était déjà réussi.
 await page.evaluate((muet) => {
   const D = { roman: { debut: "2020-01-01", lus: Object.fromEntries(window.INFO_HISTOIRES.roman.map((c, i) => [i + 1, "2020-01-01"])), taille: 19 }, serie: { vus: Object.fromEntries(window.INFO_HISTOIRES.serie.map((c, i) => [i + 1, "2020-01-01"])) }, lecons: {}, missions: {}, tests: {}, jours: ["2026-01-01"], reglages: { muet, sons: false }, vu: {} };
-  window.__contenu.forEach((q) => { q.lecons.forEach((l) => { D.lecons[l.id] = { score: 100 }; }); D.missions[q.id] = {}; });
+  window.__contenu.forEach((q) => { q.lecons.forEach((l) => { D.lecons[l.id] = { score: 100, date: "2026-01-01" }; (D.passages ||= {})[`${l.id}/2`] = { score: 60, date: "2026-01-01", premier: "2026-01-01" }; }); D.missions[q.id] = {}; });
   window.VILLES.forEach((v) => { D.tests[v.id] = { score: 80 }; });
   sessionStorage.setItem("tout", JSON.stringify(D));
 }, !son);
@@ -56,6 +56,8 @@ await page.evaluate((son) => {
     else if (e.type === "ordre") { for (const m of e.mots) [...document.querySelectorAll(".reserve .tuile:not(.prise)")].find((t) => t.textContent === m).click(); $("#verifier").click(); }
     else if (e.type === "paires") e.paires.forEach((p, i) => { $(`.paire[data-cote=en][data-i="${i}"]`).click(); $(`.paire[data-cote=fr][data-i="${i}"]`).click(); });
     else if (e.type === "redaction") { ecrire($("#texte"), e.modele); $("#corriger").click(); const f = [...document.querySelectorAll(".fautes li")].map((x) => x.textContent); if (f.length) throw new Error(`fausse alerte sur le modèle « ${e.titre} » : ${f.join(" / ")}`); (await attendre("#ok")).click(); return; }
+    else if (e.type === "repondre") await saisir(e.modele);
+    else if (e.type === "doublage") { for (const [qui, en] of e.lignes) if (qui === e.role) { const c = await attendre(() => $(".doublage #saisie")); mesurer(`${nom} doublage`); ecrire(c, en); $("#verifier").click(); await attendre(() => !c.isConnected); } }
     else if (window.__autre && window.__autre[e.type]) return window.__autre[e.type](e, { $, attendre, ecrire });
     else { $("#ok, #compris").click(); return; }
     (await attendre("#suite")).click();
@@ -70,6 +72,18 @@ await page.evaluate((son) => {
     await attendre(".fin", "fin"); const score = $(".fin-stats b").textContent;
     if (score !== "100 %") throw new Error(`score ${score}`);
     return large.slice();
+  };
+  window.__passage = async (id, n) => {
+    large.length = 0; const q = window.__contenu.find((x) => x.lecons.some((l) => l.id === id)); await window.__chargerVille(q.ville); const l = q.lecons.find((x) => x.id === id); if (!l.passages) return [];
+    $("#app").innerHTML = ""; location.hash = `#/passage/${id}/${n}`; await attendre(".lecteur, .scene"); if ($(".scene")) $(".scene .gros-bouton").click();
+    for (const e of l.passages[n]) await window.__etape(e, `${id}/${n}`);
+    await attendre(".fin", "fin"); const score = $(".fin-stats b").textContent; if (score !== "100 %") throw new Error(`score ${score}`); return large.slice();
+  };
+  window.__missionPlus = async (id) => {
+    large.length = 0; const q = window.__contenu.find((x) => x.id === id); await window.__chargerVille(q.ville); if (!q.plus) return [];
+    $("#app").innerHTML = ""; location.hash = `#/mission-plus/${id}`; (await attendre(".scene .gros-bouton")).click(); await attendre(".ecran-mission");
+    for (const l of q.plus) if (l.libre) { const c = await attendre("#libre"); mesurer(id); ecrire(c, l.libre.exemple); $("#envoyer").click(); await attendre(() => !c.isConnected); }
+    await attendre(".fin, .scene-fin", "fin de mission difficile"); return large.slice();
   };
   window.__mission = async (id) => {
     large.length = 0;
@@ -139,8 +153,9 @@ for (let q; (q = liste.shift());) {
   if (q.ns) { for (const n of q.ns) await essai(`${q.type} ${n}`, () => page.evaluate(([t, n]) => window.__histoire(t, n), [q.type, n])); continue; }
   if (q.packs) { for (const p of q.packs) await essai(`pack ${p}`, () => page.evaluate((id) => window.__pack(id), p)); continue; }
   if (q.test) { await essai(`test ${q.test}`, () => page.evaluate((v) => window.__test(v), q.test)); continue; }
-  for (const l of q.lecons) await essai(l, () => page.evaluate((id) => window.__lecon(id), l));
+  for (const l of q.lecons) { await essai(l, () => page.evaluate((id) => window.__lecon(id), l)); for (const n of [2, 3]) await essai(`${l} passage ${n}`, () => page.evaluate(([id, n]) => window.__passage(id, n), [l, n])); }
   await essai(`mission ${q.id}`, () => page.evaluate((id) => window.__mission(id), q.id));
+  await essai(`mission difficile ${q.id}`, () => page.evaluate((id) => window.__missionPlus(id), q.id));
 }
 await contexte.close();
 }

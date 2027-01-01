@@ -76,10 +76,65 @@
     return suite;
   }
   // En C1, les consignes passent en anglais.
-  const EN_ANGLAIS = { "Écoute. Ça veut dire quoi ?": "Listen. What does it mean?", "Complète la phrase": "Fill in the gap", "Écris en anglais": "Write it in English", "Relie chaque mot à sa traduction": "Match the words and their meanings", "Remets les mots dans l'ordre": "Put the words in the right order", "Écoute et écris la phrase": "Listen and write down the sentence" };
+  const EN_ANGLAIS = { "Écoute. Ça veut dire quoi ?": "Listen. What does it mean?", "Complète la phrase": "Fill in the gap", "Écris en anglais": "Write it in English", "Relie chaque mot à sa traduction": "Match the words and their meanings", "Remets les mots dans l'ordre": "Put the words in the right order", "Écoute et écris la phrase": "Listen and write down the sentence", "Écris la phrase entière en anglais": "Write the whole sentence in English" };
   const consignes = (q, etapes) => (q.niveau === "C1" ? etapes.map((e) => (EN_ANGLAIS[e.consigne] ? { ...e, consigne: EN_ANGLAIS[e.consigne] } : e)) : etapes);
+  // ───────────── Les 3 passages : découvrir (la leçon), s'entraîner, se débrouiller ─────────────
+  // Le contenu neuf est dans contenu/passages-*.js. Tout est fabriqué dans le même ordre à chaque fois : une partie quittée au milieu peut reprendre.
+  const passagesDe = (q) => (window.PASSAGES || {})[q.niveau] || {};
+  const champs = (l) => l.split("|").map((x) => x.trim());
+  const reponseLibre = (l) => { const [en, fr, consigne, modele, cles] = champs(l); return { en, fr, consigne, modele, cles }; };
+  function lirePassage(txt) {
+    const P = [], R = [];
+    txt.trim().split("\n").forEach((l) => { if (l[0] === "?") R.push({ type: "repondre", ...reponseLibre(l.slice(1)) }); else { const [en, fr] = champs(l); P.push({ en, fr }); } });
+    return { P, R };
+  }
+  // La réponse contient-elle tout ce qu'il fallait dire ? + = et, / = ou. norm : la fonction de l'appli.
+  const ACCORDS = { no: ["not", "nope"], yes: ["yeah", "yep", "sure", "of course"] };
+  function contient(norm, texte, cles) {
+    const t = ` ${norm(texte)} `;
+    return cles.split("+").every((g) => g.split("/").map(norm).flatMap((m) => [m, ...(ACCORDS[m] || [])]).some((m) => t.includes(` ${m} `) || t.includes(` ${m}s `)));
+  }
+  const nbMots = (s) => s.split(" ").length;
+  function trouPhrase(p, mots) { // un mot de la leçon caché dans la nouvelle phrase
+    for (const m of [...mots].sort((a, b) => b.en.length - a.en.length)) { if (m.en.length < 3) break; const t = trouDans({ en: m.en, ex: p.en }); if (t) return { type: "trou", consigne: "Complète la phrase", phrase: t.phrase, fr: p.fr, reponses: [t.reponse] }; }
+    return null;
+  }
+  const dicter = (p) => ({ type: "dictee", en: p.en, consigne: "Écoute et écris la phrase" });
+  const comprendre = (p, P) => { const i = P.indexOf(p), autres = [1, 2, 3].map((k) => P[(i + k) % P.length].fr).filter((f) => f !== p.fr); return { type: "ecoute", en: p.en, consigne: "Écoute. Ça veut dire quoi ?", choix: [p.fr, ...new Set(autres)].slice(0, 3), bonne: 0 }; };
+  const remettre = (p, mots) => { const intrus = mots.find((m) => !m.en.includes(" ") && !p.en.toLowerCase().includes(m.en.toLowerCase())); return { type: "ordre", consigne: "Remets les mots dans l'ordre", fr: p.fr, mots: p.en.split(" "), intrus: intrus ? [intrus.en] : [] }; };
+  const dicible = (s) => nbMots(s) >= 3 && nbMots(s) <= 9 && /^[A-Za-z' ,.!?-]+$/.test(s);
+  function passage2(l, { P }) {
+    const mots = l.etapes.filter((e) => e.type === "decouverte").flatMap((e) => e.mots), rappel = l.etapes.find((e) => e.type === "explication"), E = [];
+    if (rappel) E.push({ ...rappel, rappel: true });
+    E.push(comprendre(P[0], P), remettre(P[1], mots), trouPhrase(P[2], mots) || dicter(P[2]));
+    const court = (m) => m.fr.replace(/\s*\([^)]*\)/g, "").split(",")[0].trim() || m.fr;
+    const paires = [1, 4, 7, 10, 13].map((i) => mots[i % mots.length]).filter((m, i, t) => t.findIndex((x) => x.en === m.en || court(x) === court(m)) === i);
+    if (paires.length >= 4) E.push({ type: "paires", consigne: "Relie chaque mot à sa traduction", paires: paires.map((m) => [m.en, court(m)]) });
+    E.push(comprendre(P[3], P));
+    [2, 8].map((i) => mots[i]).filter(Boolean).forEach((m) => E.push({ type: "ecrire", consigne: "Écris en anglais", fr: m.fr, reponses: [m.en.replace(/[?…]/g, "").trim()], indice: `Ça commence par « ${m.en.slice(0, 2)}… »` }));
+    E.push(nbMots(P[4].en) <= 9 ? dicter(P[4]) : trouPhrase(P[4], mots) || dicter(P[4]), remettre(P[5], mots));
+    const oral = [P[3], P[1], P[0], P[2]].find((p) => dicible(p.en)); if (oral) E.push({ type: "parler", en: oral.en, fr: oral.fr });
+    return E;
+  }
+  function passage3(l, { P, R }) {
+    const dial = l.etapes.find((e) => e.type === "dialogue"), ecrits = [P[0], P[2], P[3], P[5]].sort((a, b) => nbMots(a.en) - nbMots(b.en)).slice(0, 2);
+    const traduire = (p) => ({ type: "ecrire", consigne: "Écris la phrase entière en anglais", fr: p.fr, reponses: [p.en], souple: true, indice: `Ça commence par « ${p.en.split(" ").slice(0, 2).join(" ")}… »` });
+    const E = [R[0], traduire(ecrits[0]), dicter(P[1]), R[1], traduire(ecrits[1]), R[2]];
+    if (dial) { // je joue le rôle de l'autre : jamais celui d'une guide si possible
+      const roles = [...new Set(dial.lignes.map((x) => x[0]))], role = roles.find((r) => !window.GUIDES[dial.voix[r]]) || roles[roles.length - 1];
+      E.push({ type: "doublage", titre: dial.titre, lignes: dial.lignes, voix: dial.voix, role });
+    }
+    return E;
+  }
+  const avecPassages = (q, l) => { const t = passagesDe(q)[l.id]; if (!t) return l; const x = lirePassage(t); return { ...l, p: 1, passages: { 2: consignes(q, passage2(l, x)), 3: consignes(q, passage3(l, x)) } }; };
+  // La mission difficile : la même guide, une autre situation, et je trouve toutes mes réponses.
+  const missionPlus = (q) => {
+    const t = ((window.MISSIONS_PLUS || {})[q.niveau] || {})[q.id]; if (!t) return null;
+    return t.trim().split("\n").flatMap((l) => { const r = reponseLibre(l), guide = { qui: "guide", en: r.en, fr: r.fr }; return r.modele ? [guide, { qui: "moi", libre: { consigne: r.consigne, exemple: r.modele, cles: r.cles } }] : [guide]; });
+  };
   // Toutes les leçons d'un quartier, prêtes à jouer.
-  const preparer = (q) => [...q.lecons, ...((window.LECONS_PLUS || {})[q.id] || [])].map((l) => (l.etapes ? l : construireLecon(l))).map((l) => ({ ...l, etapes: ajouterOral(consignes(q, l.etapes)) }));
+  const preparer = (q) => bases(q).map((l) => avecPassages(q, l));
+  const bases = (q) => [...q.lecons, ...((window.LECONS_PLUS || {})[q.id] || [])].map((l) => (l.etapes ? l : construireLecon(l))).map((l) => ({ ...l, etapes: ajouterOral(consignes(q, l.etapes)) }));
   // Un pack de mots (contenu/packs-*.js) : quatre groupes de 5 mots, et trois exercices par groupe.
   function pack(p, niveau) {
     const suite = [], { etapes } = construireLecon({ titre: p.titre, mots: p.mots, notions: [] });
@@ -95,5 +150,5 @@
     });
     return consignes({ niveau }, suite);
   }
-  window.LECONS = { preparer, pack, trouDans, lireMots };
+  window.LECONS = { preparer, missionPlus, contient, pack, trouDans, lireMots };
 })();

@@ -26,7 +26,7 @@
     if (villesPretes[id]) return Promise.resolve(villesPretes[id]);
     return (villesPretes[id] = Promise.all(VILLES.find((v) => v.id === id).fichiers.map(chargerScript)).then(() => {
       [...(id === "A1" ? window.QUARTIERS : []), ...(window[`QUARTIERS_${id}`] || [])].forEach((brut) => {
-        const q = Q.find((x) => x.id === brut.id); if (q) Object.assign(q, brut, { ville: id, lecons: window.LECONS.preparer(brut) });
+        const q = Q.find((x) => x.id === brut.id); if (q) Object.assign(q, brut, { ville: id, lecons: window.LECONS.preparer(brut), plus: window.LECONS.missionPlus(brut) });
       });
       suivreCartes(id); villesPretes[id] = true;
     }).catch((e) => { delete villesPretes[id]; throw e; }));
@@ -36,7 +36,7 @@
 
   // ───────────── Données ─────────────
   const P = window.PROGRESSION, CLE = P.CLE, enCours = P.enCours;
-  const DEFAUT = { lecons: {}, missions: {}, cartes: {}, jours: [], semaines: {}, tests: {}, textes: {}, reglages: { vitesse: 0.9, sons: true, voix: "", muet: false }, vu: {} };
+  const DEFAUT = { lecons: {}, missions: {}, passages: {}, cartes: {}, jours: [], semaines: {}, tests: {}, textes: {}, reglages: { vitesse: 0.9, sons: true, voix: "", muet: false }, vu: {} };
   const lireBrut = () => { try { return localStorage.getItem(CLE); } catch (e) { return null; } };
   const comprendre = (t) => { try { const x = JSON.parse(t); return x && typeof x === "object" ? x : null; } catch (e) { return null; } };
   let brut = lireBrut(); // ce que le téléphone contenait à notre dernier passage
@@ -403,6 +403,24 @@
     return null;
   }
 
+  // ───────────── Les 3 passages : chaque leçon revient, plus difficile, quelques jours après ─────────────
+  // D.passages : « cafe-1/2 », « cafe-1/3 » et « mission/cafe » (la mission difficile). Rien n'est jamais bloqué : la date est un conseil.
+  const PASSAGES = { 1: ["Découvrir", "les mots et la règle"], 2: ["S'entraîner", "les mêmes mots, d'autres phrases"], 3: ["Se débrouiller", "sans aide, à toi de répondre"] };
+  const REUSSI = 60, PAR_JOUR = 2; // note pour gagner l'étoile ; passages conseillés par jour, pour ne jamais faire une montagne
+  const passe = (l, n) => (n === 1 ? D.lecons[l.id] : D.passages[`${l.id}/${n}`]);
+  const etoilesDe = (l) => [1, 2, 3].filter((n) => passe(l, n)).length;
+  const suivant = (l) => [2, 3].find((n) => !passe(l, n));
+  function jourConseille(l, n) { const a = passe(l, n - 1); return a ? ajout(n === 2 ? 2 : 4, new Date((a.date || iso()) + "T12:00")) : null; }
+  const quandFr = (j) => { const n = ecart(iso(), j); return n <= 0 ? "aujourd'hui" : n === 1 ? "demain" : n < 7 ? `dans ${n} jours` : new Date(j + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" }); };
+  function passagesDus() {
+    const faits = Object.values(D.passages).filter((x) => x.premier === iso()).length;
+    return Q.flatMap((q) => q.lecons.filter((l) => l.p && D.lecons[l.id]).map((l) => ({ q, l, n: suivant(l) }))).filter((x) => x.n && jourConseille(x.l, x.n) <= iso())
+      .sort((a, b) => a.n - b.n || (jourConseille(a.l, a.n) < jourConseille(b.l, b.n) ? -1 : 1)).slice(0, Math.max(0, PAR_JOUR - faits));
+  }
+  function noterPassage(cle, score) {
+    const avant = D.passages[cle]; D.passages[cle] = { date: avant ? avant.date : iso(), premier: avant ? avant.premier : iso(), score: Math.max(score, (avant || {}).score || 0) };
+  }
+
   // Révision espacée (façon Anki) : chaque mot monte de boîte quand on le sait.
   const INTERVALLES = [0, 1, 2, 4, 8, 16, 32, 64];
   const cartesDues = () => Object.values(D.cartes).filter((c) => c.prochaine <= iso());
@@ -649,6 +667,7 @@
           <nav class="villes" aria-label="Les villes">${VILLES.map((v) => `<a class="ville-puce ${v === V ? "actuelle" : ""} ${villeOuverte(v) ? "" : "fermee"}" href="#/ville/${v.id}" style="--c:${v.couleur}" aria-label="${esc(v.nom)}, niveau ${v.id}"><b>${v.id}</b></a>`).join(`<i class="rail" aria-hidden="true"></i>`)}</nav>
         </div>
         <div class="accueil-guide">${guideBulle("kira", texteGuide, { taille: "l" })}</div>
+        ${programme(suite)}
         ${carteVille(tous, { nuit, suite })}
         <div class="dock">
           <a class="carte-suite" href="${dock.href}" style="--c:${dock.c}">
@@ -676,6 +695,18 @@
       bip("tap"); el.classList.remove("secoue"); void el.offsetWidth; el.classList.add("secoue");
       toast(el.dataset.ferme === "ville" ? `Pour venir ici, réussis le test de niveau ${VILLES[vIdx - 1].id} à la gare de ${VILLES[vIdx - 1].nom}.` : el.dataset.ferme === "1" ? "Termine la mission du quartier précédent pour ouvrir celui-ci." : el.dataset.ferme === "train" ? "Termine les missions de tous les quartiers de la ville pour passer le test." : `Niveau ${el.dataset.ferme} : ce quartier arrive dans une prochaine vague.`);
     }));
+  }
+  // Le programme du jour : trois petites choses, dans l'ordre. Je n'ai qu'à suivre.
+  function programme(suite) {
+    if (!D.jours.length) return "";
+    const dues = cartesDues().length, [du] = passagesDus(), faitP = Object.values(D.passages).some((x) => x.premier === iso()), faitL = Object.values(D.lecons).some((x) => x.date === iso());
+    const ligne = (href, ok, titre, detail) => `<a class="prog-etape ${ok ? "ok" : ""}" href="${href}"><i>${ok ? ICONE.ok : ""}</i><b>${titre}</b><small>${esc(detail)}</small></a>`;
+    const etapes = [
+      ligne("#/revision", !dues, "Réviser", dues ? `${dues} mot${dues > 1 ? "s" : ""}` : "À jour"),
+      du ? ligne(`#/passage/${du.l.id}/${du.n}`, false, PASSAGES[du.n][0], du.l.titre) : faitP ? ligne("#/", true, "S'entraîner", "Fait") : "",
+      suite ? ligne(suite.type === "mission" ? `#/mission/${suite.q.id}` : `#/lecon/${suite.l.id}`, faitL, "Avancer", faitL ? "Fait" : suite.type === "mission" ? "La mission" : suite.l.titre) : "",
+    ].filter(Boolean);
+    return `<nav class="programme" aria-label="Ton programme du jour"><h2>Aujourd'hui</h2><div>${etapes.join("")}</div></nav>`;
   }
   // La carte : une ville en 3D isométrique. Tout est placé sur une grille de 412 unités de large (1 u = largeur / 412).
   // La route descend en zigzag ; chaque quartier est dans le creux d'un virage, une fois à gauche, une fois à droite.
@@ -758,7 +789,7 @@
     const cleVu = (q.bonjour ? "bonjour-" : "q-") + q.id, premiere = !D.vu[cleVu];
     D.vu[cleVu] = true; sauver();
     const accueil = q.bonjour || (chezElle ? g.bonjour : ["Hello again!", `On se retrouve ici ! Au programme : ${q.situation[0].toLowerCase()}${q.situation.slice(1)}.`]);
-    const mots = motsDe(q);
+    const mots = motsDe(q), dus = passagesDus();
     app.innerHTML = `
       <div class="page-quartier" style="--c:${q.couleur}">
       <section class="quartier-tete ciel-${m.cle}">
@@ -774,15 +805,21 @@
           const fait = !!D.lecons[l.id], ouvert = leconOuverte(q, i);
           return `<li><a class="lecon-ligne ${fait ? "faite" : ""} ${ouvert ? "" : "fermee"}" ${ouvert ? `href="#/lecon/${l.id}"` : `aria-disabled="true"`} style="--c:${q.couleur};--d:${i * 0.06}s">
             <span class="ll-num">${fait ? ICONE.ok : ouvert ? i + 1 : ICONE.cadenas}</span>
-            <span class="ll-texte"><b>${esc(l.titre)}</b><small>${enTrain(`lecon/${l.id}`) ? `En cours · ${enTrain(`lecon/${l.id}`)} %` : `${esc(l.sousTitre)} · 5 min`}</small></span>
-            ${enTrain(`lecon/${l.id}`) ? `<span class="ll-refaire">Reprendre</span>` : fait ? `<span class="ll-refaire">Refaire</span>` : ouvert ? `<span class="ll-go">${ICONE.jouer}</span>` : ""}
-          </a></li>`;
+            <span class="ll-texte"><b>${esc(l.titre)}</b><small>${enTrain(`lecon/${l.id}`) ? `En cours · ${enTrain(`lecon/${l.id}`)} %` : `${esc(l.sousTitre)}${fait ? "" : " · 5 min"}`}</small></span>
+            ${enTrain(`lecon/${l.id}`) ? `<span class="ll-refaire">Reprendre</span>` : fait ? l.p ? etoiles(l) : `<span class="ll-refaire">Refaire</span>` : ouvert ? `<span class="ll-go">${ICONE.jouer}</span>` : ""}
+          </a>${fait && l.p ? `<div class="ll-passages" style="--c:${q.couleur}">${[2, 3].map((n) => {
+            const ok = passe(l, n), pret = n === 2 || passe(l, 2), part = enTrain(`passage/${l.id}/${n}`), jour = pret && !ok ? jourConseille(l, n) : null, du = dus.some((x) => x.l.id === l.id && x.n === n);
+            return `<a class="ll-passage ${ok ? "fait" : ""} ${pret ? "" : "ferme"} ${du ? "du" : ""}" ${pret ? `href="#/passage/${l.id}/${n}"` : `aria-disabled="true"`}><b>${PASSAGES[n][0]}</b><small>${part ? `En cours · ${part} %` : ok ? `Réussi · ${ok.score} %` : !pret ? "Ensuite" : du ? "À faire aujourd'hui" : jour <= iso() ? "Quand tu veux" : `Conseillé ${quandFr(jour)}`}</small></a>`;
+          }).join("")}</div>` : ""}</li>`;
         }).join("")}
         <li><a class="lecon-ligne mission ${D.missions[q.id] ? "faite" : ""} ${missionOuverte(q) ? "" : "fermee"}" ${missionOuverte(q) ? `href="#/mission/${q.id}"` : `aria-disabled="true"`} style="--c:${q.couleur};--d:.2s">
           <span class="ll-num">${D.missions[q.id] ? ICONE.ok : missionOuverte(q) ? ICONE.etoile : ICONE.cadenas}</span>
           <span class="ll-texte"><b>${esc(q.mission.titre)}</b><small>${missionOuverte(q) ? enTrain(`mission/${q.id}`) || enTrain(`mission/${q.id}/q`) ? `En cours · ${enTrain(`mission/${q.id}/q`) || enTrain(`mission/${q.id}`)} %` : q.boss ? "Un épisode de 8 minutes, puis 15 questions" : "Une vraie conversation avec " + nomsDe(q) : `Après les ${q.lecons.length} leçons`}</small></span>
           ${missionOuverte(q) ? `<span class="ll-go">${ICONE.jouer}</span>` : ""}
         </a></li>
+        ${q.plus && D.missions[q.id] ? `<li><a class="lecon-ligne mission dure ${D.passages[`mission/${q.id}`] ? "faite" : ""}" href="#/mission-plus/${q.id}" style="--c:${q.couleur}">
+          <span class="ll-num">${D.passages[`mission/${q.id}`] ? ICONE.ok : ICONE.etoile}</span>
+          <span class="ll-texte"><b>Mission difficile</b><small>${enTrain(`mission-plus/${q.id}`) ? `En cours · ${enTrain(`mission-plus/${q.id}`)} %` : "Une nouvelle conversation, sans réponses proposées"}</small></span><span class="ll-go">${ICONE.jouer}</span></a></li>` : ""}
         ${q.boss && D.vu.boss !== undefined ? `<li><a class="lecon-ligne" href="#/boss-texte" style="--c:${q.couleur}"><span class="ll-num">${ICONE.son}</span><span class="ll-texte"><b>Réécouter avec le texte</b><small>Touche un mot pour le comprendre</small></span><span class="ll-go">${ICONE.jouer}</span></a></li>` : ""}
       </ol>
       ${q.boss ? "" : `<section class="carnet">
@@ -793,6 +830,26 @@
       </div>`;
     animerBulles();
     $$(".lecon-ligne.fermee").forEach((el) => el.addEventListener("click", () => { bip("tap"); el.classList.remove("secoue"); void el.offsetWidth; el.classList.add("secoue"); toast("Termine d'abord l'étape d'avant."); }));
+    $$(".ll-passage.ferme").forEach((el) => el.addEventListener("click", () => { bip("tap"); toast("Fais d'abord « S'entraîner »."); }));
+  }
+  const etoiles = (l) => `<span class="ll-etoiles" role="img" aria-label="${etoilesDe(l)} étoiles sur 3">${[1, 2, 3].map((n) => `<i class="${n <= etoilesDe(l) ? "gagnee" : ""}">${ICONE.etoile}</i>`).join("")}</span>`;
+
+  // ───────────── Passage 2 ou 3 d'une leçon ─────────────
+  function ecranPassage(id, num) {
+    const trouve = lecon(id), n = +num; if (!trouve) return (location.hash = "#/");
+    const { q, l } = trouve; if (!l.passages || !passe(l, n - 1)) return (location.hash = `#/quartier/${q.id}`);
+    if (entrer(q, () => ecranPassage(id, num))) return;
+    jouerSerie({ q, guide: q.guide, etapes: l.passages[n], titre: l.titre, cle: `passage/${l.id}/${n}`, fin: (res) => {
+      const gagne = res.precision >= REUSSI || !!passe(l, n);
+      if (gagne) noterPassage(`${l.id}/${n}`, res.precision);
+      statsSemaine().lecons++; pratique();
+      const apres = gagne && suivant(l);
+      ecranFin({ q, guide: q.guide, encore: !gagne, titre: !gagne ? "Presque ! Encore un essai" : n === 3 ? "Leçon maîtrisée !" : "Bien entraîné !", lignes: [
+        [`${res.precision} %`, gagne ? "de bonnes réponses du premier coup" : `il faut ${REUSSI} % pour gagner l'étoile`],
+        [`${etoilesDe(l)}/3`, "étoiles sur cette leçon"],
+        apres ? [PASSAGES[apres][0], `la suite, ${quandFr(jourConseille(l, apres))}`] : [String(res.duree), "minutes"],
+      ], retour: `#/quartier/${q.id}` });
+    } });
   }
 
   // ───────────── Lecteur de leçon ─────────────
@@ -872,7 +929,7 @@
       } });
       animerBulles(corps);
     }
-    rejouer = () => { if (pos < file.length && !$(".feuille", bas) && (["ecoute", "dictee", "parler", "dialogue", "decouverte", "lecture"].includes(file[pos].e.type) || file[pos].e.audio)) avancer(); };
+    rejouer = () => { if (pos < file.length && !$(".feuille", bas) && (["ecoute", "dictee", "parler", "dialogue", "decouverte", "lecture", "repondre"].includes(file[pos].e.type) || file[pos].e.audio)) avancer(); };
     avancer();
   }
 
@@ -1034,7 +1091,7 @@
         <div class="carte-question"><div class="a-traduire">${esc(e.fr)}</div>
         ${champ("saisie", "Écris en anglais…")}
         ${e.indice ? `<button class="indice" id="indice">${ICONE.ampoule} Un indice ?</button>` : ""}</div>`;
-      saisieVerifiee({ guide, corps, bas, termine, reponses: e.reponses, ecrit: true });
+      saisieVerifiee({ guide, corps, bas, termine, reponses: e.reponses, ecrit: true, souple: e.souple });
       $("#indice")?.addEventListener("click", (ev) => { ev.currentTarget.outerHTML = `<p class="indice-texte">${esc(e.indice)}</p>`; });
     },
     dictee({ e, guide, corps, bas, termine }) {
@@ -1075,6 +1132,57 @@
         feuille(bas, { ok, guide, bonne: e.mots.join(" "), suite: () => termine(ok) });
         if (ok) dire(e.mots.join(" "), guide);
       };
+    },
+    // On me pose une question : je réponds avec mes mots, à l'écrit ou au micro. Plusieurs réponses sont bonnes.
+    repondre({ e, guide, corps, bas, termine }) {
+      corps.innerHTML = `${ligneGuide(guide, muet() ? "Lis ce que je te dis, puis réponds en anglais." : "Écoute ce que je te dis, puis réponds en anglais.")}
+        <div class="carte-question repondre">${ecouteur(e.en, guide)}
+          ${muet() ? `<p class="traduction">${esc(e.fr)}</p>` : `<button class="indice" id="voir">${ICONE.ampoule} Voir la phrase</button>`}
+          <p class="a-dire"><small>Ta réponse</small>${esc(e.consigne)}</p>
+          ${champMicro("saisie", "Ta réponse…")}</div>`;
+      if (!muet()) setTimeout(() => { if (corps.isConnected && !micro) dire(e.en, guide); }, 350);
+      $("#voir", corps)?.addEventListener("click", (ev) => { ev.currentTarget.outerHTML = `<p class="indice-texte"><b>${esc(e.en)}</b><br>${esc(e.fr)}</p>`; });
+      const input = $("#saisie", corps), verif = boutonVerifier(bas); brancherMicro(corps, input, guide);
+      input.oninput = () => { verif.disabled = !input.value.trim(); };
+      input.onkeydown = (ev) => { if (ev.key === "Enter" && !verif.disabled) verif.click(); };
+      verif.onclick = () => {
+        couperMicro(); const exact = comparer(input.value, [e.modele]) === "ok", ok = exact || window.LECONS.contient(norm, input.value, e.cles);
+        input.disabled = true; input.classList.add(ok ? "juste" : "faux"); input.blur();
+        if (ok) statsSemaine().ecrits++;
+        feuille(bas, { ok, guide, bonne: e.modele, explication: ok && !exact ? `Tu t'es fait comprendre. On peut dire : <button class="lien-son" data-dire="${esc(e.modele)}" data-guide="${guide}">${ICONE.son}<b>${esc(e.modele)}</b></button>` : "", suite: () => termine(ok, true) });
+        if (!ok) memeSens(bas, () => termine(true, true)); else dire(e.modele, guide);
+      };
+    },
+    // Je double un personnage du dialogue : les autres parlent, je dis mes répliques. Jamais de pénalité.
+    doublage({ e, guide, corps, bas, termine }) {
+      const L = e.lignes.map(([qui, en, fr]) => ({ moi: qui === e.role, voix: e.voix[qui], en, fr })), nom = nomVoix(e.voix[e.role]);
+      corps.innerHTML = `${ligneGuide(guide, `À toi de jouer ! Tu es <b>${esc(nom)}</b>. Dis ou écris tes répliques, les autres te répondent.`)}
+        <div class="dialogue doublage"><div class="dlg-tete"><span class="pastille douce">Doublage</span><b>${esc(e.titre)}</b></div><ol class="dlg-lignes"></ol></div>`;
+      const ol = $(".dlg-lignes", corps), ici = () => corps.isConnected;
+      const bulle = (l, html) => { const li = document.createElement("li"); li.className = `dlg-ligne ${l.moi ? "moi" : G[l.voix] ? "" : "autre"}`; li.innerHTML = `${l.moi ? "" : avatarVoix(l.voix)}<div class="dlg-bulle"><small>${esc(l.moi ? `Toi (${nom})` : nomVoix(l.voix))}</small>${html}</div>`; ol.appendChild(li); requestAnimationFrame(() => li.scrollIntoView({ block: "center", behavior: reduit ? "auto" : "smooth" })); return li; };
+      const texte = (l) => `<button class="dlg-en" data-dire="${esc(l.en)}" data-guide="${l.voix}">${esc(l.en)}</button>`;
+      const suivante = (i) => {
+        if (!ici()) return;
+        if (i >= L.length) { const s = statsSemaine(); s.oraux = (s.oraux || 0) + 1; sauver(); feuille(bas, { ok: true, guide, explication: "Tu as tenu toute la conversation.", suite: () => termine(true, false) }); return; }
+        const l = L[i];
+        if (!l.moi) {
+          bulle(l, `${texte(l)}<span class="dlg-fr vu">${esc(l.fr)}</span>`);
+          let passee = false; const apres = () => { if (!passee) { passee = true; clearTimeout(garde); setTimeout(() => suivante(i + 1), 250); } }, garde = setTimeout(apres, muet() ? 400 : 9000);
+          if (!muet()) { prononcer(l.en, l.voix, { vitesse: D.reglages.vitesse, fin: apres, coupe: apres }); statsSemaine().ecoutes++; }
+          bas.innerHTML = ""; return;
+        }
+        const li = bulle(l, `<span class="dlg-fr vu a-jouer">${esc(l.fr)}</span><button class="indice souffler">${ICONE.ampoule} Souffle-moi</button>${champMicro("saisie", "Ta réplique…")}`);
+        const input = $("#saisie", li), verif = boutonVerifier(bas, "Dire ma réplique"); brancherMicro(li, input, guide);
+        $(".souffler", li).onclick = (ev) => { bip("tap"); ev.currentTarget.outerHTML = texte(l); if (!muet()) dire(l.en, l.voix); };
+        input.oninput = () => { verif.disabled = !input.value.trim(); }; input.onkeydown = (ev) => { if (ev.key === "Enter" && !verif.disabled) verif.click(); };
+        setTimeout(() => { if (input.isConnected) input.focus({ preventScroll: true }); }, 300);
+        verif.onclick = () => {
+          couperMicro(); const r = motsReconnus(l.en, input.value), bons = r.filter(Boolean).length / r.length; bip(bons >= 0.6 ? "ok" : "tap"); reagir(bons >= 0.6, $(".portrait", corps));
+          $(".dlg-bulle", li).innerHTML = `<small>Toi (${esc(nom)})</small><button class="dlg-en" data-dire="${esc(l.en)}" data-guide="${l.voix}">${l.en.split(" ").map((m, k) => `<span class="${r[k] ? "dit" : "manque"}">${esc(m)}</span>`).join(" ")}</button>${bons < 1 ? `<span class="dlg-fr vu">Tu as dit : ${esc(input.value)}</span>` : ""}`;
+          bas.innerHTML = ""; taire(); setTimeout(() => suivante(i + 1), bons < 1 ? 1400 : 500);
+        };
+      };
+      if (!muet()) setTimeout(() => suivante(0), 500); else suivante(0);
     },
     // Dire la phrase au micro : mots reconnus en vert, les autres en orange. Jamais de pénalité.
     parler({ e, guide, corps, bas, termine }) {
@@ -1172,7 +1280,28 @@
       feuille(bas, { ok, guide, muet: e.type === "ecoute" || !anglais(bonneTexte, e.choix), bonne: ok ? "" : bonneTexte, explication: [apres, e.aide].filter(Boolean).join("<br>"), suite: () => termine(ok) });
     });
   }
-  function saisieVerifiee({ guide, corps, bas, termine, reponses, ecrit }) {
+  // Une réponse juste mais écrite autrement : c'est moi qui juge, en comparant avec le modèle.
+  function memeSens(bas, oui) {
+    const b = document.createElement("button"); b.className = "gros-bouton discret meme-sens"; b.textContent = "J'ai dit la même chose autrement";
+    b.onclick = () => { bip("tap"); taire(); oui(); }; $("#suite", bas).before(b);
+  }
+  // Un champ à remplir au clavier ou à la voix.
+  const avecMicro = () => !!Reco && !muet() && navigator.onLine;
+  const champMicro = (id, aide) => `<div class="champ-micro">${champ(id, aide)}${avecMicro() ? `<button class="micro-petit" aria-label="Dire ma réponse">${ICONE.micro}</button>` : ""}</div>`;
+  function brancherMicro(zone, input, guide) {
+    const b = $(".micro-petit", zone); if (!b) return;
+    const poser = (t) => { input.value = t; input.dispatchEvent(new Event("input", { bubbles: true })); };
+    b.onclick = () => {
+      if (micro) { try { micro.stop(); } catch (e) { /* déjà arrêté */ } return; }
+      b.classList.add("ecoute"); input.blur();
+      ecouterMoi({ lang: (G[guide] || G.kira).voix.lang, debut: () => {}, enDirect: poser, fin: ({ textes, erreur }) => {
+        b.classList.remove("ecoute"); if (!input.isConnected || input.disabled) return;
+        if (textes.length) { poser(textes[0]); D.vu.micro = true; const s = statsSemaine(); s.oraux = (s.oraux || 0) + 1; sauver(); }
+        else toast(/not-allowed/.test(erreur) ? "Le micro est bloqué dans Chrome. Écris ta réponse à la place." : "Je n'ai rien entendu. Réessaie, ou écris ta réponse.");
+      } });
+    };
+  }
+  function saisieVerifiee({ guide, corps, bas, termine, reponses, ecrit, souple }) {
     const input = $("#saisie", corps), verif = boutonVerifier(bas);
     input.addEventListener("input", () => { verif.disabled = !input.value.trim(); });
     input.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && !verif.disabled) verif.click(); });
@@ -1182,6 +1311,7 @@
       input.disabled = true; input.classList.add(ok ? "juste" : "faux");
       if (ok && ecrit) statsSemaine().ecrits++;
       feuille(bas, { ok, presque: r === "presque", guide, bonne: reponses[0], suite: () => termine(ok) });
+      if (!ok && souple) memeSens(bas, () => termine(true));
       if (ok) dire(reponses[0], guide);
       input.blur();
     };
@@ -1219,20 +1349,28 @@
     if (!ENTREES[q.id]) return jouerMission(q);
     noterEntree(q); sceneGuide(q, ENTREES[q.id].mission, "Commencer", () => jouerMission(q));
   }
-  function jouerMission(q) {
-    if (q.boss) return histoires.boss(q); // le Studio TV : un épisode à écouter, dans histoires.js
+  function ecranMissionPlus(id) {
+    const q = quartier(id); if (!q || !q.plus || !D.missions[q.id]) return (location.hash = `#/quartier/${id}`);
+    noterEntree(q); sceneGuide(q, ENTREES[q.id].mission, "Commencer", () => jouerMission(q, q.plus));
+  }
+  // plus : la mission difficile. Ses phrases sont floues (on écoute d'abord), et toutes mes réponses sont libres.
+  function jouerMission(q, plus) {
+    if (q.boss && !plus) return histoires.boss(q); // le Studio TV : un épisode à écouter, dans histoires.js
+    const M = { ...q.mission, ...(plus ? { titre: "Mission difficile", lignes: plus } : {}) };
     plein(true);
     const g = G[q.guide];
     let traduire = false, erreurs = 0;
-    const cle = `mission/${q.id}`, marque = P.empreinte(q.mission.lignes), avant = enCours.lire(cle);
+    let rates = 0; // essais ratés sur la réplique en cours
+    const cle = `mission${plus ? "-plus" : ""}/${q.id}`, marque = P.empreinte(M.lignes), avant = enCours.lire(cle);
     const reprise = avant && avant.marque === marque && avant.i > 0 ? avant : null;
     const messages = []; // la conversation déjà faite, pour la retrouver en revenant
     app.innerHTML = `
-      <div class="ecran-mission" style="--c:${q.couleur}">
+      <div class="ecran-mission ${plus ? "dure" : ""}" style="--c:${q.couleur}">
         <div class="mission-haut">
           <a class="bouton-rond petit" href="#/quartier/${q.id}" aria-label="Quitter">${ICONE.fermer}</a>
-          <div class="mission-titre"><small>${esc(q.mission.lieu)}</small><b>${esc(q.mission.titre)}</b></div>
+          <div class="mission-titre"><small>${esc(M.lieu)}</small><b>${esc(M.titre)}</b></div>
           ${boutonSon()}
+          ${plus ? `<button class="bascule" id="lire" aria-pressed="false" aria-label="Montrer le texte">Aa</button>` : ""}
           <button class="bascule" id="traduire" aria-pressed="false">FR</button>
         </div>
         <div class="mission-scene">${decorLieu(q.dessin)}${q.guides ? `<div class="mission-groupe">${ronds(q.guides, "m")}</div>` : portrait(q.guide, "xl")}<div class="mission-nom"><b>${q.guides ? "Toutes les deux" : g.nom}</b><small>${esc(q.mission.role || g.role)}</small></div></div>
@@ -1241,6 +1379,7 @@
         <div class="mission-bas"></div>
       </div>`;
     const fil = $(".fil"), bas = $(".mission-bas");
+    if (plus) $("#lire").onclick = (ev) => { const vu = $(".ecran-mission").classList.toggle("avec-texte"); ev.currentTarget.setAttribute("aria-pressed", vu); };
     $("#traduire").onclick = (ev) => { traduire = !traduire; ev.currentTarget.setAttribute("aria-pressed", traduire); $(".ecran-mission").classList.toggle("avec-fr", traduire); };
     const defile = () => requestAnimationFrame(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: reduit ? "auto" : "smooth" }));
     const dansBulle = (en, fr, qui, texte) => `${q.guides ? `<span class="msg-qui">${portrait(qui, "xs")}${esc(G[qui].nom)}</span>` : ""}<button class="msg-en" data-dire="${esc(en)}" data-guide="${qui}">${ICONE.son}${texte}</button>${fr ? `<small class="msg-fr">${esc(fr)}</small>` : ""}`;
@@ -1265,11 +1404,17 @@
         if (type === "conseil") return conseil(a);
         const t = document.createElement("div"); t.className = "msg guide-msg"; t.innerHTML = dansBulle(a, b, c, `<span>${esc(a)}</span>`); fil.appendChild(t); messages.push([type, a, b, c]);
       });
-      $("#recommencer").onclick = () => { bip("tap"); taire(); enCours.oublier(cle); jouerMission(q); };
+      $("#recommencer").onclick = () => { bip("tap"); taire(); enCours.oublier(cle); jouerMission(q, plus); };
     }
     async function suite() {
       if (!fil.isConnected) return; // on a quitté pendant que la guide parlait : la mission reprendra ici
-      if (i >= q.mission.lignes.length) {
+      if (i >= M.lignes.length && plus) {
+        const n = plus.filter((l) => l.qui === "moi").length, note = Math.max(0, Math.round((1 - erreurs / (n * 2)) * 100)); enCours.oublier(cle);
+        noterPassage(`mission/${q.id}`, note); statsSemaine().lecons++; pratique();
+        setTimeout(() => ecranFin({ q, guide: q.guide, mission: true, titre: "Mission difficile réussie !", lignes: [[String(n), "réponses trouvées tout seul"], [String(erreurs), erreurs > 1 ? "essais en plus" : "essai en plus"]], retour: `#/quartier/${q.id}` }), 600);
+        return;
+      }
+      if (i >= M.lignes.length) {
         const premiere = !D.missions[q.id]; enCours.oublier(cle);
         D.missions[q.id] = { date: iso(), erreurs: premiere ? erreurs : Math.min(erreurs, D.missions[q.id].erreurs ?? erreurs) }; statsSemaine().lecons++; pratique();
         const idx = Q.indexOf(q), prochain = Q[idx + 1] && Q[idx + 1].ville === q.ville ? Q[idx + 1] : null, test = !prochain && villeFinie(villeDe(q)) && !testReussi(villeDe(q));
@@ -1280,8 +1425,8 @@
         ], retour: premiere && (prochain || test) ? "#/" : `#/quartier/${q.id}` }), 600);
         return;
       }
-      const l = q.mission.lignes[i++];
-      if (l.qui === "moi" && messages.length) enCours.garder(cle, { marque, i: i - 1, erreurs, messages, part: (i - 1) / q.mission.lignes.length });
+      const l = M.lignes[i++];
+      if (l.qui === "moi" && messages.length) enCours.garder(cle, { marque, i: i - 1, erreurs, messages, part: (i - 1) / M.lignes.length });
       if (l.qui === "guide") { await bulleGuide(l.en, l.fr, l.par); suite(); return; }
       if (l.choix) {
         setTimeout(defile, 50);
@@ -1299,15 +1444,20 @@
         };
       } else if (l.libre) {
         setTimeout(defile, 50);
-        bas.innerHTML = `<p class="ta-reponse">${esc(l.libre.consigne)}</p><div class="ligne-saisie">${champ("libre", l.libre.exemple)}<button class="gros-bouton rond" id="envoyer" aria-label="Envoyer" disabled>${ICONE.jouer}</button></div>`;
-        const input = $("#libre"), env = $("#envoyer");
+        bas.innerHTML = `<p class="ta-reponse">${esc(l.libre.consigne)}</p><div class="ligne-saisie">${plus ? champMicro("libre", "Ta réponse…") : champ("libre", l.libre.exemple)}<button class="gros-bouton rond" id="envoyer" aria-label="Envoyer" disabled>${ICONE.jouer}</button></div>`;
+        const input = $("#libre"), env = $("#envoyer"); if (plus) brancherMicro(bas, input, q.guide);
         setTimeout(() => input.focus({ preventScroll: true }), 300);
         input.oninput = () => { env.disabled = !input.value.trim(); };
         input.onkeydown = (ev) => { if (ev.key === "Enter" && !env.disabled) env.click(); };
         env.onclick = async () => {
-          const val = input.value.trim(), ok = new RegExp(l.libre.modele, "i").test(norm(val));
+          couperMicro(); const val = input.value.trim(), ok = plus ? window.LECONS.contient(norm, val, l.libre.cles) : new RegExp(l.libre.modele, "i").test(norm(val));
           const b2 = $(".reprise"); if (b2) b2.remove(); bas.innerHTML = ""; bulleMoi(val); bip(ok ? "ok" : "ko"); reagir(ok);
           await new Promise((r) => setTimeout(r, 500));
+          if (plus) {
+            if (ok) { statsSemaine().ecrits++; rates = 0; if (comparer(val, [l.libre.exemple]) !== "ok") conseil(`Compris ! On peut dire : ${l.libre.exemple}`); return suite(); }
+            erreurs++; rates++; await bulleGuide("Sorry?", "", l.par);
+            conseil(rates > 1 ? `Essaie : ${l.libre.exemple}` : "Il manque quelque chose. Relis bien ce que tu dois dire, puis réessaie."); i--; return void setTimeout(suite, 300);
+          }
           if (ok) { statsSemaine().ecrits++; await bulleGuide(l.libre.reaction, l.libre.fr, l.par); suite(); }
           else { erreurs++; await bulleGuide("Sorry?", "", l.par); conseil(`Essaie par exemple : ${l.libre.exemple}`); i--; setTimeout(suite, 300); }
         };
@@ -1539,6 +1689,8 @@
         <div><b>${new Set(D.jours).size}</b><span>jours de pratique au total</span></div>
         <div><b>${cartes.length}</b><span>mots dans ton carnet</span></div>
         <div><b>${maitrises}</b><span>mots maîtrisés</span></div>
+        <div><b>${toutesLecons.reduce((a, l) => a + etoilesDe(l), 0)}</b><span>étoiles gagnées<br><small>(3 par leçon)</small></span></div>
+        <div><b>${toutesLecons.filter((l) => etoilesDe(l) === 3).length}</b><span>leçons maîtrisées</span></div>
       </section>
       <section class="carte-blanche">
         <h2>Ce mois-ci</h2>
@@ -1669,6 +1821,8 @@
   route(/^\/test\/(\w+)$/, ecranTest, (id) => [ville(VILLES.some((v) => v.id === id) && id), ...correction(id)]);
   route(/^\/quartier\/([\w-]+)$/, ecranQuartier, (id) => [ville(villeQ(id))]);
   route(/^\/lecon\/([\w-]+)$/, ecranLecon, (id) => [ville(villeL(id)), ...correction(villeL(id))]);
+  route(/^\/passage\/([\w-]+)\/([23])$/, ecranPassage, (id) => [ville(villeL(id))]);
+  route(/^\/mission-plus\/([\w-]+)$/, ecranMissionPlus, (id) => [ville(villeQ(id))]);
   route(/^\/mission\/([\w-]+)$/, ecranMission, (id) => [ville(villeQ(id)), id === "studio" && histoires.lexique()]);
   route(/^\/boss-texte$/, () => { const q = quartier("studio"); if (!q || D.vu.boss === undefined) return (location.hash = "#/"); histoires.boss(q, true); }, () => [ville(villeQ("studio")), histoires.lexique()]);
   route(/^\/revision$/, ecranRevision);
@@ -1690,7 +1844,7 @@
   // La ville en cours se prépare en coulisses : la première leçon s'ouvre sans attendre.
   setTimeout(() => chargerVille(villeCourante()).catch(() => {}), 1200);
   // Les voix se rangent dans le téléphone : d'abord le quartier en cours, puis le reste des villes ouvertes.
-  const preparerVoix = () => { const s = prochaineEtape(); SONS.toutPreparer([...(s ? [s.q.id] : []), "commun"], VILLES.filter(villeOuverte).map((v) => v.id)); };
+  const preparerVoix = () => { const s = prochaineEtape(); SONS.toutPreparer([...(s ? [s.q.id] : []), ...passagesDus().map((x) => `${x.q.id}-plus`), ...(s ? [`${s.q.id}-plus`] : []), "commun"], VILLES.filter(villeOuverte).map((v) => v.id)); };
   setTimeout(preparerVoix, 2500);
   window.addEventListener("online", preparerVoix);
 
