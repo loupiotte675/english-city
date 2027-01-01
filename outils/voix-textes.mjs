@@ -68,6 +68,8 @@ function chercherTextes(niveau) {
     });
     // Les passages 2 et 3 et la mission difficile : dans un paquet à part, pour ne pas retélécharger le reste du quartier.
     lecons.forEach((l) => [2, 3].forEach((n) => ((l.passages || {})[n] || []).forEach((e) => etape(`${p}-plus`, q.guide, e))));
+    lecons.forEach((l) => (l.neuves || []).forEach((x) => dit(`${p}-plus`, q.guide, x.en))); // l'entraînement sans fin peut demander n'importe laquelle
+    lecons.forEach((l) => l.etapes.filter((e) => e.type === "decouverte").forEach((e) => e.mots.forEach((m) => dit(p, q.guide, m.ex))));
     (window.LECONS.missionPlus({ ...q, niveau }) || []).forEach((l) => { if (l.qui === "guide") dit(`${p}-plus`, q.guide, l.en); });
   });
   (window.TESTS[niveau] || []).forEach((e) => etape(`test-${nv}`, "kira", e));
