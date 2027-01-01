@@ -20,6 +20,7 @@ window.PROGRESSION = (function () {
     union("lecons", score); union("tests", score); union("passages", score);
     union("missions", (ici, k, v) => { score(ici, k, v); });
     union("cartes", (ici, k, v) => { if ((v.vues || 0) > (ici[k].vues || 0)) Object.assign(ici[k], v); });
+    union("erreurs", (ici, k, v) => { if ((v.t || 0) > (ici[k].t || 0)) ici[k] = v; });
     union("textes", (ici, k, v) => { if (recent(ici[k], v)) ici[k] = v; });
     union("videos", (ici, k, v) => { if (recent(ici[k], v)) Object.assign(ici[k], v); });
     union("semaines", (ici, k, v) => { Object.entries(objet(v)).forEach(([n, x]) => { ici[k][n] = Math.max(ici[k][n] || 0, x || 0); }); });

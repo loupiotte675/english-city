@@ -126,7 +126,18 @@
     }
     return E;
   }
-  const avecPassages = (q, l) => { const t = passagesDe(q)[l.id]; if (!t) return l; const x = lirePassage(t); return { ...l, p: 1, passages: { 2: consignes(q, passage2(l, x)), 3: consignes(q, passage3(l, x)) } }; };
+  const avecPassages = (q, l) => { const t = passagesDe(q)[l.id]; if (!t) return l; const x = lirePassage(t); return { ...l, p: 1, neuves: x.P, questions: x.R, passages: { 2: consignes(q, passage2(l, x)), 3: consignes(q, passage3(l, x)) } }; };
+  // L'entraînement sans fin : un exercice du type voulu sur une phrase (p : { en, fr }, pool : les phrases de sa leçon, mots : ses mots).
+  // null si cette phrase ne convient pas à ce type.
+  function exercice(type, p, pool, mots) {
+    const n = nbMots(p.en);
+    if (type === "ecoute") { const e = comprendre(p, pool); return e.choix.length === 3 ? e : null; }
+    if (type === "ordre") return n >= 3 && n <= 10 ? remettre(p, mots) : null;
+    if (type === "trou") return trouPhrase(p, mots);
+    if (type === "dictee") return n >= 2 && n <= 9 ? dicter(p) : null;
+    if (type === "parler") return dicible(p.en) ? { type, en: p.en, fr: p.fr } : null;
+    return n >= 2 && n <= 9 ? { type: "ecrire", consigne: "Écris la phrase entière en anglais", fr: p.fr, reponses: [p.en], souple: true, indice: `Ça commence par « ${p.en.split(" ").slice(0, n > 3 ? 2 : 1).join(" ")}… »` } : null;
+  }
   // La mission difficile : la même guide, une autre situation, et je trouve toutes mes réponses.
   const missionPlus = (q) => {
     const t = ((window.MISSIONS_PLUS || {})[q.niveau] || {})[q.id]; if (!t) return null;
@@ -150,5 +161,5 @@
     });
     return consignes({ niveau }, suite);
   }
-  window.LECONS = { preparer, missionPlus, contient, pack, trouDans, lireMots };
+  window.LECONS = { preparer, exercice, missionPlus, contient, pack, trouDans, lireMots };
 })();

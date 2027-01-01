@@ -36,7 +36,7 @@
 
   // ───────────── Données ─────────────
   const P = window.PROGRESSION, CLE = P.CLE, enCours = P.enCours;
-  const DEFAUT = { lecons: {}, missions: {}, passages: {}, cartes: {}, jours: [], semaines: {}, tests: {}, textes: {}, reglages: { vitesse: 0.9, sons: true, voix: "", muet: false }, vu: {} };
+  const DEFAUT = { lecons: {}, missions: {}, passages: {}, erreurs: {}, cartes: {}, jours: [], semaines: {}, tests: {}, textes: {}, reglages: { vitesse: 0.9, sons: true, voix: "", muet: false }, vu: {} };
   const lireBrut = () => { try { return localStorage.getItem(CLE); } catch (e) { return null; } };
   const comprendre = (t) => { try { const x = JSON.parse(t); return x && typeof x === "object" ? x : null; } catch (e) { return null; } };
   let brut = lireBrut(); // ce que le téléphone contenait à notre dernier passage
@@ -421,6 +421,18 @@
     const avant = D.passages[cle]; D.passages[cle] = { date: avant ? avant.date : iso(), premier: avant ? avant.premier : iso(), score: Math.max(score, (avant || {}).score || 0) };
   }
 
+  // ───────────── Mes erreurs : une phrase ratée, n'importe où, revient en premier dans l'entraînement sans fin ─────────────
+  // D.erreurs : phrase → { fr, q, reste, t }. Il faut la réussir deux fois pour qu'elle s'en aille (reste : 0, gardée pour que deux fenêtres s'accordent).
+  const phraseDe = (e) => e.type === "ordre" ? { en: e.mots.join(" "), fr: e.fr } : e.type === "trou" ? { en: e.phrase.replace("___", e.reponses[0]), fr: e.fr }
+    : e.type === "ecrire" && e.souple ? { en: e.reponses[0], fr: e.fr } : e.type === "ecoute" && e.en.includes(" ") ? { en: e.en, fr: e.choix[e.bonne] } : e.type === "dictee" ? { en: e.en, fr: e.fr } : null;
+  function noterErreur(e, q, ok) {
+    const p = phraseDe(e); if (!p) return;
+    const x = D.erreurs[p.en];
+    if (!ok) { const fr = p.fr || (x || {}).fr; if (fr) D.erreurs[p.en] = { fr, q: e.q || (x || {}).q || q.id, reste: 2, t: Date.now() }; }
+    else if (x && x.reste > 0) { x.reste--; x.t = Date.now(); }
+  }
+  const mesErreurs = () => Object.entries(D.erreurs).filter(([, x]) => x.reste > 0).map(([en, x]) => ({ en, ...x })).sort((a, b) => a.t - b.t);
+
   // Révision espacée (façon Anki) : chaque mot monte de boîte quand on le sait.
   const INTERVALLES = [0, 1, 2, 4, 8, 16, 32, 64];
   const cartesDues = () => Object.values(D.cartes).filter((c) => c.prochaine <= iso());
@@ -706,7 +718,7 @@
       du ? ligne(`#/passage/${du.l.id}/${du.n}`, false, PASSAGES[du.n][0], du.l.titre) : faitP ? ligne("#/", true, "S'entraîner", "Fait") : "",
       suite ? ligne(suite.type === "mission" ? `#/mission/${suite.q.id}` : `#/lecon/${suite.l.id}`, faitL, "Avancer", faitL ? "Fait" : suite.type === "mission" ? "La mission" : suite.l.titre) : "",
     ].filter(Boolean);
-    return `<nav class="programme" aria-label="Ton programme du jour"><h2>Aujourd'hui</h2><div>${etapes.join("")}</div></nav>`;
+    return `<nav class="programme" aria-label="Ton programme du jour"><h2>Aujourd'hui</h2><div>${etapes.join("")}</div>${etapes.every((e) => e.includes("prog-etape ok")) ? `<a class="prog-plus" href="#/sans-fin">Tout est fait ! Encore envie ? <b>Entraînement sans fin</b></a>` : ""}</nav>`;
   }
   // La carte : une ville en 3D isométrique. Tout est placé sur une grille de 412 unités de large (1 u = largeur / 412).
   // La route descend en zigzag ; chaque quartier est dans le creux d'un virage, une fois à gauche, une fois à droite.
@@ -921,7 +933,7 @@
       corps.replaceWith(neuf); corps = neuf; bas.innerHTML = "";
       ETAPES[e.type]({ e, q, guide: e.guide || guide, corps, bas, rattrapage, termine: (ok, note = VERIFIABLES.includes(e.type)) => { // note : l'exercice compte dans le score
         couperMicro();
-        if (note && !rattrapage) { verifs++; if (ok) premiers++; }
+        if (note && !rattrapage) { verifs++; if (ok) premiers++; if (q) noterErreur(e, q, ok); }
         if (note && !ok && !rattrapage && !sansRattrapage && !ratees.has(file[pos].i)) { ratees.add(file[pos].i); file.push({ e, i: file[pos].i, rattrapage: true }); }
         if (!rattrapage) faits++;
         pos++; const b = $(".reprise"); if (b) b.remove();
@@ -1318,7 +1330,7 @@
   }
 
   // ───────────── Fin de leçon / mission ─────────────
-  function ecranFin({ q, guide, titre, lignes, retour, encore, mission }) { // encore : pas encore réussi, on encourage sans crier victoire
+  function ecranFin({ q, guide, titre, lignes, retour, encore, mission, encore12 }) { // encore : pas encore réussi, on encourage sans crier victoire
     plein(true); bip("fini"); if (!encore) confettis();
     const g = G[guide], cri = encore ? "Keep going!" : hasard(g.bravo);
     if (mission && imagesDe(q)) { // la guide debout, et le bilan à côté d'elle
@@ -1338,8 +1350,9 @@
         <h1>${esc(titre)}</h1>
         <p class="fin-en"><button class="lien-son" data-dire="${esc(cri)}" data-guide="${guide}">${ICONE.son}<b>${esc(cri)}</b></button> ${mission && q.guides ? "Tes guides sont fières de toi" : `${esc(g.nom)} ${encore ? "croit en toi" : "est fière de toi"}`}.</p>
         <div class="fin-stats">${lignes.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div>
-        <a class="gros-bouton blanc" href="${retour}">Continuer</a>
+        ${encore12 ? `<button class="gros-bouton blanc" id="encore12">Encore 12</button><a class="fin-stop" href="${retour}">J'ai fini</a>` : `<a class="gros-bouton blanc" href="${retour}">Continuer</a>`}
       </div>`;
+    if (encore12) $("#encore12").onclick = () => { bip("tap"); encore12(); };
     setTimeout(() => { if ($(".fin, .scene-fin")) { reagir(true); dire(cri, guide); } }, 500); // déjà parti ailleurs : on se tait
   }
 
@@ -1478,6 +1491,7 @@
       <div class="rev-guide">${guideBulle("kira", !toutes.length ? "Ton carnet est vide pour l'instant. Termine une leçon : ses mots arrivent ici." : dues.length ? `${dues.length} mot${dues.length > 1 ? "s" : ""} t'attend${dues.length > 1 ? "ent" : ""} aujourd'hui. Environ ${Math.max(1, Math.round(dues.length / 6))} minute${dues.length > 9 ? "s" : ""}.` : `Rien à réviser aujourd'hui, tout est à jour !${demain ? ` Demain : ${demain} mot${demain > 1 ? "s" : ""}.` : ""}`, { taille: "xl" })}</div>
       <div class="rev-actions">
         ${dues.length ? `<a class="gros-bouton" href="#/jeu/dues">Réviser ${Math.min(dues.length, 15)} carte${dues.length > 1 ? "s" : ""}</a>` : ""}
+        ${Object.keys(D.lecons).length ? `<a class="gros-bouton sans-fin" href="#/sans-fin"><span><b>Entraînement sans fin</b><small>${mesErreurs().length ? `12 exercices, tes erreurs d'abord (${mesErreurs().length})` : "12 exercices, puis encore 12…"}</small></span></a>` : ""}
         ${toutes.length >= 4 ? `<a class="gros-bouton ${dues.length ? "secondaire" : ""}" href="#/jeu/libre">Entraînement libre</a>` : ""}
         ${Reco && !muet() && phrasesOrales().length >= 3 ? `<a class="gros-bouton secondaire" href="#/parler">${ICONE.micro} Parler : 5 phrases</a>` : ""}
         ${!toutes.length ? `<a class="gros-bouton" href="#/">Aller à la première leçon</a>` : ""}
@@ -1504,6 +1518,41 @@
       ecranFin({ guide: "kira", titre: "Bien parlé !", lignes: [[`${dites}/${cartes.length}`, "phrases comprises en entier"], [String(duree), "minute(s), ta journée compte"]], retour: "#/revision" });
     } });
   }
+
+  // ───────────── Entraînement sans fin : 12 exercices, et encore 12, avec tout ce que j'ai déjà appris ─────────────
+  const SERIE = ["ecoute", "ordre", "trou", "ecrire", "dictee", "ecoute", "repondre", "ordre", "parler", "ecrire", "trou", "dictee"];
+  const dejaVues = new Set(); // les phrases des séries d'avant : on passe d'abord par toutes les autres
+  function phrasesApprises() { // par leçon finie : ses phrases, celles du passage 2 une fois fait, et ses questions après le passage 3
+    return Q.filter((q) => villePrete(q.ville)).flatMap((q) => q.lecons.filter((l) => D.lecons[l.id]).map((l) => {
+      const mots = l.etapes.filter((e) => e.type === "decouverte").flatMap((e) => e.mots);
+      const pool = [...mots.filter((m) => m.ex && m.exfr && m.ex.includes(" ")).map((m) => ({ en: m.ex, fr: m.exfr })), ...(passe(l, 2) ? l.neuves || [] : [])];
+      return { q, mots, pool, questions: passe(l, 3) ? l.questions || [] : [] };
+    })).filter((x) => x.pool.length >= 3);
+  }
+  function serieSansFin() {
+    const L = phrasesApprises(); if (!L.length) return [];
+    const prises = new Set(), E = [], ajouter = (e, q) => { if (e) E.push({ ...e, guide: q.guide, q: q.id }); return !!e; };
+    const toutes = L.flatMap((x) => x.pool.map((p) => ({ x, p }))); if (toutes.filter(({ p }) => !dejaVues.has(p.en)).length < 20) dejaVues.clear();
+    const ratees = mesErreurs().map((r) => { const x = L.find((l) => l.q.id === r.q); return toutes.find(({ p }) => p.en === r.en) || (x && { x, p: { en: r.en, fr: r.fr } }); }).filter(Boolean).slice(0, 4), file = [...ratees, ...melange(toutes.filter(({ p }) => !dejaVues.has(p.en)))];
+    const questions = melange(L.flatMap((x) => x.questions.map((r) => ({ x, r })))).slice(0, 1);
+    SERIE.forEach((type) => {
+      if (type === "repondre") { if (questions.length) return ajouter(questions[0].r, questions[0].x.q); type = "ecoute"; }
+      for (const { x, p } of file) { if (prises.has(p.en)) continue; const e = window.LECONS.exercice(type, p, x.pool, x.mots); if (e && e.reponses && !SONS.vide && !SONS.connait(e.reponses[0])) continue; // un mot jamais enregistré seul : une autre phrase
+        if (ajouter(e, x.q)) { prises.add(p.en); dejaVues.add(p.en); return; } }
+    });
+    return melange(E);
+  }
+  function ecranSansFin() {
+    const etapes = serieSansFin(); if (!etapes.length) { toast("Termine une première leçon, et l'entraînement s'ouvre."); return (location.hash = "#/"); }
+    const avant = mesErreurs().length;
+    jouerSerie({ q: Q[0], guide: "kira", titre: "Entraînement sans fin", decor: "salon", retour: "#/revision", etapes, fin: (res) => {
+      const s = statsSemaine(); s.series = (s.series || 0) + 1; pratique();
+      const reste = mesErreurs().length, n = Object.values(D.semaines).reduce((a, x) => a + (x.series || 0), 0);
+      ecranFin({ guide: "kira", titre: "Série terminée !", lignes: [[`${res.precision} %`, "du premier coup"], [String(n * SERIE.length), "exercices sans fin au total"], [String(reste), reste < avant ? "erreurs à revoir : ça baisse" : reste ? "erreurs à revoir, elles reviendront" : "erreur à revoir"]],
+        retour: "#/revision", encore12: () => { ecranSansFin(); window.scrollTo(0, 0); } });
+    } });
+  }
+  const villesCommencees = () => VILLES.filter((v) => Q.some((q) => q.ville === v.id && q.lecons.some((l) => D.lecons[l.id]))).map((v) => ville(v.id));
 
   // Une session de jeu : cartes variées selon le niveau de chaque mot.
   function jeuCartes(mode) {
@@ -1827,6 +1876,7 @@
   route(/^\/boss-texte$/, () => { const q = quartier("studio"); if (!q || D.vu.boss === undefined) return (location.hash = "#/"); histoires.boss(q, true); }, () => [ville(villeQ("studio")), histoires.lexique()]);
   route(/^\/revision$/, ecranRevision);
   route(/^\/parler$/, ecranParler);
+  route(/^\/sans-fin$/, ecranSansFin, villesCommencees);
   route(/^\/jeu\/(dues|libre)$/, jeuCartes);
   route(/^\/flemme$/, () => jeuCartes("flemme"), () => [Object.keys(D.cartes).length < 4 && ville((prochaineEtape() || { q: Q[0] }).q.ville)]);
   route(/^\/progres$/, ecranProgres);

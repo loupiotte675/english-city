@@ -1153,3 +1153,9 @@ body:not(.muet) .ecran-mission.dure:not(.avec-texte) .guide-msg .msg-en > span {
   .carte-question.repondre .ecouteur { padding: 2px 0 6px; }
   .repondre .a-dire { font-size: 18px; padding: 10px 14px; }
 }
+
+/* L'entraînement sans fin */
+.gros-bouton.sans-fin span { display: grid; gap: 1px; line-height: 1.2; }
+.gros-bouton.sans-fin small { font-size: 14px; font-weight: 700; opacity: .92; }
+.fin-stop { display: block; padding: 16px; color: inherit; font-weight: 800; text-align: center; text-decoration: underline; text-underline-offset: 4px; }
+.prog-plus { display: block; margin-top: 10px; padding: 12px 14px; border-radius: 15px; background: var(--violet); color: #fff; text-align: center; text-decoration: none; line-height: 1.3; }
